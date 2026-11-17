@@ -55,6 +55,12 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M8 20v-6M12.5 20V8M17 20v-9" />
     </>
   ),
+  inbox: (
+    <>
+      <path d="M4 13.5 6.4 5.6A1.5 1.5 0 0 1 7.8 4.5h8.4a1.5 1.5 0 0 1 1.4 1.1L20 13.5" />
+      <path d="M4 13.5V18a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 18v-4.5h-4.5l-1.2 2h-4.6l-1.2-2z" />
+    </>
+  ),
   plug: (
     <>
       <path d="M9 3v5M15 3v5" />

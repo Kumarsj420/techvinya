@@ -1,90 +1,51 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Container, Section, SectionHeading, Button, Badge, Eyebrow } from "@/components/ui";
-import { Icon, Check } from "@/components/Icons";
+import { Icon, Check, ArrowRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/CtaBanner";
 import { AuroraBackdrop, SectionBackdrop } from "@/components/fx/Backdrop";
-import { Counter } from "@/components/fx/Counter";
 import { SpotlightCard } from "@/components/fx/SpotlightCard";
-import { Marquee } from "@/components/fx/Marquee";
-import { HeroCollage } from "@/components/mockups/Screens";
-import { IndustryTabs } from "@/components/sections/IndustryTabs";
-import { capabilities, process, engagements } from "@/lib/services";
-import { site } from "@/lib/site";
+import { StudioMockup } from "@/components/mockups/StudioMockup";
+import { VinyaMark } from "@/components/VinyaMark";
+import { BetaSignup } from "@/components/sections/BetaSignup";
+import { Products } from "@/components/sections/Products";
+import { pillars, services, statusLabel, steps } from "@/lib/services";
+import { launch, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.tagline}`,
+  title: `${site.name}: ${site.tagline}`,
   description: site.description,
   alternates: { canonical: "/" },
 };
 
-const stackRow = [
-  "Next.js",
-  "React Native",
-  "TypeScript",
-  "Node.js",
-  "Python",
-  "PostgreSQL",
-  "Claude API",
-  "AWS",
-];
-
-const practiceRow = [
-  "Kubernetes",
-  "Terraform",
-  "Stripe",
-  "FHIR R4",
-  "ClickHouse",
-  "pgvector",
-  "Kafka",
-  "Go",
-];
-
-const heroStats = [
-  { value: 4, suffix: "", label: "industry practices" },
-  { value: 6, suffix: "wk", label: "to first release" },
-  { value: 100, suffix: "%", label: "senior engineers" },
-  { value: 24, suffix: "h", label: "response time" },
-];
-
-const compliance = [
-  "HIPAA-aligned",
-  "GDPR",
-  "SOC 2 readiness",
-  "PCI-DSS aware",
-  "ISO 27001 practices",
-  "WCAG 2.2 AA",
-];
-
-const comparison = [
-  { point: "Who writes your code", them: "A junior bench after the pitch", us: "The seniors you met on day one" },
-  { point: "Compliance", them: "A hardening sprint before launch", us: "Shaped into the architecture in week one" },
-  { point: "Progress reporting", them: "A slide deck every fortnight", us: "A staging URL you can click through" },
-  { point: "Ownership", them: "Their repos, their cloud, their lock-in", us: "Your repos, your cloud, from commit one" },
-  { point: "After launch", them: "A support ticket queue", us: "On-call with you through first traffic" },
+const vinyaPoints = [
+  "Writes your whole website from one description",
+  "Changes anything you ask, in your own words",
+  "Knows how your industry works, starting with travel",
+  "Marks every example, and never publishes without you",
 ];
 
 const faqs = [
   {
-    q: "How quickly can you start?",
-    a: "Usually within one to two weeks. Discovery can often begin sooner — we'll tell you honestly on the first call rather than promising a date we can't hold.",
+    q: "When does TechVinya launch?",
+    a: `On ${launch.label}. Businesses registered for the beta get early access before then, in the order they register.`,
   },
   {
-    q: "What does a typical project cost?",
-    a: "An MVP sprint starts around $12k for six to eight weeks. Ongoing product partnerships are a monthly retainer sized to the squad. You get a fixed estimate after discovery, before any build work begins.",
+    q: "What do early registrants get?",
+    a: "A big discount when TechVinya launches, early access to the beta, and a direct line to the team building it. Register now to keep your place.",
   },
   {
-    q: "Do you work with non-technical founders?",
-    a: "Frequently. We translate between business goals and technical decisions, and we'll tell you when the cheaper option is good enough rather than upselling architecture you don't need yet.",
+    q: "Which businesses is it for?",
+    a: "Travel businesses first: agencies, tour operators and the people who sell trips. Health practices and security firms come next. If you run another kind of business, register anyway and tell us about it.",
   },
   {
-    q: "Who owns the code and the IP?",
-    a: "You do, completely, from the first commit. We work in your repositories and your cloud accounts wherever possible.",
+    q: "Do I need technical skills?",
+    a: "No. You describe your business in plain words and Vinya AI builds the website. You change it by asking, or by clicking on what you want to change.",
   },
   {
-    q: "Can you take over an existing codebase?",
-    a: "Yes — that's our Rescue & Scale engagement. We audit the code, architecture and security, give you a prioritised plan, and then fix the things that are actually blocking you.",
+    q: "Is my business's information safe?",
+    a: "Each business's data is kept apart in the database itself, every request is checked against who's asking, and nothing the AI writes goes live until you've checked it.",
   },
 ];
 
@@ -92,14 +53,13 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TickerBand />
-      <StatBand />
-      <Practices />
-      <CapabilityBento />
-      <ProcessRail />
-      <Comparison />
-      <ComplianceStrip />
-      <Engagements />
+      <LaunchStrip />
+      <MeetVinya />
+      <Platform />
+      <HowItWorks />
+      <Industries />
+      <BetaSignup />
+      <Products />
       <Faq />
       <CtaBanner />
     </>
@@ -118,59 +78,45 @@ function Hero() {
         <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <Reveal>
-              <Badge>Now taking projects for Q4 2026</Badge>
+              <Badge>Beta registrations open · launching {launch.label}</Badge>
             </Reveal>
 
             <Reveal delay={80}>
               <h1 className="display mt-7 text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-                We build the software your startup is{" "}
-                <span className="accent-word">judged</span> on.
+                Your business website, built by AI that knows your{" "}
+                <span className="accent-word">industry</span>.
               </h1>
             </Reveal>
 
             <Reveal delay={160}>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-                A product engineering studio for travel, healthcare, cybersecurity and AI
-                companies. Web apps, mobile apps and AI systems — designed, built and shipped to
-                production by senior engineers who have done it before.
+                Describe your business and Vinya AI builds your website. Then TechVinya keeps it
+                healthy, runs your daily work and helps you grow, all in one place. Travel
+                businesses first.
               </p>
             </Reveal>
 
             <Reveal delay={240}>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Button href="/contact" withArrow>
-                  Start a project
+                <Button href="/beta" withArrow>
+                  Register for the beta
                 </Button>
-                <Button href="/services" variant="secondary">
-                  See what we build
+                <Button href="/#vinya-ai" variant="secondary">
+                  Meet Vinya AI
                 </Button>
               </div>
             </Reveal>
 
             <Reveal delay={320}>
-              <div className="mt-10 flex items-center gap-4">
-                <div className="flex -space-x-2.5">
-                  {["#01fff6", "#34d399", "#a78bfa", "#fbbf24"].map((c) => (
-                    <span
-                      key={c}
-                      className="size-8 rounded-full border-2 border-ink"
-                      style={{ background: `linear-gradient(140deg, ${c}, ${c}44)` }}
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <p className="text-sm text-muted">
-                  Four practices, one senior team —{" "}
-                  <Link href="/about" className="text-brand hover:text-brand-soft">
-                    how we work
-                  </Link>
-                </p>
-              </div>
+              <p className="mt-8 flex items-center gap-2.5 text-sm text-muted">
+                <Check className="size-4 shrink-0 text-brand" />
+                Early registrants get a big discount at launch.
+              </p>
             </Reveal>
           </div>
 
           <Reveal delay={200} className="lg:pl-6">
-            <HeroCollage />
+            <StudioMockup />
           </Reveal>
         </div>
       </Container>
@@ -178,344 +124,215 @@ function Hero() {
   );
 }
 
-/* ------------------------------------------------------------ ticker band */
+/* ----------------------------------------------------------- launch strip */
 
-function TickerBand() {
+function LaunchStrip() {
+  const facts = [
+    ["Launch", launch.label],
+    ["First industry", "Travel"],
+    ["Built by", "Vinya AI"],
+    ["Beta", "Registrations open"],
+  ];
   return (
     <div className="relative border-y border-line bg-surface/20 py-8">
-      <p className="container-x mb-5 text-center font-mono text-[11px] tracking-[0.22em] text-faint uppercase">
-        The stack we build production systems on
-      </p>
-      <div className="space-y-3">
-        <Marquee items={stackRow} direction="left" duration={44} />
-        <Marquee items={practiceRow} direction="right" duration={54} />
-      </div>
+      <Container>
+        <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          {facts.map(([term, value]) => (
+            <div key={term} className="flex flex-col-reverse border-l border-line pl-5">
+              <dt className="mt-1.5 text-sm text-faint">{term}</dt>
+              <dd className="display text-2xl text-white sm:text-3xl">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
     </div>
   );
 }
 
-/* -------------------------------------------------------------- stat band */
+/* ------------------------------------------------------------- vinya ai */
 
-function StatBand() {
+function MeetVinya() {
   return (
-    <Section className="py-14 sm:py-16">
-      {/*
-        A <dl> may only contain <dt>/<dd> pairs or a single <div> wrapping them,
-        with <dt> first. Reveal already renders that <div>, so the term and
-        description sit directly inside it — and flex-col-reverse keeps the
-        number visually above its label while preserving the required order.
-      */}
-      <dl className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-        {heroStats.map((stat, i) => (
-          <Reveal
-            key={stat.label}
-            delay={i * 70}
-            className="flex flex-col-reverse border-l border-line pl-5"
-          >
-            <dt className="mt-2 text-sm text-faint">{stat.label}</dt>
-            <dd className="display text-4xl text-white sm:text-5xl">
-              <Counter value={stat.value} suffix={stat.suffix} />
-            </dd>
-          </Reveal>
-        ))}
-      </dl>
-    </Section>
-  );
-}
-
-/* -------------------------------------------------------------- practices */
-
-function Practices() {
-  return (
-    <Section id="industries" className="border-t border-line">
+    <Section id="vinya-ai">
       <SectionBackdrop color="#01fff6" />
-      <SectionHeading
-        eyebrow="Industry practices"
-        title={
-          <>
-            Four practices. <span className="accent-word">Deep</span> context in each.
-          </>
-        }
-        body="Generalist agencies relearn your domain on your budget. We've concentrated on four industries where the hard part isn't the interface — it's the regulation, the integrations and the load."
-      />
+      <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <Reveal className="relative mx-auto w-full max-w-xs lg:max-w-sm">
+          <div className="glow top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 bg-brand" aria-hidden="true" />
+          <div className="card card-lit relative flex aspect-square items-center justify-center p-12">
+            <VinyaMark className="h-auto w-full max-w-56" label="Vinya AI" />
+          </div>
+        </Reveal>
 
-      <div className="mt-14">
-        <IndustryTabs />
+        <div>
+          <Eyebrow>Meet Vinya AI</Eyebrow>
+          <h2 className="display text-4xl text-balance text-white sm:text-5xl">
+            The AI that builds your website <span className="accent-word">with</span> you
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">
+            Vinya AI is the assistant at the heart of TechVinya. It&apos;s trained for specific
+            industries, so it already knows what your website needs. Tell it about your business,
+            watch it plan, write and fill in your pages, and keep talking to change anything.
+          </p>
+          <ul className="mt-8 grid gap-3.5 sm:grid-cols-2">
+            {vinyaPoints.map((point) => (
+              <li key={point} className="flex gap-3 text-muted">
+                <Check className="mt-1 size-4 shrink-0 text-brand" />
+                {point}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/services/ai-chatbots"
+            className="mt-9 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand hover:text-brand-soft"
+          >
+            More about Vinya AI
+            <ArrowRight />
+          </Link>
+        </div>
       </div>
     </Section>
   );
 }
 
-/* ----------------------------------------------------------------- bento */
+/* ---------------------------------------------------------------- platform */
 
-function CapabilityBento() {
-  // Tiles a 6-column grid exactly: a tall feature card beside two stacked
-  // cards, then a row of three. Any other split leaves a hole in the grid.
-  const spans = [
-    "lg:col-span-3 lg:row-span-2",
-    "lg:col-span-3",
-    "lg:col-span-3",
-    "lg:col-span-2",
-    "lg:col-span-2",
-    "lg:col-span-2",
-  ];
-
+function Platform() {
+  // A 6-column grid: the Studio wide beside Care, then Operate, Grow and Connect.
+  const spans = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
   return (
-    <Section id="capabilities" className="border-t border-line bg-ink-2/40">
+    <Section id="platform" className="border-t border-line bg-ink-2/40">
       <SectionHeading
-        eyebrow="Capabilities"
+        eyebrow="One platform"
         title={
           <>
-            One team, the <span className="accent-word">whole</span> product
+            Build it, look after it, run it, <span className="accent-word">grow</span> it
           </>
         }
-        body="Design, engineering and infrastructure under one roof — so nobody is waiting on a hand-off between three vendors."
+        body="Most websites stop at launch. TechVinya is built for everything after: the website, the care it needs, the daily work behind it, and the growth it brings."
         align="center"
       />
 
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-6">
-        {capabilities.map((cap, i) => {
-          const feature = i === 0;
-          return (
-            <Reveal key={cap.title} delay={i * 60} className={spans[i]}>
-              <SpotlightCard className="card card-lit flex h-full flex-col justify-between p-7 transition hover:-translate-y-1 hover:border-brand/40 sm:p-8">
-                <div>
-                  <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
-                    <Icon name={cap.icon} className="size-5" />
-                  </span>
-                  <h3
-                    className={`display mt-6 text-white ${feature ? "text-2xl sm:text-3xl" : "text-xl"}`}
-                  >
-                    {cap.title}
-                  </h3>
-                  <p className="mt-3 leading-relaxed text-muted">{cap.body}</p>
-                </div>
-
-                {feature ? (
-                  <div className="mt-8 flex flex-wrap gap-2">
-                    {["Discovery", "Design", "Build", "Ship", "Scale"].map((step) => (
-                      <span
-                        key={step}
-                        className="rounded-full border border-line bg-ink/50 px-3 py-1.5 font-mono text-[11px] text-faint"
-                      >
-                        {step}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-              </SpotlightCard>
-            </Reveal>
-          );
-        })}
+      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        {pillars.map((pillar, i) => (
+          <Reveal key={pillar.id} delay={i * 60} className={`${spans[i]} ${i === 0 ? "sm:col-span-2" : ""}`}>
+            <SpotlightCard className="card card-lit flex h-full flex-col p-7 transition hover:-translate-y-1 hover:border-brand/40 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-11 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
+                  {pillar.id === "studio" ? (
+                    <VinyaMark className="size-6" />
+                  ) : (
+                    <Icon name={pillar.icon} className="size-5" />
+                  )}
+                </span>
+                <p className="font-mono text-[11px] tracking-[0.18em] text-brand uppercase">
+                  {pillar.name}
+                </p>
+              </div>
+              <h3 className={`display mt-6 text-white ${i === 0 ? "text-2xl sm:text-3xl" : "text-xl"}`}>
+                {pillar.title}
+              </h3>
+              <p className="mt-3 leading-relaxed text-muted">{pillar.body}</p>
+              <ul className={`mt-6 grid gap-2.5 ${i === 0 ? "sm:grid-cols-2" : ""}`}>
+                {pillar.points.map((point) => (
+                  <li key={point} className="flex gap-2.5 text-sm text-muted">
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </SpotlightCard>
+          </Reveal>
+        ))}
       </div>
     </Section>
   );
 }
 
-/* --------------------------------------------------------------- process */
+/* ------------------------------------------------------------ how it works */
 
-function ProcessRail() {
+function HowItWorks() {
   return (
     <Section id="process" className="border-t border-line">
       <SectionBackdrop color="#6366f1" />
       <SectionHeading
-        eyebrow="Process"
+        eyebrow="How it works"
         title={
           <>
-            From first call to <span className="accent-word">live</span> product
+            From a description to a <span className="accent-word">live</span> website
           </>
         }
-        body="A rhythm we've refined so you always know what's happening, what's next, and what it costs."
+        body="No templates to fill in and no developer to brief. You talk, Vinya AI builds, and you decide what goes live."
         align="center"
       />
 
       <ol className="mt-16 grid gap-4 lg:grid-cols-5">
-        {process.map((phase, i) => (
+        {steps.map((phase, i) => (
           <Reveal key={phase.step} as="li" delay={i * 70}>
             <SpotlightCard className="card group flex h-full flex-col p-6 transition hover:-translate-y-1 hover:border-brand/40">
-              <div className="flex items-center justify-between">
-                <span className="display text-3xl text-white/10 transition-colors duration-300 group-hover:text-brand/30">
-                  {phase.step}
-                </span>
-                <span className="rounded-full border border-line bg-ink/50 px-2.5 py-1 font-mono text-[10px] text-faint">
-                  {phase.duration}
-                </span>
-              </div>
-
-              {/* connector rail */}
+              <span className="display text-3xl text-white/10 transition-colors duration-300 group-hover:text-brand/30">
+                {phase.step}
+              </span>
               <div className="mt-5 h-px w-full bg-linear-to-r from-brand/50 to-transparent" />
-
               <h3 className="display mt-5 text-xl text-white">{phase.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{phase.body}</p>
             </SpotlightCard>
           </Reveal>
         ))}
       </ol>
+
+      <div className="mt-12 text-center">
+        <Button href="/work" variant="secondary" withArrow>
+          See how it works in detail
+        </Button>
+      </div>
     </Section>
   );
 }
 
-/* ------------------------------------------------------------ comparison */
+/* ------------------------------------------------------------- industries */
 
-function Comparison() {
+function Industries() {
+  const industries = services.filter((s) => s.slug !== "ai-chatbots");
   return (
-    <Section className="border-t border-line bg-ink-2/40">
+    <Section id="industries" className="border-t border-line bg-ink-2/40">
       <SectionHeading
-        eyebrow="Why TechVinya"
+        eyebrow="Trained for your industry"
         title={
           <>
-            The <span className="accent-word">difference</span> shows up in month three
+            Travel first. <span className="accent-word">More</span> to follow.
           </>
         }
-        body="Every agency sounds the same in the pitch. Here's where the paths separate."
-      />
-
-      <Reveal>
-        <div className="card mt-12 overflow-hidden p-0">
-          {/* header row */}
-          <div className="grid grid-cols-[1fr_1fr] border-b border-line sm:grid-cols-[1.2fr_1fr_1fr]">
-            <div className="hidden p-5 sm:block" />
-            <div className="border-l border-line p-5">
-              <p className="font-mono text-[11px] tracking-[0.18em] text-faint uppercase">
-                Typical agency
-              </p>
-            </div>
-            <div className="border-l border-line bg-brand/6 p-5">
-              <p className="font-mono text-[11px] tracking-[0.18em] text-brand uppercase">
-                TechVinya
-              </p>
-            </div>
-          </div>
-
-          {comparison.map((row) => (
-            <div
-              key={row.point}
-              className="grid grid-cols-[1fr_1fr] border-b border-line last:border-0 sm:grid-cols-[1.2fr_1fr_1fr]"
-            >
-              <p className="col-span-2 px-5 pt-5 text-sm font-medium text-white sm:col-span-1 sm:py-5">
-                {row.point}
-              </p>
-              <div className="flex items-start gap-2.5 border-l border-line p-5 sm:border-l">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="mt-0.5 size-4 shrink-0 text-faint"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path d="M6 6l12 12M18 6L6 18" />
-                </svg>
-                <p className="text-sm text-faint">{row.them}</p>
-              </div>
-              <div className="flex items-start gap-2.5 border-l border-line bg-brand/6 p-5">
-                <Check className="mt-0.5 size-4 shrink-0 text-brand" />
-                <p className="text-sm text-body">{row.us}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-    </Section>
-  );
-}
-
-/* ------------------------------------------------------- compliance strip */
-
-function ComplianceStrip() {
-  return (
-    <div className="relative border-y border-line py-10">
-      <Container>
-        <div className="flex flex-col items-center gap-7 lg:flex-row lg:justify-between">
-          <p className="max-w-xs text-center text-sm text-muted lg:text-left">
-            Built against the standards your enterprise buyers and auditors will ask about.
-          </p>
-          <div className="flex max-w-3xl flex-wrap justify-center gap-2.5 lg:justify-end">
-            {compliance.map((item) => (
-              <span
-                key={item}
-                className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface/50 px-4 py-2.5 text-sm text-body"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  className="size-3.5 text-brand"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3 5 6v6c0 4.2 2.9 7.7 7 9 4.1-1.3 7-4.8 7-9V6z" />
-                </svg>
-                {item}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------ engagements */
-
-function Engagements() {
-  return (
-    <Section id="engagements">
-      <SectionHeading
-        eyebrow="Engagements"
-        title={
-          <>
-            Three ways to <span className="accent-word">work</span> with us
-          </>
-        }
-        body="Every project is scoped and quoted individually — these are the shapes most clients start from."
-        align="center"
+        body="A generic website builder doesn't know your business. TechVinya is trained one industry at a time, so the website and the tools behind it fit how you actually work."
       />
 
       <div className="mt-14 grid gap-5 lg:grid-cols-3">
-        {engagements.map((plan, i) => (
-          <Reveal key={plan.name} delay={i * 70}>
-            <SpotlightCard
-              className={`card flex h-full flex-col p-8 transition hover:-translate-y-1 ${
-                plan.highlight
-                  ? "card-lit border-brand/45 shadow-[0_0_80px_-30px_rgba(1,255,246,0.8)]"
-                  : "hover:border-brand/35"
+        {industries.map((industry, i) => (
+          <Reveal key={industry.slug} delay={i * 70}>
+            <Link
+              href={`/services/${industry.slug}`}
+              className={`card group flex h-full flex-col p-8 transition hover:-translate-y-1 ${
+                industry.status === "beta" ? "card-lit border-brand/40" : "hover:border-brand/35"
               }`}
             >
-              {/* Reserved on every card so the price rows align across all three. */}
-              <div className="mb-5 h-6">
-                {plan.highlight ? (
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-ink">
-                    Most popular
-                  </span>
-                ) : null}
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
+                  <Icon name={industry.icon} className="size-5" />
+                </span>
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-medium ${
+                    industry.status === "beta" ? "bg-brand text-ink" : "border border-line text-muted"
+                  }`}
+                >
+                  {statusLabel[industry.status]}
+                </span>
               </div>
-
-              <h3 className="display text-2xl text-white">{plan.name}</h3>
-              <p className="mt-2.5 text-sm text-muted">{plan.summary}</p>
-
-              <div className="mt-7 border-y border-line py-5">
-                <p className="display text-3xl text-white">{plan.price}</p>
-                <p className="mt-1.5 font-mono text-xs text-faint">{plan.duration}</p>
-              </div>
-
-              <ul className="mt-7 flex-1 space-y-3.5">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex gap-3 text-sm text-muted">
-                    <Check className="mt-0.5 size-4 shrink-0 text-brand" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-
-              <Button
-                href="/contact"
-                variant={plan.highlight ? "primary" : "secondary"}
-                className="mt-8 w-full"
-              >
-                Talk to us
-              </Button>
-            </SpotlightCard>
+              <h3 className="display mt-6 text-2xl text-white">{industry.name}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-muted">{industry.short}</p>
+              <span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+                Learn more
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </span>
+            </Link>
           </Reveal>
         ))}
       </div>
@@ -532,10 +349,10 @@ function Faq() {
         <div>
           <Eyebrow>FAQ</Eyebrow>
           <h2 className="display text-4xl text-balance text-white sm:text-5xl">
-            Questions we get <span className="accent-word">asked</span> first
+            Questions about the <span className="accent-word">beta</span>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Something not covered here? Ask us directly — we answer plainly.
+            Something not covered here? Ask us directly. We answer plainly.
           </p>
           <Button href="/contact" variant="secondary" className="mt-8" withArrow>
             Ask a question

@@ -1,65 +1,57 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { services } from "@/lib/services";
 import { ArrowRight, Check } from "./Icons";
+import {
+  Field,
+  fieldClass,
+  Honeypot,
+  postForm,
+  selectChevron,
+  selectClass,
+} from "./form-fields";
 
-const budgets = [
-  "Under $10k",
-  "$10k – $25k",
-  "$25k – $50k",
-  "$50k – $100k",
-  "$100k+",
-  "Not sure yet",
-];
+export const topics = [
+  "Joining the beta",
+  "Partnering with TechVinya",
+  "Press or speaking",
+  "Something else",
+] as const;
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const fieldClass =
-  "w-full rounded-xl border border-line bg-ink/60 px-4 py-3 text-sm text-white placeholder:text-faint transition outline-none focus:border-brand/70 focus:ring-2 focus:ring-brand/20";
-
-export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
+export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const payload = Object.fromEntries(new FormData(form).entries());
-
     setStatus("sending");
     setError("");
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
-
-      if (!res.ok) {
-        throw new Error(data.error ?? "Something went wrong. Please try again.");
-      }
-
-      form.reset();
-      setStatus("sent");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong.");
+    const failed = await postForm(
+      "/api/contact",
+      Object.fromEntries(new FormData(form).entries()),
+    );
+    if (failed) {
+      setError(failed);
       setStatus("error");
+      return;
     }
+    form.reset();
+    setStatus("sent");
   }
 
   if (status === "sent") {
     return (
-      <div className="card flex flex-col items-start gap-4 p-8 sm:p-10">
+      <div className="card flex flex-col items-start gap-4 p-8 sm:p-10" role="status">
         <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand/15 text-brand">
           <Check className="size-6" />
         </span>
-        <h3 className="display text-2xl text-white">Thanks — that&apos;s landed.</h3>
+        <h3 className="display text-2xl text-white">Thanks, that&apos;s landed.</h3>
         <p className="text-muted">
-          We read every enquiry ourselves. Expect a reply within one business day, usually with a
-          couple of questions and a suggested time to talk.
+          We read every message ourselves and reply within one business day.
         </p>
         <button
           type="button"
@@ -73,12 +65,8 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
   }
 
   return (
-    <form onSubmit={onSubmit} className="card p-6 sm:p-8" noValidate={false}>
-      {/* Honeypot — hidden from humans, irresistible to bots. */}
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <label htmlFor="company_website">Do not fill this in</label>
-        <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+    <form onSubmit={onSubmit} className="card relative p-6 sm:p-8">
+      <Honeypot />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name" htmlFor="name">
@@ -94,7 +82,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
           />
         </Field>
 
-        <Field label="Work email" htmlFor="email">
+        <Field label="Email" htmlFor="email">
           <input
             id="email"
             name="email"
@@ -102,68 +90,44 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
             required
             maxLength={160}
             autoComplete="email"
-            placeholder="priya@company.com"
+            placeholder="priya@yourbusiness.com"
             className={fieldClass}
           />
         </Field>
 
-        <Field label="Company" htmlFor="company" optional>
+        <Field label="Business" htmlFor="company" optional>
           <input
             id="company"
             name="company"
             type="text"
             maxLength={120}
             autoComplete="organization"
-            placeholder="Acme Travel"
+            placeholder="Blue Sky Holidays"
             className={fieldClass}
           />
         </Field>
 
-        <Field label="What do you need?" htmlFor="service">
+        <Field label="What's it about?" htmlFor="topic">
           <select
-            id="service"
-            name="service"
+            id="topic"
+            name="topic"
             required
-            defaultValue={defaultService}
-            className={`${fieldClass} appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10`}
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
-            }}
+            defaultValue={defaultTopic}
+            className={selectClass}
+            style={selectChevron}
           >
             <option value="" disabled>
-              Select a service
+              Choose one
             </option>
-            {services.map((s) => (
-              <option key={s.slug} value={s.name}>
-                {s.name}
-              </option>
-            ))}
-            <option value="Other / not sure">Other / not sure</option>
-          </select>
-        </Field>
-
-        <Field label="Budget range" htmlFor="budget" className="sm:col-span-2">
-          <select
-            id="budget"
-            name="budget"
-            defaultValue=""
-            className={`${fieldClass} appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10`}
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
-            }}
-          >
-            <option value="">Prefer not to say</option>
-            {budgets.map((b) => (
-              <option key={b} value={b}>
-                {b}
+            {topics.map((t) => (
+              <option key={t} value={t}>
+                {t}
               </option>
             ))}
           </select>
         </Field>
 
-        <Field label="Tell us about the project" htmlFor="message" className="sm:col-span-2">
+        <Field label="Your message" htmlFor="message" className="sm:col-span-2">
           <textarea
             id="message"
             name="message"
@@ -171,14 +135,17 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
             rows={5}
             minLength={10}
             maxLength={4000}
-            placeholder="What are you building, who is it for, and what's the deadline you're working towards?"
+            placeholder="Tell us a little about your business and what you'd like to ask."
             className={`${fieldClass} resize-y`}
           />
         </Field>
       </div>
 
       {status === "error" ? (
-        <p role="alert" className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <p
+          role="alert"
+          className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+        >
           {error}
         </p>
       ) : null}
@@ -187,39 +154,20 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-ink transition hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-60"
+          aria-busy={status === "sending"}
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-ink transition hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {status === "sending" ? "Sending…" : "Send enquiry"}
+          {status === "sending" ? "Sending…" : "Send message"}
           {status === "sending" ? null : <ArrowRight />}
         </button>
         <p className="text-xs text-faint">
-          We reply within one business day. No newsletters, no reselling your details.
+          Want to join the beta?{" "}
+          <Link href="/beta" className="text-brand hover:text-brand-soft">
+            Register here
+          </Link>
+          .
         </p>
       </div>
     </form>
-  );
-}
-
-function Field({
-  label,
-  htmlFor,
-  children,
-  className = "",
-  optional = false,
-}: {
-  label: string;
-  htmlFor: string;
-  children: React.ReactNode;
-  className?: string;
-  optional?: boolean;
-}) {
-  return (
-    <div className={className}>
-      <label htmlFor={htmlFor} className="mb-2 block text-sm font-medium text-body">
-        {label}
-        {optional ? <span className="ml-1.5 text-xs text-faint">optional</span> : null}
-      </label>
-      {children}
-    </div>
   );
 }

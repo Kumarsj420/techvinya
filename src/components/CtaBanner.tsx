@@ -1,10 +1,10 @@
 import { Section, Button } from "./ui";
 import { BeamBackdrop } from "./fx/Backdrop";
-import { site } from "@/lib/site";
+import { launch, site } from "@/lib/site";
 
 export function CtaBanner({
   title,
-  body = "A 30-minute call, a straight answer on scope, timeline and cost — and no obligation to go further. We reply within one business day.",
+  body = `TechVinya launches on ${launch.label}. Register your business for the beta now: early registrants get early access and a big discount at launch.`,
 }: {
   title?: React.ReactNode;
   body?: string;
@@ -26,15 +26,15 @@ export function CtaBanner({
           <h2 className="display text-4xl text-balance text-white sm:text-5xl lg:text-6xl">
             {title ?? (
               <>
-                Tell us what you&apos;re <span className="accent-word">building</span>.
+                Be first in <span className="accent-word">line</span>.
               </>
             )}
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted text-pretty">{body}</p>
 
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href="/contact" withArrow>
-              Start a project
+            <Button href="/beta" withArrow>
+              Register for the beta
             </Button>
             <a
               href={`mailto:${site.email}`}

@@ -1,117 +1,55 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { Container, Section, SectionHeading, Button, Pill } from "@/components/ui";
+import { Container, Section, SectionHeading } from "@/components/ui";
 import { AuroraBackdrop } from "@/components/fx/Backdrop";
-import { Icon, ArrowRight } from "@/components/Icons";
+import { Check } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/CtaBanner";
-import { services, type IconName } from "@/lib/services";
+import { StudioMockup } from "@/components/mockups/StudioMockup";
+import { BetaSignup } from "@/components/sections/BetaSignup";
+import { steps } from "@/lib/services";
+import { launch } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "How it works",
   description:
-    "Reference architectures and the anatomy of a TechVinya engagement — what we build for travel, healthcare, cybersecurity and AI clients.",
+    "How TechVinya works: describe your business, Vinya AI builds your website, you make it yours and publish, then run enquiries, quotes and bookings from the same workspace.",
   alternates: { canonical: "/work" },
 };
 
-/**
- * We are a new studio, so this page shows reference architectures — the systems
- * we build and how they're put together — rather than client case studies we
- * haven't earned yet. Replace these with real case studies as projects ship.
- */
-const blueprints: {
-  slug: string;
-  icon: IconName;
-  vertical: string;
-  title: string;
-  brief: string;
-  scope: string[];
-  architecture: string[];
-  timeline: string;
-}[] = [
+/** A travel business's day, from the website to the trip, as the beta runs it. */
+const journey = [
+  { title: "Website", body: "A traveller finds your trip on the website Vinya AI wrote." },
+  { title: "Enquiry", body: "They ask about it, on your form or WhatsApp." },
+  { title: "Lead", body: "It lands in your inbox with where it came from, and someone follows up." },
+  { title: "Quote", body: "You send a quote from the itinerary, with taxes worked out." },
+  { title: "Booking", body: "They accept; the booking holds the travellers and their documents." },
+  { title: "Voucher", body: "Suppliers confirm, and the traveller gets their vouchers." },
+];
+
+const principles = [
   {
-    slug: "travel",
-    icon: "compass",
-    vertical: "Travel",
-    title: "Multi-supplier booking platform",
-    brief:
-      "A booking engine that searches several supplier APIs at once, holds inventory during checkout, and reconciles payments and refunds without manual intervention.",
-    scope: [
-      "Federated search across supplier adapters",
-      "Hold-and-confirm reservation flow",
-      "Multi-currency checkout and refunds",
-      "Agent console for manual rebooking",
-    ],
-    architecture: [
-      "Next.js storefront with edge caching",
-      "Supplier adapter services with circuit breakers",
-      "Elasticsearch availability index",
-      "Stripe payments with reconciliation jobs",
-    ],
-    timeline: "10–14 weeks",
+    title: "You approve what goes live",
+    body: "Vinya AI drafts and changes; nothing is published until you check it and say so.",
   },
   {
-    slug: "medical",
-    icon: "pulse",
-    vertical: "Healthcare",
-    title: "Telehealth & patient portal",
-    brief:
-      "A patient-facing portal and clinician console sharing one audited clinical data layer, with encrypted video consultations and EHR write-back.",
-    scope: [
-      "Registration, consent and intake forms",
-      "Encrypted video consultations",
-      "Clinician scheduling and triage queue",
-      "Immutable audit log of every record access",
-    ],
-    architecture: [
-      "Next.js app with SSO (SAML / OIDC)",
-      "FHIR R4 interoperability service",
-      "Postgres with row-level security",
-      "HIPAA-eligible cloud, infrastructure as code",
-    ],
-    timeline: "12–16 weeks",
+    title: "Examples are always marked",
+    body: "Sample trips, reviews and enquiries show you the finished website. They're labelled, never go live, and wait for your real ones.",
   },
   {
-    slug: "cybersecurity",
-    icon: "shield",
-    vertical: "Cybersecurity",
-    title: "Multi-tenant security console",
-    brief:
-      "An analyst-facing platform that ingests events at volume, scores risk, and gives each customer a strictly isolated view of their own estate.",
-    scope: [
-      "Asset inventory and risk scoring",
-      "Alert triage queue with timelines",
-      "Tenant, org and workspace hierarchy",
-      "Exportable compliance evidence",
-    ],
-    architecture: [
-      "Kafka ingestion into ClickHouse",
-      "Go detection and enrichment services",
-      "Row-level tenant isolation in Postgres",
-      "SSO + SCIM, CI-gated security scanning",
-    ],
-    timeline: "12–18 weeks",
+    title: "The AI never sets your prices",
+    body: "Prices, taxes and availability are always yours. Vinya AI only shows example prices on samples while you build.",
   },
   {
-    slug: "ai-chatbots",
-    icon: "spark",
-    vertical: "AI & Chatbots",
-    title: "Cited support assistant",
-    brief:
-      "A customer-facing assistant that answers from your documentation with citations, completes real actions through tools, and escalates cleanly to a human.",
-    scope: [
-      "Document ingestion and hybrid retrieval",
-      "Tool calling into billing and ticketing",
-      "Web, WhatsApp and in-app channels",
-      "Evaluation suite gating every prompt change",
-    ],
-    architecture: [
-      "Claude API behind a provider-agnostic layer",
-      "pgvector retrieval with reranking",
-      "Guardrails: PII redaction, injection defence",
-      "Per-conversation cost and latency telemetry",
-    ],
-    timeline: "6–10 weeks",
+    title: "Each business kept apart",
+    body: "Your data is separated from every other business in the database itself, and every request is checked against who's asking.",
+  },
+  {
+    title: "Accessible and fast",
+    body: "Websites built to be readable by everyone, on any phone, and by the search engines that bring customers.",
+  },
+  {
+    title: "Plain words throughout",
+    body: "No jargon in the Studio or your workspace. If something can't be done, it tells you why.",
   },
 ];
 
@@ -120,127 +58,89 @@ export default function WorkPage() {
     <>
       <section className="relative overflow-hidden border-b border-line pt-16 pb-16 sm:pt-24 sm:pb-20">
         <div className="grid-bg absolute inset-0" aria-hidden="true" />
-        <AuroraBackdrop variant="violet" />
+        <AuroraBackdrop variant="brand" />
         <Container className="relative">
-          <p className="mb-4 font-mono text-[11px] font-medium tracking-[0.22em] text-brand uppercase">Work</p>
-          <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-            The systems we build, in <span className="accent-word">detail</span>.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            We&apos;re a new studio, and we&apos;d rather show you real architecture than
-            invent case studies. Below are the reference builds we work from — scope, stack and
-            realistic timelines. Client case studies will replace them as engagements ship.
-          </p>
-          <div className="mt-9">
-            <Button href="/contact" withArrow>
-              Discuss your build
-            </Button>
+          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr]">
+            <div>
+              <p className="mb-4 font-mono text-[11px] font-medium tracking-[0.22em] text-brand uppercase">
+                How it works
+              </p>
+              <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl">
+                From a description to a <span className="accent-word">running</span> business
+                website.
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
+                You talk; Vinya AI builds. Then the same workspace looks after your website and
+                runs the work it brings in. Here&apos;s the whole path, as the beta works today.
+              </p>
+            </div>
+            <StudioMockup />
           </div>
         </Container>
       </section>
 
       <Section>
         <SectionHeading
-          eyebrow="Reference builds"
-          title="Four blueprints we start from"
-          body="Every project deviates from these — but they show the shape of the work, and what a realistic scope looks like."
+          eyebrow="In Vinya AI Studio"
+          title="Five steps, no templates"
+          body="No forms to fill in, no developer to brief, and no blank page."
         />
-
-        <div className="mt-14 space-y-8">
-          {blueprints.map((bp, i) => (
-            <Reveal key={bp.slug} delay={i * 60}>
-              <article className="card p-8 sm:p-10">
-                <div className="flex flex-wrap items-center gap-4">
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
-                    <Icon name={bp.icon} className="size-5" />
-                  </span>
-                  <Pill>{bp.vertical}</Pill>
-                  <Pill>{bp.timeline}</Pill>
+        <ol className="mt-12 space-y-4">
+          {steps.map((step, i) => (
+            <Reveal key={step.step} as="li" delay={i * 60}>
+              <div className="card grid gap-4 p-7 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-8">
+                <span className="display text-4xl text-brand/40">{step.step}</span>
+                <div>
+                  <h2 className="display text-xl text-white">{step.title}</h2>
+                  <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
                 </div>
-
-                <h3 className="display mt-6 text-2xl text-white">{bp.title}</h3>
-                <p className="mt-3 max-w-3xl leading-relaxed text-muted">{bp.brief}</p>
-
-                <div className="mt-8 grid gap-8 border-t border-line pt-8 md:grid-cols-2">
-                  <div>
-                    <h4 className="text-xs font-semibold tracking-[0.14em] text-white uppercase">
-                      Typical scope
-                    </h4>
-                    <ul className="mt-4 space-y-2.5">
-                      {bp.scope.map((item) => (
-                        <li key={item} className="flex gap-3 text-sm text-muted">
-                          <span
-                            className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand"
-                            aria-hidden="true"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="text-xs font-semibold tracking-[0.14em] text-white uppercase">
-                      Architecture
-                    </h4>
-                    <ul className="mt-4 space-y-2.5">
-                      {bp.architecture.map((item) => (
-                        <li key={item} className="flex gap-3 text-sm text-muted">
-                          <span
-                            className="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent"
-                            aria-hidden="true"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <Link
-                  href={`/services/${bp.slug}`}
-                  className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand"
-                >
-                  See the {bp.vertical.toLowerCase()} practice
-                  <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                </Link>
-              </article>
+              </div>
             </Reveal>
           ))}
-        </div>
+        </ol>
       </Section>
 
-      <Section className="border-t border-line bg-surface/20">
+      <Section className="border-t border-line bg-ink-2/40">
         <SectionHeading
-          eyebrow="Practices"
-          title="Pick the one closest to your product"
+          eyebrow="Behind a travel website"
+          title="From the first enquiry to the voucher"
+          body="Travel is the first industry in the beta. This is what runs behind the website, in the same workspace."
           align="center"
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/services/${s.slug}`}
-              className="card group p-6 hover:border-brand/45 hover:bg-surface"
-            >
-              <span className="inline-flex size-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                <Icon name={s.icon} className="size-5" />
-              </span>
-              <h3 className="display mt-4 text-lg text-white">{s.name}</h3>
-              <p className="mt-2 text-sm text-muted">{s.tagline}</p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-brand">
-                View
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
+        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {journey.map((stage, i) => (
+            <Reveal key={stage.title} as="li" delay={i * 60}>
+              <div className="card h-full p-6">
+                <span className="font-mono text-xs text-brand">0{i + 1}</span>
+                <h3 className="display mt-3 text-lg text-white">{stage.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{stage.body}</p>
+              </div>
+            </Reveal>
           ))}
-        </div>
+        </ol>
       </Section>
 
-      <CtaBanner
-        title="Be the case study."
-        body="We take on a small number of projects at a time, and founding clients get our full attention. Tell us what you're building."
-      />
+      <Section className="border-t border-line">
+        <SectionHeading
+          eyebrow="How we build it"
+          title="The rules Vinya AI works by"
+          body={`These hold in the beta and at launch on ${launch.label}.`}
+        />
+        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {principles.map((p, i) => (
+            <Reveal key={p.title} as="li" delay={i * 50}>
+              <div className="card h-full p-7">
+                <Check className="size-5 text-brand" />
+                <h3 className="display mt-4 text-lg text-white">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+      </Section>
+
+      <BetaSignup />
+      <CtaBanner />
     </>
   );
 }

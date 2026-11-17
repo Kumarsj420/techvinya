@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="16 August 2026">
+    <LegalPage title="Privacy Policy" updated="17 November 2026">
       <p>
         This policy explains what personal information {site.legalName} (&ldquo;{site.name}&rdquo;,
         &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects through this website, why we collect it, and
@@ -21,9 +21,11 @@ export default function PrivacyPage() {
       <h2>Information we collect</h2>
       <ul>
         <li>
-          <strong>Information you give us.</strong> When you submit the contact form we collect your
-          name, email address, company name, the service you selected, an optional budget range and
-          the contents of your message.
+          <strong>Information you give us.</strong> When you register for the beta we collect your
+          name, email address, business name, the kind of business, and anything optional you add:
+          your city, phone or WhatsApp number, what would help you most, and your notes. When you
+          use the contact form we collect your name, email address, business name, what your message
+          is about and the message itself.
         </li>
         <li>
           <strong>Technical information.</strong> Our hosting provider records standard server logs,
@@ -34,8 +36,11 @@ export default function PrivacyPage() {
 
       <h2>How we use it</h2>
       <ul>
-        <li>To reply to your enquiry and discuss a potential engagement.</li>
-        <li>To prepare proposals, estimates and contracts you have asked for.</li>
+        <li>To reply to your message.</li>
+        <li>
+          For beta registrations: to tell you about the beta and the launch, offer you early access
+          and your early-registration discount, and learn what your business needs.
+        </li>
         <li>To protect the site against spam and abuse.</li>
       </ul>
       <p>
@@ -45,9 +50,9 @@ export default function PrivacyPage() {
 
       <h2>Legal basis</h2>
       <p>
-        Where the GDPR applies, we process contact-form data on the basis of legitimate interest in
-        responding to business enquiries, and on the basis of steps taken at your request prior to
-        entering a contract.
+        We process beta registrations on the basis of your consent, given when you register; you can
+        withdraw it at any time by writing to us. Where the GDPR applies, we process contact-form
+        data on the basis of legitimate interest in replying to your message.
       </p>
 
       <h2>Sharing and processors</h2>
@@ -59,8 +64,9 @@ export default function PrivacyPage() {
 
       <h2>Retention</h2>
       <p>
-        Enquiry correspondence is retained for up to 24 months so that we can pick up conversations
-        that resume later, unless you ask us to delete it sooner.
+        Beta registrations are kept until launch and for up to 12 months after it, so we can honour
+        your early-registration discount. Contact-form correspondence is kept for up to 24 months.
+        Either is deleted sooner if you ask.
       </p>
 
       <h2>Your rights</h2>

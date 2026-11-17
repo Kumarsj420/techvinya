@@ -62,10 +62,10 @@ export function Header() {
 
         <div className="hidden md:block">
           <Link
-            href="/contact"
+            href="/beta"
             className="inline-flex items-center rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink shadow-[0_0_24px_-8px_var(--color-brand)] transition hover:bg-brand-soft"
           >
-            Start a project
+            Join the beta
           </Link>
         </div>
 
@@ -126,11 +126,11 @@ export function Header() {
           </div>
 
           <Link
-            href="/contact"
+            href="/beta"
             onClick={close}
             className="mt-7 inline-flex w-full items-center justify-center rounded-full bg-brand px-5 py-3.5 text-sm font-semibold text-ink"
           >
-            Start a project
+            Join the beta
           </Link>
         </div>
       ) : null}

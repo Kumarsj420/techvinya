@@ -1,3 +1,12 @@
+/**
+ * What TechVinya is, in data: the industries it's trained for (their pages keep the old
+ * /services/{slug} addresses, which search engines already know), the five parts of the
+ * platform, and how a business gets from a description to a running website.
+ *
+ * Keep every claim true to what the platform does. No prices anywhere, no invented customers,
+ * numbers or reviews.
+ */
+
 export type IconName =
   | "compass"
   | "pulse"
@@ -8,274 +17,270 @@ export type IconName =
   | "cloud"
   | "design"
   | "chart"
-  | "plug";
+  | "plug"
+  | "inbox";
 
 export type Service = {
   slug: string;
   name: string;
   short: string;
   icon: IconName;
+  /** In the beta now, or the next industries after travel. */
+  status: "beta" | "next";
   tagline: string;
   intro: string;
-  /** Problems clients in this vertical arrive with. */
+  /** What businesses in this industry tell us they struggle with. */
   problems: string[];
-  /** What we actually build for them. */
-  capabilities: { title: string; body: string }[];
-  /** Compliance / standards we build against. */
-  standards: string[];
-  stack: string[];
-  outcomes: { value: string; label: string }[];
+  /** What TechVinya does for them. */
+  features: { title: string; body: string }[];
+  /** Short labels for what's part of it. */
+  included: string[];
   faqs: { q: string; a: string }[];
+};
+
+export const statusLabel: Record<Service["status"], string> = {
+  beta: "In the beta",
+  next: "Coming after travel",
 };
 
 export const services: Service[] = [
   {
     slug: "travel",
-    name: "Travel & Hospitality",
-    short: "Booking engines, OTA platforms and itinerary apps that survive peak season.",
+    name: "Travel businesses",
+    short:
+      "A website that sells your trips, and the back office that runs them: enquiries, quotes, bookings and suppliers.",
     icon: "compass",
-    tagline: "Book, pay, travel — without the 3am pager",
+    status: "beta",
+    tagline: "Your travel website and back office, built by AI in one conversation",
     intro:
-      "Travel products live or die on two things: search that feels instant, and payments that never drop. We build booking engines, OTA marketplaces and traveller apps that stay fast when a flash sale multiplies your traffic tenfold.",
+      "Travel is the first industry TechVinya is trained for. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team works in every day, from the first enquiry to the voucher.",
     problems: [
-      "Supplier and GDS integrations that break silently and lose bookings",
-      "Search and availability queries that crawl once inventory grows",
-      "Payment, refund and cancellation flows that leak money",
-      "Mobile experiences that fall apart on airport wifi",
+      "A website that looked good at launch and hasn't changed since",
+      "Enquiries scattered across WhatsApp, email and phone, and some never answered",
+      "Quotes rebuilt by hand in spreadsheets, with GST and margins worked out each time",
+      "Bookings, travellers' documents and supplier confirmations kept in too many places",
     ],
-    capabilities: [
+    features: [
       {
-        title: "Booking & reservation engines",
-        body: "Real-time availability, hold-and-confirm flows, seat and room maps, dynamic pricing rules and overbooking protection.",
+        title: "Your website, written by Vinya AI",
+        body: "Pages, packages with day-by-day itineraries, photos, reviews, a blog and your policies, written from your description and changed whenever you ask in the chat.",
       },
       {
-        title: "Supplier & GDS integrations",
-        body: "Amadeus, Sabre, Travelport, hotel channel managers and bespoke supplier APIs, wrapped in a normalised internal contract with retries and circuit breakers.",
+        title: "Every enquiry in one inbox",
+        body: "Website forms and campaign pages land as leads, one per person, with where they came from and who's following up.",
       },
       {
-        title: "Payments & settlement",
-        body: "Multi-currency checkout, split payments, partial refunds and reconciliation via Stripe, Razorpay or your acquirer of choice.",
+        title: "Quotes from your itineraries",
+        body: "Turn an itinerary into a quote with your costs, margin, GST and TCS worked out for you, and share it on a page in your website's style.",
       },
       {
-        title: "Traveller mobile apps",
-        body: "Offline-first itineraries, e-tickets and boarding passes, push notifications for gate and schedule changes.",
+        title: "Bookings, travellers and documents",
+        body: "A booking from the accepted quote, with who's travelling, their documents kept private, and follow-ups for your team.",
       },
       {
-        title: "Ops & agent consoles",
-        body: "Internal tooling for support teams — rebooking, manual overrides, audit trails and refund approvals.",
+        title: "Suppliers and vouchers",
+        body: "Hotels, cabs and guides on each booking, with confirmations, what you owe them and vouchers your travellers can open.",
+      },
+      {
+        title: "Campaigns that count",
+        body: "Landing pages for an offer or an ad, with every enquiry and booking traced back to the campaign that brought it.",
       },
     ],
-    standards: ["PCI-DSS aware checkout", "GDPR", "WCAG 2.2 AA", "IATA / NDC data models"],
-    stack: [
-      "Next.js",
-      "React Native",
-      "Node.js",
-      "PostgreSQL",
-      "Elasticsearch",
-      "Redis",
-      "Stripe",
-      "AWS",
-    ],
-    outcomes: [
-      { value: "<300ms", label: "typical search response" },
-      { value: "99.95%", label: "checkout availability target" },
-      { value: "10×", label: "peak traffic headroom" },
+    included: [
+      "Packages and itineraries",
+      "Enquiry form with WhatsApp",
+      "Leads and follow-ups",
+      "Quotes with GST and TCS",
+      "Bookings and travellers",
+      "Suppliers and vouchers",
+      "Invoices",
+      "Campaign pages",
+      "Blog and reviews",
+      "Site search",
+      "Your own domain",
     ],
     faqs: [
       {
-        q: "Can you integrate with our existing supplier contracts?",
-        a: "Yes. We build an adapter layer per supplier so a flaky partner API degrades gracefully instead of taking down search. Adding a new supplier later becomes a contained piece of work rather than a rewrite.",
+        q: "Do I need to know anything about building websites?",
+        a: "No. You describe your business the way you'd tell a new colleague, and Vinya AI builds the site. You change it by asking in the chat or by clicking on what you want to change.",
       },
       {
-        q: "Do you handle the mobile app as well as the web platform?",
-        a: "We do. Most travel clients start with a responsive web booking flow and add a React Native app once the funnel is proven, sharing the same API and design system.",
+        q: "Can I keep my own domain?",
+        a: "Yes. Connect the domain you already own and your website is served there.",
+      },
+      {
+        q: "Does the AI set my trip prices?",
+        a: "Never. Vinya AI can show example prices on sample trips while you build, so the site looks complete. Real prices are always the ones you type, and nothing goes live until you've checked it.",
       },
     ],
   },
   {
     slug: "medical",
-    name: "Healthcare & MedTech",
-    short: "Patient portals, telehealth and clinical tooling built for audit day.",
+    name: "Health practices",
+    short:
+      "Websites and daily tools for clinics, therapists and wellness studios, after travel.",
     icon: "pulse",
-    tagline: "Clinical-grade software, startup delivery speed",
+    status: "next",
+    tagline: "Health practices are next: register now to help shape it",
     intro:
-      "Healthcare software carries a burden ordinary products don't: every record is sensitive, every action is auditable, and every integration touches a system built decades ago. We build patient-facing and clinician-facing products that pass review without slowing your roadmap to a crawl.",
+      "After travel, TechVinya is being trained for health practices: clinics, therapists, diagnostic centres and wellness studios. The same platform, with a website Vinya AI writes for your practice and the daily tools your front desk needs. Register for the beta and tell us how your practice works.",
     problems: [
-      "Compliance treated as a bolt-on, discovered weeks before an audit",
-      "Patient data spread across tools with no coherent access model",
-      "EHR and lab integrations that stall pilots for months",
-      "Clinician workflows so clumsy that staff quietly revert to paper",
+      "A website that doesn't say clearly what you treat, who you are and how to book",
+      "Appointment requests arriving by phone, WhatsApp and walk-in, with no single list",
+      "Class and session timetables that are out of date the moment they're printed",
+      "No time to keep the website, reviews and listings current",
     ],
-    capabilities: [
+    features: [
       {
-        title: "Patient portals & intake",
-        body: "Registration, consent capture, appointment booking, digital forms, secure document exchange and results delivery.",
+        title: "A website written for your practice",
+        body: "Your services, your team, your timings and how to reach you, written by Vinya AI and kept current by asking in the chat.",
       },
       {
-        title: "Telehealth & remote care",
-        body: "Encrypted video consultations, waiting rooms, e-prescriptions, follow-up scheduling and post-visit summaries.",
+        title: "Requests in one place",
+        body: "Enquiries and requests from your website in one inbox, with who's following up on each.",
       },
       {
-        title: "EHR & interoperability",
-        body: "HL7 v2 and FHIR R4 integrations, lab and imaging feeds, and a normalised clinical data layer your team can actually query.",
+        title: "Timetables and lists you keep adding to",
+        body: "Classes, sessions and services as lists your website shows and your team updates in one place.",
       },
       {
-        title: "Clinician & admin consoles",
-        body: "Scheduling, triage queues, care-plan tracking and reporting designed around how staff actually work a shift.",
-      },
-      {
-        title: "Audit & access control",
-        body: "Role-based permissions, immutable audit logs, encryption at rest and in transit, data-retention policies and breach playbooks.",
+        title: "Shaped by early practices",
+        body: "Practices that register now tell us what their day looks like, and the tools are built around it.",
       },
     ],
-    standards: ["HIPAA-aligned", "GDPR", "HL7 v2 / FHIR R4", "ISO 27001 practices", "WCAG 2.2 AA"],
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "FHIR server",
-      "AWS / Azure",
-      "Terraform",
-    ],
-    outcomes: [
-      { value: "100%", label: "of privileged actions logged" },
-      { value: "AES-256", label: "encryption at rest" },
-      { value: "SSO", label: "SAML & OIDC ready" },
+    included: [
+      "Practice website",
+      "Services and team pages",
+      "Timetables and lists",
+      "Enquiry inbox",
+      "Your own domain",
     ],
     faqs: [
       {
-        q: "Are you able to sign a BAA?",
-        a: "We work under a BAA and build on HIPAA-eligible infrastructure. We'll also walk your compliance lead through the data-flow diagram and access model before a line of production code ships.",
+        q: "When will it be ready for health practices?",
+        a: "After travel. Practices that register for the beta hear first, can join early, and get the early-registration discount.",
       },
       {
-        q: "We already have an EHR. Can you build around it?",
-        a: "That's the common case. We integrate over FHIR or HL7 where the vendor supports it, and build a thin interoperability service when they don't, so your product isn't blocked on their roadmap.",
+        q: "Will it handle patient records?",
+        a: "Not at first. Sensitive health records need protections we'll build and explain before we offer them. Tell us what you need when you register.",
       },
     ],
   },
   {
     slug: "cybersecurity",
-    name: "Cybersecurity",
-    short: "Security dashboards, detection tooling and hardened product platforms.",
+    name: "Security firms",
+    short:
+      "Websites and lead handling for cybersecurity consultancies and service providers, after travel.",
     icon: "shield",
-    tagline: "Ship a security product your buyers will trust",
+    status: "next",
+    tagline: "Security firms are next: register now to help shape it",
     intro:
-      "Security startups are held to the standard they sell. We build the product side of cybersecurity companies — consoles, agents, reporting and multi-tenant platforms — and we harden them the way your own customers would want them hardened.",
+      "Cybersecurity consultancies and service providers are another industry TechVinya is being trained for. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
     problems: [
-      "A strong detection engine wrapped in a dashboard nobody wants to use",
-      "Multi-tenancy retrofitted late, leaking data across customer boundaries",
-      "Findings without prioritisation, so analysts drown in noise",
-      "Enterprise deals stalled on SSO, audit logs and SOC 2 evidence",
+      "Service pages that are either too technical or too vague for the people who buy",
+      "Enquiries from forms, events and referrals that aren't tracked anywhere",
+      "Proof of expertise (talks, write-ups, certifications) scattered across the web",
+      "No time to keep the website current while delivering engagements",
     ],
-    capabilities: [
+    features: [
       {
-        title: "Security consoles & dashboards",
-        body: "Asset inventories, risk scoring, alert triage queues, timeline views and drill-downs analysts can move through quickly.",
+        title: "A website buyers understand",
+        body: "Your services, your approach and your credentials, written by Vinya AI in plain words, and changed by asking.",
       },
       {
-        title: "Multi-tenant SaaS platforms",
-        body: "Tenant isolation, org and workspace hierarchies, granular RBAC, API keys and per-tenant data residency.",
+        title: "Every enquiry tracked",
+        body: "Website and campaign enquiries in one inbox, with where they came from and who's following up.",
       },
       {
-        title: "Detection & data pipelines",
-        body: "Log ingestion, normalisation, enrichment, rule and anomaly evaluation, and alert routing at volume.",
+        title: "Your expertise, organised",
+        body: "Write-ups, talks and certifications as lists your website shows and you keep adding to.",
       },
       {
-        title: "Compliance reporting",
-        body: "Evidence collection, control mapping, exportable reports and customer-facing trust pages.",
-      },
-      {
-        title: "Secure engineering practice",
-        body: "Threat modelling, secrets management, dependency and container scanning, and CI gates that block insecure builds.",
+        title: "Built with early firms",
+        body: "Firms that register now help decide what comes after the website.",
       },
     ],
-    standards: ["SOC 2 readiness", "ISO 27001 practices", "OWASP ASVS", "NIST CSF alignment"],
-    stack: [
-      "Next.js",
-      "Go / Node.js",
-      "PostgreSQL",
-      "ClickHouse",
-      "Kafka",
-      "Kubernetes",
-      "Terraform",
-    ],
-    outcomes: [
-      { value: "Row-level", label: "tenant isolation by default" },
-      { value: "SSO + SCIM", label: "enterprise-ready auth" },
-      { value: "CI-gated", label: "SAST, SCA & secret scanning" },
+    included: [
+      "Firm website",
+      "Service pages",
+      "Write-ups and talks",
+      "Enquiry inbox",
+      "Your own domain",
     ],
     faqs: [
       {
-        q: "Do you do penetration testing?",
-        a: "We're a product engineering team, not an offensive-security firm. We build securely, threat-model with you and prepare the codebase and evidence for a third-party pentest — then fix what the report finds.",
+        q: "When will it be ready for security firms?",
+        a: "After travel. Firms that register for the beta hear first, can join early, and get the early-registration discount.",
       },
       {
-        q: "How do you handle secrets and access on our infrastructure?",
-        a: "Least privilege, scoped short-lived credentials, no shared logins and everything in your own secrets manager. We're happy to work entirely inside your cloud account and tooling.",
+        q: "How is my data kept apart from other businesses?",
+        a: "Every business's data is kept separate in the database itself, not just in the app's code, and every request is checked against who's asking.",
       },
     ],
   },
   {
     slug: "ai-chatbots",
-    name: "AI & Chatbots",
-    short: "RAG assistants and agent workflows that answer from your data, not their imagination.",
+    name: "Vinya AI",
+    short:
+      "The AI behind TechVinya: it builds your website from a conversation and changes it whenever you ask.",
     icon: "spark",
-    tagline: "Assistants that are actually right",
+    status: "beta",
+    tagline: "Meet Vinya AI: describe your business, and watch your website come together",
     intro:
-      "A demo chatbot takes an afternoon. A chatbot you can put in front of paying customers takes retrieval that finds the right document, guardrails that refuse gracefully, and evaluation that tells you when a change made things worse. That's the part we build.",
+      "Vinya AI is the assistant at the heart of TechVinya. It's trained for specific industries, so it already knows what a travel agency's website needs. Tell it about your business in plain words, and it plans the pages, writes them, finds photos and fills in examples so you see the whole thing. Then keep talking to it to change anything.",
     problems: [
-      "Confident, fluent, wrong answers reaching real customers",
-      "No way to measure whether a prompt change improved anything",
-      "Token costs that scale faster than revenue",
-      "Bots that can answer questions but can't complete an action",
+      "Website builders that hand you a blank template and leave the writing to you",
+      "Agencies that take weeks for every small change",
+      "Generic AI that doesn't know how your industry works",
+      "Websites that stop at launch while the business keeps moving",
     ],
-    capabilities: [
+    features: [
       {
-        title: "RAG assistants",
-        body: "Document ingestion, chunking, hybrid search with reranking and citation-backed answers over your knowledge base, docs or ticket history.",
+        title: "Builds from a conversation",
+        body: "Describe your business once. Vinya AI plans your pages, writes them, picks photos and adds examples, and you watch it happen.",
       },
       {
-        title: "Agentic workflows",
-        body: "Tool and function calling wired into your real systems — booking, refunds, ticket creation, CRM updates — with human approval where it matters.",
+        title: "Changes whatever you ask",
+        body: "New pages, sections, colours, fonts, spacing: ask in your own words and see it change. Undo is always one click away.",
       },
       {
-        title: "Support deflection & handoff",
-        body: "Web, WhatsApp, Slack and in-app widgets, with clean escalation into Zendesk, Intercom or Freshdesk and full conversation context.",
+        title: "Knows your industry",
+        body: "Trained for specific industries, starting with travel, so it knows packages need itineraries and enquiries need follow-ups.",
       },
       {
-        title: "Evaluation & observability",
-        body: "Golden test sets, regression runs on every prompt change, hallucination and refusal tracking, per-conversation cost and latency dashboards.",
+        title: "Remembers your business",
+        body: "Your chats are saved, so Vinya AI picks up where you left off and knows what you've already decided.",
       },
       {
-        title: "Guardrails & safety",
-        body: "Prompt-injection defences, PII redaction, scope limiting, refusal behaviour and complete audit trails of what the model was shown.",
+        title: "Shows examples, never makes things up",
+        body: "Sample trips, reviews and enquiries are clearly marked, never go live, and wait for you to replace them with your own.",
+      },
+      {
+        title: "You stay in charge",
+        body: "Nothing is published until you say so. Vinya AI never sets your prices, and a harmful request is refused.",
       },
     ],
-    standards: ["Prompt-injection hardening", "PII redaction", "GDPR", "Model-agnostic architecture"],
-    stack: [
-      "Claude API",
-      "OpenAI",
-      "TypeScript",
-      "Python",
-      "pgvector",
-      "LangGraph",
-      "Next.js",
-      "Vercel AI SDK",
-    ],
-    outcomes: [
-      { value: "Cited", label: "answers traceable to a source" },
-      { value: "Eval-gated", label: "no prompt ships untested" },
-      { value: "Portable", label: "swap models without a rewrite" },
+    included: [
+      "Website from a description",
+      "Changes by chat",
+      "Edit by clicking",
+      "Saved chats",
+      "Marked sample content",
+      "Free photo library",
+      "One-click undo",
     ],
     faqs: [
       {
-        q: "Which model do you build on?",
-        a: "We keep the provider behind an interface and pick per workload — usually Claude for reasoning-heavy tasks and a smaller, cheaper model for classification and routing. You're never locked into one vendor's pricing.",
+        q: "Is Vinya AI a chatbot for my website's visitors?",
+        a: "Not at first. Vinya AI is the assistant that builds and changes your website with you. Tell us when you register if you'd like a visitor chat too.",
       },
       {
-        q: "Will our data be used to train a model?",
-        a: "No. We use enterprise API tiers with training disabled, and for sensitive deployments we can keep retrieval and storage entirely inside your own cloud account.",
+        q: "Will the AI publish things without me?",
+        a: "No. Vinya AI drafts and changes; you check and publish. Anything it writes as an example is marked and never goes live.",
+      },
+      {
+        q: "Which languages can I use?",
+        a: "Write to it in English today. Tell us which other languages your customers use when you register.",
       },
     ],
   },
@@ -285,114 +290,107 @@ export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);
 }
 
-/** Cross-cutting engineering capabilities shown on the home page. */
-export const capabilities: { icon: IconName; title: string; body: string }[] = [
+/** The five parts of the platform, as the home page and industry pages describe them. */
+export const pillars: {
+  id: string;
+  icon: IconName;
+  name: string;
+  title: string;
+  body: string;
+  points: string[];
+}[] = [
   {
-    icon: "code",
-    title: "Web application development",
-    body: "Next.js and React products with server-rendered performance, typed end to end, built to still be maintainable at version twelve.",
-  },
-  {
-    icon: "phone",
-    title: "Mobile apps",
-    body: "React Native and Flutter apps that share business logic with your web platform and ship to both stores from one codebase.",
-  },
-  {
-    icon: "plug",
-    title: "APIs & integrations",
-    body: "REST and GraphQL services, third-party integrations, webhooks and event pipelines that fail loudly instead of silently.",
-  },
-  {
-    icon: "spark",
-    title: "AI engineering",
-    body: "Retrieval, agents, evaluation and cost control — AI features that hold up under real customer traffic.",
-  },
-  {
-    icon: "cloud",
-    title: "Cloud & DevOps",
-    body: "Infrastructure as code, CI/CD, observability and on-call runbooks on AWS, GCP or Azure. No snowflake servers.",
-  },
-  {
+    id: "studio",
     icon: "design",
-    title: "Product design",
-    body: "Discovery, user flows, interface design and an accessible design system your team can build on without us.",
+    name: "Vinya AI Studio",
+    title: "Build your website by talking",
+    body: "Describe your business and Vinya AI writes your website: pages, photos, packages and examples. Keep changing it by chat, or click anything to edit it yourself.",
+    points: [
+      "A full website from one description",
+      "Changes by chat, with one-click undo",
+      "Click any text, photo or section to edit",
+      "Publish when you're ready, on your own domain",
+    ],
+  },
+  {
+    id: "care",
+    icon: "shield",
+    name: "Care",
+    title: "Your website, looked after",
+    body: "Hosting, security and speed are taken care of, so your website keeps working while you run the business.",
+    points: [
+      "Hosting and secure connections included",
+      "Fast pages that search engines can read",
+      "Accessible to every visitor",
+      "Each business's data kept apart",
+    ],
+  },
+  {
+    id: "operate",
+    icon: "inbox",
+    name: "Operate",
+    title: "The daily work, in one place",
+    body: "Enquiries, follow-ups, quotes and bookings in the same workspace as your website, built for how your industry works.",
+    points: [
+      "Every enquiry in one inbox",
+      "Follow-ups for each person on your team",
+      "Quotes and bookings (travel)",
+      "Your team with their own access",
+    ],
+  },
+  {
+    id: "grow",
+    icon: "chart",
+    name: "Grow",
+    title: "See what brings business in",
+    body: "Campaign pages, a blog and reviews bring people to you, and you see which ones turn into enquiries and bookings.",
+    points: [
+      "Campaign pages for every offer",
+      "Each enquiry traced to its source",
+      "Blog and reviews on your website",
+      "Search engine basics done for you",
+    ],
+  },
+  {
+    id: "connect",
+    icon: "plug",
+    name: "Connect",
+    title: "The apps you already use",
+    body: "Your website and workspace connect to the apps your business already relies on, starting with WhatsApp and email.",
+    points: [
+      "WhatsApp on your website",
+      "Email for enquiries and updates",
+      "Your own domain",
+      "More connections through the beta",
+    ],
   },
 ];
 
-export const process = [
+/** From a description to a running website. */
+export const steps = [
   {
     step: "01",
-    title: "Discover",
-    duration: "Week 1",
-    body: "We map the problem, the users and the constraints — technical, regulatory and commercial. You leave with a scoped backlog, an architecture sketch and a fixed estimate.",
+    title: "Describe your business",
+    body: "Tell Vinya AI what you do, who your customers are and where you work, in your own words.",
   },
   {
     step: "02",
-    title: "Design",
-    duration: "Weeks 2–3",
-    body: "Flows, wireframes and a working interface prototype. We validate the risky parts with real users before they become expensive to change.",
+    title: "Watch it build",
+    body: "Vinya AI plans your pages, writes them, finds photos and adds marked examples, so you see your whole website straight away.",
   },
   {
     step: "03",
-    title: "Build",
-    duration: "Weeks 3–8",
-    body: "Two-week sprints with a demo at the end of each one. Code review, automated tests and a staging environment you can click through from day one.",
+    title: "Make it yours",
+    body: "Ask for changes in the chat or click anything to edit. Replace the examples with your real trips, reviews and details.",
   },
   {
     step: "04",
-    title: "Launch",
-    duration: "Week 8+",
-    body: "Production hardening, load testing, monitoring, alerting and a documented runbook. We stay on-call through the first weeks of live traffic.",
+    title: "Publish",
+    body: "Check it, publish it, and connect your own domain. Nothing goes live until you say so.",
   },
   {
     step: "05",
-    title: "Scale",
-    duration: "Ongoing",
-    body: "Iteration on real usage data, performance work and a clean handover to your in-house team whenever you're ready to take it over.",
-  },
-];
-
-export const engagements = [
-  {
-    name: "MVP Sprint",
-    price: "From $12k",
-    duration: "6–8 weeks",
-    summary: "Get a credible, investable product in front of real users.",
-    features: [
-      "Discovery workshop & scoped backlog",
-      "Product design and design system",
-      "Production-ready web application",
-      "Cloud setup, CI/CD and monitoring",
-      "2 weeks of post-launch support",
-    ],
-    highlight: false,
-  },
-  {
-    name: "Product Partner",
-    price: "Monthly retainer",
-    duration: "3+ months",
-    summary: "A dedicated squad that behaves like your in-house engineering team.",
-    features: [
-      "Dedicated engineers, designer and tech lead",
-      "Two-week sprints with demos",
-      "Roadmap and architecture ownership",
-      "Security and compliance workstream",
-      "Slack access and 24h response",
-    ],
-    highlight: true,
-  },
-  {
-    name: "Rescue & Scale",
-    price: "From $6k",
-    duration: "2–4 weeks",
-    summary: "Inherit a codebase that's slowing you down and make it move again.",
-    features: [
-      "Code, architecture and security audit",
-      "Performance and cost profiling",
-      "Prioritised remediation plan",
-      "Hands-on fixes for critical issues",
-      "Handover documentation",
-    ],
-    highlight: false,
+    title: "Run and grow",
+    body: "Answer enquiries, send quotes, manage bookings and see what's working, from the same workspace.",
   },
 ];

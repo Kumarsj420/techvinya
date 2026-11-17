@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Container, Section, SectionHeading, Button } from "@/components/ui";
+import { Container, Section, SectionHeading, Button, Badge } from "@/components/ui";
 import { AuroraBackdrop } from "@/components/fx/Backdrop";
 import { Icon, ArrowRight, Check } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/CtaBanner";
-import { services, getService } from "@/lib/services";
-import { site } from "@/lib/site";
+import { VinyaMark } from "@/components/VinyaMark";
+import { BetaSignup } from "@/components/sections/BetaSignup";
+import { businessTypes } from "@/lib/beta";
+import { services, getService, statusLabel } from "@/lib/services";
+import { launch, site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -15,18 +18,30 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
+/** What a page's search title calls it: the industry's website builder, or Vinya AI itself. */
+const seoTitle = (slug: string, name: string) =>
+  slug === "ai-chatbots" ? "Vinya AI: the AI that builds your website" : `AI website builder for ${name.toLowerCase()}`;
+
+/** The beta form's kind of business for each industry, so the page starts the form on it. */
+const formType: Record<string, string> = {
+  travel: businessTypes[0],
+  medical: businessTypes[2],
+  cybersecurity: businessTypes[3],
+};
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
 
   if (!service) return { title: "Not found" };
 
+  const title = seoTitle(service.slug, service.name);
   return {
-    title: `${service.name} software development`,
+    title,
     description: service.short,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.name} software development | ${site.name}`,
+      title: `${title} | ${site.name}`,
       description: service.short,
       url: `${site.url}/services/${service.slug}`,
     },
@@ -40,6 +55,7 @@ export default async function ServicePage({ params }: Params) {
   if (!service) notFound();
 
   const others = services.filter((s) => s.slug !== service.slug);
+  const isVinya = service.slug === "ai-chatbots";
 
   return (
     <>
@@ -55,17 +71,26 @@ export default async function ServicePage({ params }: Params) {
             </Link>
             <span aria-hidden="true">/</span>
             <Link href="/services" className="transition hover:text-brand">
-              Services
+              Industries
             </Link>
             <span aria-hidden="true">/</span>
             <span className="text-muted">{service.name}</span>
           </nav>
 
-          <span className="inline-flex size-14 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
-            <Icon name={service.icon} className="size-7" />
-          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            {isVinya ? (
+              <VinyaMark className="size-14" priority />
+            ) : (
+              <span className="inline-flex size-14 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
+                <Icon name={service.icon} className="size-7" />
+              </span>
+            )}
+            <Badge>
+              {isVinya ? `In the beta · launching ${launch.label}` : statusLabel[service.status]}
+            </Badge>
+          </div>
 
-          <h1 className="mt-7 max-w-3xl text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl lg:text-6xl">
+          <h1 className="display mt-7 max-w-3xl text-4xl text-balance text-white sm:text-5xl lg:text-6xl">
             {service.tagline}
           </h1>
 
@@ -74,43 +99,38 @@ export default async function ServicePage({ params }: Params) {
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button href={`/contact?service=${service.slug}`} withArrow>
-              Discuss a {service.name.split(" ")[0].toLowerCase()} project
+            <Button href="#beta" withArrow>
+              Register for the beta
             </Button>
-            <Button href="/services" variant="secondary">
-              All services
+            <Button href="/work" variant="secondary">
+              See how it works
             </Button>
           </div>
-
-          <div className="mt-14 grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
-            {service.outcomes.map((o) => (
-              <div key={o.label}>
-                <p className="text-2xl font-semibold tracking-tight text-white">{o.value}</p>
-                <p className="mt-1.5 text-sm text-faint">{o.label}</p>
-              </div>
-            ))}
-          </div>
+          <p className="mt-6 flex items-center gap-2.5 text-sm text-muted">
+            <Check className="size-4 shrink-0 text-brand" />
+            Launching {launch.label}. Early registrants get a big discount.
+          </p>
         </Container>
       </section>
 
       {/* Problems */}
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <SectionHeading
-            eyebrow="The usual starting point"
-            title="What tends to be broken when clients call us"
-            body="If two or three of these sound familiar, we've almost certainly fixed them before."
+            eyebrow={isVinya ? "Why it's different" : "Sound familiar?"}
+            title={isVinya ? "What other builders leave to you" : "What gets in the way today"}
+            body={
+              isVinya
+                ? "Vinya AI was built for the parts that usually take the longest."
+                : "If two or three of these sound like your week, TechVinya is built for you."
+            }
           />
-
           <ul className="space-y-4">
             {service.problems.map((problem, i) => (
               <Reveal key={problem} as="li" delay={i * 60}>
-                <div className="flex gap-4 rounded-xl border border-line bg-surface/40 p-6">
-                  <span
-                    className="mt-2 size-1.5 shrink-0 rounded-full bg-brand"
-                    aria-hidden="true"
-                  />
-                  <p className="leading-relaxed text-muted">{problem}</p>
+                <div className="card flex gap-4 p-5">
+                  <span className="font-mono text-sm text-brand">0{i + 1}</span>
+                  <p className="text-body">{problem}</p>
                 </div>
               </Reveal>
             ))}
@@ -118,71 +138,48 @@ export default async function ServicePage({ params }: Params) {
         </div>
       </Section>
 
-      {/* Capabilities */}
+      {/* What TechVinya does */}
       <Section className="border-t border-line bg-surface/20">
         <SectionHeading
-          eyebrow="What we build"
-          title={`${service.name} systems, end to end`}
-          body="Scoped to what your product actually needs — we don't sell modules you won't use."
+          eyebrow={isVinya ? "What Vinya AI does" : "What TechVinya does for you"}
+          title={isVinya ? "Your website, from a conversation" : `Built for ${service.name.toLowerCase()}`}
+          body={
+            service.status === "beta"
+              ? "In the beta now, and ready at launch."
+              : "What we're shaping now, with the businesses that register."
+          }
         />
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {service.capabilities.map((cap, i) => (
-            <Reveal key={cap.title} delay={i * 60}>
-              <div className="card h-full p-8 hover:border-brand/35">
-                <span className="font-mono text-xs text-brand">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="display mt-3 text-lg text-white">{cap.title}</h3>
-                <p className="mt-3 leading-relaxed text-muted">{cap.body}</p>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {service.features.map((feature, i) => (
+            <Reveal key={feature.title} delay={i * 50}>
+              <div className="card h-full p-7 hover:border-brand/35">
+                <span className="font-mono text-xs text-brand">0{i + 1}</span>
+                <h3 className="display mt-3 text-lg text-white">{feature.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{feature.body}</p>
               </div>
             </Reveal>
           ))}
         </div>
-      </Section>
 
-      {/* Standards + stack */}
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="card p-8 sm:p-10">
-            <h2 className="display text-2xl text-white">Built to these standards</h2>
-            <p className="mt-3 leading-relaxed text-muted">
-              Compliance and accessibility requirements shape the architecture from the first
-              sprint, so they never become a launch blocker.
-            </p>
-            <ul className="mt-7 space-y-3.5">
-              {service.standards.map((s) => (
-                <li key={s} className="flex items-center gap-3 text-body">
-                  <Check className="size-4 shrink-0 text-brand" />
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="card p-8 sm:p-10">
-            <h2 className="display text-2xl text-white">Typical stack</h2>
-            <p className="mt-3 leading-relaxed text-muted">
-              Boring, well-supported technology chosen for the next five years of your product —
-              not for our CV.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-2.5">
-              {service.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-lg border border-line bg-ink/60 px-3.5 py-2 font-mono text-sm text-muted"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className="card mt-10 p-8 sm:p-10">
+          <h2 className="display text-2xl text-white">
+            {service.status === "beta" ? "What's included" : "What it starts with"}
+          </h2>
+          <ul className="mt-6 grid gap-x-8 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {service.included.map((item) => (
+              <li key={item} className="flex items-center gap-3 text-body">
+                <Check className="size-4 shrink-0 text-brand" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
       {/* FAQ */}
-      <Section className="border-t border-line bg-surface/20">
-        <SectionHeading eyebrow="FAQ" title={`${service.name} questions`} />
+      <Section className="border-t border-line">
+        <SectionHeading eyebrow="FAQ" title={`Questions about ${isVinya ? "Vinya AI" : service.name.toLowerCase()}`} />
 
         <div className="mt-10 max-w-3xl divide-y divide-line border-y border-line">
           {service.faqs.map((faq) => (
@@ -209,9 +206,11 @@ export default async function ServicePage({ params }: Params) {
         </div>
       </Section>
 
-      {/* Other practices */}
-      <Section>
-        <h2 className="display text-2xl text-white">Other practices</h2>
+      <BetaSignup {...(formType[service.slug] ? { defaultType: formType[service.slug] } : {})} />
+
+      {/* Others */}
+      <Section className="border-t border-line">
+        <h2 className="display text-2xl text-white">{isVinya ? "Industries" : "More from TechVinya"}</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {others.map((other) => (
             <Link
@@ -223,8 +222,11 @@ export default async function ServicePage({ params }: Params) {
                 <Icon name={other.icon} className="size-5" />
               </span>
               <h3 className="display mt-4 text-lg text-white">{other.name}</h3>
+              <p className="mt-1 text-xs text-faint">
+                {other.slug === "ai-chatbots" ? "The AI behind it all" : statusLabel[other.status]}
+              </p>
               <span className="mt-3 inline-flex items-center gap-1.5 text-sm text-brand">
-                View
+                Learn more
                 <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
               </span>
             </Link>
@@ -232,22 +234,20 @@ export default async function ServicePage({ params }: Params) {
         </div>
       </Section>
 
-      <CtaBanner
-        title={`Building something in ${service.name.toLowerCase()}?`}
-        body="Tell us where you are — an idea, a prototype, or a product that needs to scale. We'll give you a straight read on scope, timeline and cost."
-      />
+      <CtaBanner />
 
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "Service",
-            name: `${service.name} software development`,
+            "@type": "SoftwareApplication",
+            name: isVinya ? "Vinya AI" : `${site.name} for ${service.name.toLowerCase()}`,
             description: service.short,
-            provider: { "@type": "Organization", name: site.name, url: site.url },
-            areaServed: "Worldwide",
-            serviceType: service.name,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+            publisher: { "@type": "Organization", name: site.name, url: site.url },
+            releaseDate: launch.iso,
           }),
         }}
       />

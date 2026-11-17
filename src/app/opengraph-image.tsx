@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/lib/site";
 
-export const alt = `${site.name} — ${site.tagline}`;
+export const alt = `${site.name}: ${site.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,16 +52,16 @@ export default async function OpengraphImage() {
               maxWidth: 940,
             }}
           >
-            We build the software your startup is judged on.
+            Your business website, built by AI that knows your industry.
           </div>
           <div style={{ marginTop: 26, fontSize: 28, color: "#94a3b8", maxWidth: 900 }}>
-            Web, mobile and AI product engineering for travel, healthcare, cybersecurity and
-            chatbot companies.
+            Meet Vinya AI. Beta registrations open; launching 1 January 2027. Early
+            registrants get a big launch discount.
           </div>
         </div>
 
         <div style={{ display: "flex", gap: 14 }}>
-          {["Travel", "Healthcare", "Cybersecurity", "AI & Chatbots"].map((tag) => (
+          {["Vinya AI Studio", "Care", "Operate", "Grow", "Connect"].map((tag) => (
             <div
               key={tag}
               style={{

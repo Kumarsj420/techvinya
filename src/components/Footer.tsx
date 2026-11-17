@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { site } from "@/lib/site";
+import { launch, site } from "@/lib/site";
 import { services } from "@/lib/services";
 
 /** Only the networks with a URL configured are rendered. */
@@ -25,10 +25,11 @@ const socials = [
 const socialLinks = socials.filter((s) => s.href);
 
 const company = [
+  { label: "Register for the beta", href: "/beta" },
+  { label: "Platform", href: "/#platform" },
+  { label: "How it works", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Work", href: "/work" },
-  { label: "Process", href: "/#process" },
-  { label: "Engagements", href: "/#engagements" },
+  { label: "Our products", href: "/#products" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -40,8 +41,8 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-              Product engineering for travel, healthcare, cybersecurity and AI startups. We design,
-              build and ship software that holds up in production.
+              The AI website builder trained for your industry. Vinya AI builds your website; TechVinya
+              looks after it, runs your daily work and helps you grow. Launching {launch.label}.
             </p>
             {socialLinks.length > 0 ? (
               <div className="mt-6 flex gap-3">

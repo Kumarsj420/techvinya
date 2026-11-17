@@ -11,17 +11,17 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Use" updated="16 August 2026">
+    <LegalPage title="Terms of Use" updated="17 November 2026">
       <p>
-        These terms govern your use of this website. They do not govern any engagement between{" "}
-        {site.legalName} and a client — that is covered by a separate written agreement.
+        These terms govern your use of this website. They do not govern your use of the{" "}
+        {site.name} platform, which has its own terms when you sign up.
       </p>
 
       <h2>Use of the site</h2>
       <p>
         You may browse and reference this site for lawful purposes. You may not attempt to gain
         unauthorised access to it, interfere with its operation, or use automated systems to submit
-        the contact form.
+        its forms.
       </p>
 
       <h2>Content and intellectual property</h2>
@@ -31,11 +31,19 @@ export default function TermsPage() {
         our written permission.
       </p>
 
+      <h2>The beta and the launch</h2>
+      <p>
+        Registering for the beta reserves your interest; it isn&apos;t a contract or an order, and
+        it doesn&apos;t commit you to anything. We plan to launch on 1 January 2027 and to open beta
+        places before then, in the order businesses register. Dates and features may change as we
+        build. The early-registration discount and its conditions will be set out to registered
+        businesses before launch.
+      </p>
+
       <h2>No warranty</h2>
       <p>
-        The content here is provided for general information. Descriptions of services, timelines
-        and indicative pricing are illustrative and do not constitute an offer or a binding quote.
-        Any commitment we make is set out in a signed statement of work.
+        The content here is provided for general information. Descriptions of the platform and its
+        features are of what we are building and may change before launch.
       </p>
 
       <h2>Limitation of liability</h2>

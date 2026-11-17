@@ -35,9 +35,9 @@ const phone = env.phone ?? "+91 00000 00000";
 export const site = {
   name: "TechVinya",
   legalName: "TechVinya Technologies",
-  tagline: "Product engineering for regulated, fast-moving industries",
+  tagline: "The AI website builder trained for your industry",
   description:
-    "TechVinya designs and builds web apps, mobile apps and AI systems for travel, healthcare, cybersecurity and chatbot startups — from first prototype to production scale.",
+    "TechVinya is an AI platform that builds your business website from a conversation, then keeps it healthy, runs your daily work and helps you grow. Travel businesses first. Beta registrations are open; launching 1 January 2027.",
   url: env.siteUrl ?? "https://techvinya.com",
 
   email: env.email ?? "hello@example.com",
@@ -59,16 +59,16 @@ export const site = {
   },
 } as const;
 
-export const nav = [
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
-  { label: "Process", href: "/#process" },
-  { label: "About", href: "/about" },
-] as const;
+/** The public launch. Beta registrants hear first and get the early-registration discount. */
+export const launch = {
+  iso: "2027-01-01",
+  label: "1 January 2027",
+} as const;
 
-export const stats = [
-  { value: "4", label: "industry practices" },
-  { value: "6–10", label: "weeks to first release" },
-  { value: "100%", label: "senior engineers" },
-  { value: "24h", label: "response time" },
+export const nav = [
+  { label: "Platform", href: "/#platform" },
+  { label: "Vinya AI", href: "/services/ai-chatbots" },
+  { label: "Industries", href: "/services" },
+  { label: "How it works", href: "/work" },
+  { label: "About", href: "/about" },
 ] as const;

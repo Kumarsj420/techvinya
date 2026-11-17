@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
 import { Container, Section } from "@/components/ui";
 import { AuroraBackdrop } from "@/components/fx/Backdrop";
-import { ContactForm } from "@/components/ContactForm";
-import { Icon, Check } from "@/components/Icons";
-import { getService, services } from "@/lib/services";
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { ContactForm, topics } from "@/components/ContactForm";
+import { Check } from "@/components/Icons";
+import { launch, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a project with TechVinya. Tell us what you're building in travel, healthcare, cybersecurity or AI — we reply within one business day.",
+    "Questions about TechVinya, the beta or partnering with us. We reply within one business day.",
   alternates: { canonical: "/contact" },
 };
 
 const expectations = [
   "A reply from a person, within one business day",
-  "A 30-minute call to understand the problem properly",
-  "A written scope, timeline and fixed estimate after discovery",
+  "Straight answers about the beta and what's ready",
   "No pressure, no drip campaign, no reselling your details",
 ];
 
@@ -25,8 +24,9 @@ export default async function ContactPage({
 }: {
   searchParams: Promise<{ service?: string }>;
 }) {
-  const { service: serviceSlug } = await searchParams;
-  const preselected = serviceSlug ? getService(serviceSlug)?.name : undefined;
+  // Older links carried ?service=<industry>; those visitors were asking about joining.
+  const { service } = await searchParams;
+  const preselected = service ? topics[0] : "";
 
   return (
     <>
@@ -38,11 +38,15 @@ export default async function ContactPage({
             Contact
           </p>
           <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-            Let&apos;s talk about what you&apos;re <span className="accent-word">building</span>.
+            Questions? <span className="accent-word">Ask</span> us.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            Whether it&apos;s a rough idea or a product already in production, send us the details
-            and we&apos;ll come back with honest questions and a realistic view of the work.
+            Ask about TechVinya, the beta or working with us. To join the beta,{" "}
+            <Link href="/beta" className="text-brand hover:text-brand-soft">
+              register here
+            </Link>
+            : it&apos;s quicker, and early registrants get a big discount at launch on{" "}
+            {launch.label}.
           </p>
         </Container>
       </section>
@@ -50,7 +54,7 @@ export default async function ContactPage({
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="order-2 lg:order-1">
-            <ContactForm defaultService={preselected ?? ""} />
+            <ContactForm defaultTopic={preselected} />
           </div>
 
           <aside className="order-1 space-y-6 lg:order-2">
@@ -78,17 +82,6 @@ export default async function ContactPage({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-faint">New business</dt>
-                  <dd>
-                    <a
-                      href={`mailto:${site.salesEmail}`}
-                      className="text-brand hover:text-brand-soft"
-                    >
-                      {site.salesEmail}
-                    </a>
-                  </dd>
-                </div>
-                <div>
                   <dt className="text-faint">Phone</dt>
                   <dd>
                     <a href={site.phoneHref} className="text-body hover:text-brand">
@@ -103,19 +96,6 @@ export default async function ContactPage({
               </dl>
             </div>
 
-            <div className="card p-8">
-              <h2 className="display text-lg text-white">Our practices</h2>
-              <ul className="mt-5 space-y-3">
-                {services.map((s) => (
-                  <li key={s.slug} className="flex items-center gap-3 text-sm text-muted">
-                    <span className="inline-flex size-8 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                      <Icon name={s.icon} className="size-4" />
-                    </span>
-                    {s.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </aside>
         </div>
       </Section>
