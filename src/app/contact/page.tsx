@@ -82,20 +82,13 @@ export default async function ContactPage({
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-faint">Phone</dt>
-                  <dd>
-                    <a href={site.phoneHref} className="text-body hover:text-brand">
-                      {site.phone}
-                    </a>
+                  <dt className="text-faint">Address</dt>
+                  <dd className="text-body">
+                    <address className="not-italic">{site.address}</address>
                   </dd>
-                </div>
-                <div>
-                  <dt className="text-faint">Based</dt>
-                  <dd className="text-body">{site.address}</dd>
                 </div>
               </dl>
             </div>
-
           </aside>
         </div>
       </Section>

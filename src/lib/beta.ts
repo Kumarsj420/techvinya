@@ -4,6 +4,8 @@ export const businessTypes = [
   "Travel agency or tour operator",
   "Hotel, homestay or resort",
   "Health practice or wellness studio",
+  "School, coaching or training institute",
+  "Online store or brand (e-commerce)",
   "Cybersecurity firm",
   "Another kind of business",
 ] as const;

@@ -6,11 +6,11 @@ import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/CtaBanner";
 import { AuroraBackdrop, SectionBackdrop } from "@/components/fx/Backdrop";
 import { SpotlightCard } from "@/components/fx/SpotlightCard";
-import { StudioMockup } from "@/components/mockups/StudioMockup";
+import { StarField } from "@/components/fx/StarField";
+import { StudioScreenshot } from "@/components/mockups/StudioScreenshot";
 import { VinyaMark } from "@/components/VinyaMark";
 import { BetaSignup } from "@/components/sections/BetaSignup";
-import { Products } from "@/components/sections/Products";
-import { pillars, services, statusLabel, steps } from "@/lib/services";
+import { industryLabel, pillars, services, steps } from "@/lib/services";
 import { launch, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 const vinyaPoints = [
   "Writes your whole website from one description",
   "Changes anything you ask, in your own words",
-  "Knows how your industry works, starting with travel",
+  "Knows how your industry works, whichever it is",
   "Marks every example, and never publishes without you",
 ];
 
@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "Which businesses is it for?",
-    a: "Travel businesses first: agencies, tour operators and the people who sell trips. Health practices and security firms come next. If you run another kind of business, register anyway and tell us about it.",
+    a: "TechVinya is being built for several industries at once: travel businesses, health practices, schools and educators, online stores and security firms, with more on the way. If you run another kind of business, register anyway and tell us about it.",
   },
   {
     q: "Do I need technical skills?",
@@ -59,7 +59,6 @@ export default function HomePage() {
       <HowItWorks />
       <Industries />
       <BetaSignup />
-      <Products />
       <Faq />
       <CtaBanner />
     </>
@@ -78,21 +77,22 @@ function Hero() {
         <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div>
             <Reveal>
-              <Badge>Beta registrations open · launching {launch.label}</Badge>
+              <Badge>Coming soon · launching {launch.label}</Badge>
             </Reveal>
 
             <Reveal delay={80}>
               <h1 className="display mt-7 text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-                Your business website, built by AI that knows your{" "}
-                <span className="accent-word">industry</span>.
+                Something <span className="accent-word">big</span> is coming for your business
+                website.
               </h1>
             </Reveal>
 
             <Reveal delay={160}>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-                Describe your business and Vinya AI builds your website. Then TechVinya keeps it
-                healthy, runs your daily work and helps you grow, all in one place. Travel
-                businesses first.
+                We&apos;re putting the finishing touches on TechVinya: describe your business and
+                Vinya AI builds your website, then keeps it healthy, runs your daily work and helps
+                you grow. For travel, health, education, e-commerce, security and more, from{" "}
+                <span className="whitespace-nowrap">{launch.label}</span>.
               </p>
             </Reveal>
 
@@ -110,13 +110,13 @@ function Hero() {
             <Reveal delay={320}>
               <p className="mt-8 flex items-center gap-2.5 text-sm text-muted">
                 <Check className="size-4 shrink-0 text-brand" />
-                Early registrants get a big discount at launch.
+                Register now: early registrants get a big discount at launch.
               </p>
             </Reveal>
           </div>
 
           <Reveal delay={200} className="lg:pl-6">
-            <StudioMockup />
+            <StudioScreenshot />
           </Reveal>
         </div>
       </Container>
@@ -129,7 +129,7 @@ function Hero() {
 function LaunchStrip() {
   const facts = [
     ["Launch", launch.label],
-    ["First industry", "Travel"],
+    ["Travel, health, education, e-commerce and more", "Multi-industry"],
     ["Built by", "Vinya AI"],
     ["Beta", "Registrations open"],
   ];
@@ -157,9 +157,25 @@ function MeetVinya() {
       <SectionBackdrop color="#01fff6" />
       <div className="grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <Reveal className="relative mx-auto w-full max-w-xs lg:max-w-sm">
-          <div className="glow top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 bg-brand" aria-hidden="true" />
-          <div className="card card-lit relative flex aspect-square items-center justify-center p-12">
-            <VinyaMark className="h-auto w-full max-w-56" label="Vinya AI" />
+          <div
+            className="glow top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 bg-brand"
+            aria-hidden="true"
+          />
+          <div className="card card-lit relative flex aspect-square items-center justify-center overflow-hidden p-12">
+            <StarField />
+            {/* Neon glow: a cyan core and a blue halo, breathing slowly behind the mark. */}
+            <div
+              className="neon-breathe pointer-events-none absolute top-1/2 left-1/2 size-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(1,255,246,0.55)_0%,rgba(1,255,246,0.18)_45%,transparent_70%)] blur-2xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute top-1/2 left-1/2 size-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.35)_0%,transparent_65%)] blur-3xl"
+              aria-hidden="true"
+            />
+            <VinyaMark
+              className="relative h-auto w-full max-w-56 drop-shadow-[0_0_18px_rgba(1,255,246,0.65)]"
+              label="Vinya AI"
+            />
           </div>
         </Reveal>
 
@@ -198,7 +214,13 @@ function MeetVinya() {
 
 function Platform() {
   // A 6-column grid: the Studio wide beside Care, then Operate, Grow and Connect.
-  const spans = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
+  const spans = [
+    "lg:col-span-4",
+    "lg:col-span-2",
+    "lg:col-span-2",
+    "lg:col-span-2",
+    "lg:col-span-2",
+  ];
   return (
     <Section id="platform" className="border-t border-line bg-ink-2/40">
       <SectionHeading
@@ -214,7 +236,11 @@ function Platform() {
 
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
         {pillars.map((pillar, i) => (
-          <Reveal key={pillar.id} delay={i * 60} className={`${spans[i]} ${i === 0 ? "sm:col-span-2" : ""}`}>
+          <Reveal
+            key={pillar.id}
+            delay={i * 60}
+            className={`${spans[i]} ${i === 0 ? "sm:col-span-2" : ""}`}
+          >
             <SpotlightCard className="card card-lit flex h-full flex-col p-7 transition hover:-translate-y-1 hover:border-brand/40 sm:p-8">
               <div className="flex items-center gap-3">
                 <span className="inline-flex size-11 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
@@ -228,7 +254,9 @@ function Platform() {
                   {pillar.name}
                 </p>
               </div>
-              <h3 className={`display mt-6 text-white ${i === 0 ? "text-2xl sm:text-3xl" : "text-xl"}`}>
+              <h3
+                className={`display mt-6 text-white ${i === 0 ? "text-2xl sm:text-3xl" : "text-xl"}`}
+              >
                 {pillar.title}
               </h3>
               <p className="mt-3 leading-relaxed text-muted">{pillar.body}</p>
@@ -299,10 +327,10 @@ function Industries() {
         eyebrow="Trained for your industry"
         title={
           <>
-            Travel first. <span className="accent-word">More</span> to follow.
+            Many industries. <span className="accent-word">One</span> platform.
           </>
         }
-        body="A generic website builder doesn't know your business. TechVinya is trained one industry at a time, so the website and the tools behind it fit how you actually work."
+        body="A generic website builder doesn't know your business. TechVinya is trained for each industry it serves, all on one platform, so the website and the tools behind it fit how you actually work."
       />
 
       <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -310,20 +338,14 @@ function Industries() {
           <Reveal key={industry.slug} delay={i * 70}>
             <Link
               href={`/services/${industry.slug}`}
-              className={`card group flex h-full flex-col p-8 transition hover:-translate-y-1 ${
-                industry.status === "beta" ? "card-lit border-brand/40" : "hover:border-brand/35"
-              }`}
+              className="card card-lit group flex h-full flex-col p-8 transition hover:-translate-y-1 hover:border-brand/40"
             >
               <div className="flex items-center justify-between gap-3">
                 <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
                   <Icon name={industry.icon} className="size-5" />
                 </span>
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-medium ${
-                    industry.status === "beta" ? "bg-brand text-ink" : "border border-line text-muted"
-                  }`}
-                >
-                  {statusLabel[industry.status]}
+                <span className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-ink">
+                  {industryLabel}
                 </span>
               </div>
               <h3 className="display mt-6 text-2xl text-white">{industry.name}</h3>
@@ -335,6 +357,27 @@ function Industries() {
             </Link>
           </Reveal>
         ))}
+        <Reveal delay={industries.length * 70}>
+          <Link
+            href="/beta"
+            className="card group flex h-full flex-col justify-between border-dashed p-8 transition hover:-translate-y-1 hover:border-brand/40"
+          >
+            <div>
+              <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-line text-brand">
+                <Icon name="spark" className="size-5" />
+              </span>
+              <h3 className="display mt-6 text-2xl text-white">Your industry</h3>
+              <p className="mt-3 leading-relaxed text-muted">
+                More industries are on the way. Register and tell us what you do: the ones
+                businesses ask for are trained next.
+              </p>
+            </div>
+            <span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+              Register for the beta
+              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </span>
+          </Link>
+        </Reveal>
       </div>
     </Section>
   );

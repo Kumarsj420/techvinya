@@ -72,8 +72,6 @@ without a code change, and so real addresses are not committed to a public repos
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, OG tags |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Footer, closing CTA, contact page, privacy, terms, schema.org |
 | `NEXT_PUBLIC_SALES_EMAIL` | Contact page |
-| `NEXT_PUBLIC_CONTACT_PHONE` | Footer and contact page (the `tel:` link is derived from it) |
-| `NEXT_PUBLIC_CONTACT_ADDRESS` | Footer and contact page |
 | `NEXT_PUBLIC_SOCIAL_LINKEDIN` / `_X` / `_GITHUB` | Footer icons, schema.org `sameAs` |
 
 If one is unset the site falls back to an obvious placeholder (`hello@example.com`) rather than
@@ -136,11 +134,11 @@ reverse proxy on port 3000.
 
 ## Before going live — checklist
 
-- [ ] Set every `NEXT_PUBLIC_*` variable in your host's environment — especially
-      `NEXT_PUBLIC_CONTACT_PHONE` and the three social URLs, which are still placeholders.
+- [ ] Set every `NEXT_PUBLIC_*` variable in your host's environment — especially the three
+      social URLs, which are still placeholders.
 - [ ] Redeploy after changing any `NEXT_PUBLIC_*` value; they are baked in at build time.
-- [ ] Confirm the pricing in `engagements` (`src/lib/services.ts`) matches what you actually quote.
-- [ ] Configure Resend and send one test enquiry end to end.
+- [ ] Keep prices off the site: nothing in `src/` should mention one before launch.
+- [ ] Configure Resend and send one test enquiry and one beta registration end to end.
 - [ ] Have a lawyer or advisor review `/privacy` and `/terms` — they are sensible drafts, not
       jurisdiction-specific legal advice.
 - [ ] Update the "Now taking projects for Q4 2026" badge in `src/app/page.tsx` when it goes stale.

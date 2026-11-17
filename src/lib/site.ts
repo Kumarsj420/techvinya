@@ -1,9 +1,9 @@
 /**
  * Site-wide configuration.
  *
- * Contact details are read from NEXT_PUBLIC_* environment variables so they can
- * be changed without a code change, and so real addresses and phone numbers are
- * not committed to a public repository where scrapers harvest them.
+ * Email addresses and social links are read from NEXT_PUBLIC_* environment
+ * variables so they can be changed without a code change. No phone number is
+ * published. The postal address is set here, so every page shows the same one.
  *
  * These values are NOT secrets. Anything prefixed NEXT_PUBLIC_ is inlined into
  * the JavaScript bundle and rendered into the HTML — that is the point, since
@@ -18,33 +18,32 @@ const env = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
   salesEmail: process.env.NEXT_PUBLIC_SALES_EMAIL,
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE,
-  address: process.env.NEXT_PUBLIC_CONTACT_ADDRESS,
   linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN,
   x: process.env.NEXT_PUBLIC_SOCIAL_X,
   github: process.env.NEXT_PUBLIC_SOCIAL_GITHUB,
+  instagram: process.env.NEXT_PUBLIC_SOCIAL_INSTAGRAM,
+  youtube: process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE,
 };
-
-/** Strips spaces, hyphens and brackets so "+91 98765 43210" becomes a tel: href. */
-function telHref(phone: string) {
-  return `tel:${phone.replace(/[^\d+]/g, "")}`;
-}
-
-const phone = env.phone ?? "+91 00000 00000";
 
 export const site = {
   name: "TechVinya",
   legalName: "TechVinya Technologies",
   tagline: "The AI website builder trained for your industry",
   description:
-    "TechVinya is an AI platform that builds your business website from a conversation, then keeps it healthy, runs your daily work and helps you grow. Travel businesses first. Beta registrations are open; launching 1 January 2027.",
+    "TechVinya is an AI platform that builds your business website from a conversation, then keeps it healthy, runs your daily work and helps you grow. Trained for travel, health, education, e-commerce and security businesses. Beta registrations are open; launching 1 January 2027.",
   url: env.siteUrl ?? "https://techvinya.com",
 
   email: env.email ?? "hello@example.com",
   salesEmail: env.salesEmail ?? "sales@example.com",
-  phone,
-  phoneHref: telHref(phone),
-  address: env.address ?? "Remote-first · India",
+  /** The registered address. In code, not settings, so it's the same everywhere it's shown. */
+  address: "Kurla Kainthi, Gaighat, Block Dharampur, Solan (H.P.) 173229, India",
+  postalAddress: {
+    streetAddress: "Kurla Kainthi, Gaighat, Block Dharampur",
+    addressLocality: "Solan",
+    addressRegion: "Himachal Pradesh",
+    postalCode: "173229",
+    addressCountry: "IN",
+  },
 
   founded: 2026,
   /*
@@ -53,9 +52,12 @@ export const site = {
    * variable and the link reappears with no code change.
    */
   socials: {
-    linkedin: env.linkedin ?? "",
+    // The founder's own profile until TechVinya has a company page.
+    linkedin: env.linkedin || "https://www.linkedin.com/in/suraj-kumar-a01507441/",
     x: env.x ?? "",
     github: env.github ?? "",
+    instagram: env.instagram || "https://www.instagram.com/tech.vinya/",
+    youtube: env.youtube || "https://www.youtube.com/@tech-vinya",
   },
 } as const;
 

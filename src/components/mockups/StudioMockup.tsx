@@ -7,7 +7,10 @@ import { VinyaMark } from "../VinyaMark";
  */
 export function StudioMockup() {
   return (
-    <div className="relative mx-auto w-full max-w-md pb-14 sm:max-w-lg lg:max-w-none" aria-hidden="true">
+    <div
+      className="relative mx-auto w-full max-w-md pb-14 sm:max-w-lg lg:max-w-none"
+      aria-hidden="true"
+    >
       <div className="glow -bottom-10 left-1/2 size-80 -translate-x-1/2 bg-brand" />
 
       <div className="sweep relative overflow-hidden rounded-2xl border border-line bg-ink-2/95 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.85)]">
@@ -53,7 +56,13 @@ export function StudioMockup() {
                         }`}
                       >
                         {state === "done" ? (
-                          <svg viewBox="0 0 24 24" className="size-2" fill="none" stroke="currentColor" strokeWidth="3">
+                          <svg
+                            viewBox="0 0 24 24"
+                            className="size-2"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                          >
                             <path d="m4.5 12.5 5 5 10-11" />
                           </svg>
                         ) : state === "now" ? (
@@ -80,7 +89,9 @@ export function StudioMockup() {
               </span>
             </div>
             <div className="mt-2.5 rounded-lg bg-linear-to-br from-[#0f5c57] to-[#2c8a7c] p-3">
-              <p className="display text-[13px] leading-tight text-white">Treks from Shimla, planned by locals</p>
+              <p className="display text-[13px] leading-tight text-white">
+                Treks from Shimla, planned by locals
+              </p>
               <p className="mt-1 text-[8px] text-white/80">Spiti · Kinnaur · Manali</p>
             </div>
             <p className="mt-3 text-[9px] font-semibold text-[#1f2a2e]">Popular trips</p>
@@ -89,7 +100,10 @@ export function StudioMockup() {
                 ["Spiti road trip", "7 days"],
                 ["Hampta Pass trek", "5 days"],
               ].map(([trip, days]) => (
-                <div key={trip} className="overflow-hidden rounded-md border border-[#e4ddd2] bg-white">
+                <div
+                  key={trip}
+                  className="overflow-hidden rounded-md border border-[#e4ddd2] bg-white"
+                >
                   <div className="h-9 bg-linear-to-br from-[#c9b79c] to-[#8aa39b]" />
                   <div className="p-1.5">
                     <span className="rounded-sm bg-[#fde68a] px-1 text-[6.5px] font-semibold text-[#713f12]">
@@ -106,10 +120,15 @@ export function StudioMockup() {
       </div>
 
       {/* hanging card: what happens after launch */}
-      <div className="animate-float absolute right-0 -bottom-2 w-56 sm:-right-6" style={{ animationDelay: "1.2s" }}>
+      <div
+        className="animate-float absolute right-0 -bottom-2 w-56 sm:-right-6"
+        style={{ animationDelay: "1.2s" }}
+      >
         <div className="card card-lit p-3.5 shadow-[0_30px_60px_-24px_rgba(0,0,0,0.95)]">
           <p className="font-mono text-[9px] tracking-[0.16em] text-brand uppercase">New enquiry</p>
-          <p className="mt-1.5 text-[11px] font-medium text-white">Spiti road trip · 4 travellers</p>
+          <p className="mt-1.5 text-[11px] font-medium text-white">
+            Spiti road trip · 4 travellers
+          </p>
           <p className="mt-0.5 text-[10px] text-faint">From your Spiti campaign page</p>
         </div>
       </div>

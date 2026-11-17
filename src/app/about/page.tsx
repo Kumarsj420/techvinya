@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Section, SectionHeading, Button } from "@/components/ui";
+import { Container, Section, SectionHeading } from "@/components/ui";
 import { AuroraBackdrop } from "@/components/fx/Backdrop";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -9,7 +9,7 @@ import { launch, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "TechVinya builds an AI website builder trained for specific industries, starting with travel. Meet the idea behind it and Vinya AI.",
+    "TechVinya builds an AI website builder trained for travel, health, education, e-commerce and security businesses, all on one platform. Meet the idea behind it and Vinya AI.",
   alternates: { canonical: "/about" },
 };
 
@@ -20,7 +20,7 @@ const beliefs = [
   },
   {
     title: "Trained, not generic",
-    body: "A travel agency and a clinic need different websites and different tools. Vinya AI is trained one industry at a time, so it already knows yours.",
+    body: "A travel agency and a clinic need different websites and different tools. Vinya AI is trained for each industry it serves, so it already knows yours.",
   },
   {
     title: "You stay in charge",
@@ -54,10 +54,10 @@ export default function AboutPage() {
             The platform we wished small businesses <span className="accent-word">had</span>.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            {site.name} started in {site.founded} building software, including our own products.
-            We kept seeing the same thing: a business gets a website, and then it&apos;s on its
-            own. So we&apos;re building an AI platform that stays: it builds the website, looks
-            after it, runs the daily work behind it and helps the business grow.
+            {site.name} started in {site.founded} building software. We kept seeing the same thing:
+            a business gets a website, and then it&apos;s on its own. So we&apos;re building an AI
+            platform that stays: it builds the website, looks after it, runs the daily work behind
+            it and helps the business grow.
           </p>
         </Container>
       </section>
@@ -67,7 +67,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Vinya AI"
             title="Named for what it does"
-            body={`Vinya AI is the assistant at the heart of ${site.name}: you describe your business, and it builds your website with you. It's trained for specific industries, starting with travel, and it launches with ${site.name} on ${launch.label}.`}
+            body={`Vinya AI is the assistant at the heart of ${site.name}: you describe your business, and it builds your website with you. It's trained for travel, health, education, e-commerce and security businesses side by side, and it launches with ${site.name} on ${launch.label}.`}
           />
           <Reveal className="mx-auto w-full max-w-xs">
             <div className="card card-lit flex aspect-square items-center justify-center p-12">
@@ -89,24 +89,6 @@ export default function AboutPage() {
             </Reveal>
           ))}
         </ul>
-      </Section>
-
-      <Section className="border-t border-line">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <SectionHeading
-            eyebrow="Made in-house"
-            title="Products we've built"
-            body="Before TechVinya's platform, we built and run our own products, such as Cry Me Art and SoundEffectPro."
-          />
-          <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-            <Button href="/#products" variant="secondary" withArrow>
-              See our products
-            </Button>
-            <Button href="/beta" withArrow>
-              Register for the beta
-            </Button>
-          </div>
-        </div>
       </Section>
 
       <CtaBanner />

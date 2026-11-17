@@ -20,6 +20,20 @@ const socials = [
     href: site.socials.github,
     path: "M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2",
   },
+  {
+    label: "Instagram",
+    href: site.socials.instagram,
+    // Drawn with holes (even-odd): the frame, the lens ring and the flash.
+    evenOdd: true,
+    path: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z",
+  },
+  {
+    label: "YouTube",
+    href: site.socials.youtube,
+    // The play button is a hole in the rounded screen (even-odd).
+    evenOdd: true,
+    path: "M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8zM10 15V9l5.2 3z",
+  },
 ];
 
 const socialLinks = socials.filter((s) => s.href);
@@ -29,7 +43,6 @@ const company = [
   { label: "Platform", href: "/#platform" },
   { label: "How it works", href: "/work" },
   { label: "About", href: "/about" },
-  { label: "Our products", href: "/#products" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -41,14 +54,15 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-              The AI website builder trained for your industry. Vinya AI builds your website; TechVinya
-              looks after it, runs your daily work and helps you grow. Launching {launch.label}.
+              The AI website builder trained for your industry. Vinya AI builds your website;
+              TechVinya looks after it, runs your daily work and helps you grow. Launching{" "}
+              {launch.label}.
             </p>
             {socialLinks.length > 0 ? (
               <div className="mt-6 flex gap-3">
-                {socialLinks.map(({ label, href, path }) => (
-                  <SocialLink key={label} href={href} label={label}>
-                    <path d={path} />
+                {socialLinks.map((social) => (
+                  <SocialLink key={social.label} href={social.href} label={social.label}>
+                    <path d={social.path} fillRule={"evenOdd" in social ? "evenodd" : undefined} />
                   </SocialLink>
                 ))}
               </div>
@@ -81,11 +95,10 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href={site.phoneHref} className="text-sm text-muted transition hover:text-brand">
-                {site.phone}
-              </a>
+              <address className="text-sm leading-relaxed text-muted not-italic">
+                {site.address}
+              </address>
             </li>
-            <li className="text-sm text-muted">{site.address}</li>
           </FooterColumn>
         </div>
 

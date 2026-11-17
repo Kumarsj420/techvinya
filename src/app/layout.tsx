@@ -56,7 +56,10 @@ export const metadata: Metadata = {
   keywords: [
     "AI website builder",
     "travel agency website builder",
-    "travel agency software",
+    "clinic website builder",
+    "school website builder",
+    "ecommerce website builder",
+    "cybersecurity firm website",
     "website for tour operators",
     "Vinya AI",
     "AI website builder India",
@@ -99,6 +102,7 @@ const organizationSchema = {
   description: site.description,
   email: site.email,
   foundingDate: String(site.founded),
+  address: { "@type": "PostalAddress", ...site.postalAddress },
   sameAs: Object.values(site.socials).filter(Boolean),
   contactPoint: {
     "@type": "ContactPoint",
@@ -138,7 +142,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationSchema),
+          }}
         />
       </body>
     </html>

@@ -16,14 +16,29 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
 };
 
-/** A travel business's day, from the website to the trip, as the beta runs it. */
+/** One industry's day as an example (travel): from the website to the trip. */
 const journey = [
-  { title: "Website", body: "A traveller finds your trip on the website Vinya AI wrote." },
+  {
+    title: "Website",
+    body: "A traveller finds your trip on the website Vinya AI wrote.",
+  },
   { title: "Enquiry", body: "They ask about it, on your form or WhatsApp." },
-  { title: "Lead", body: "It lands in your inbox with where it came from, and someone follows up." },
-  { title: "Quote", body: "You send a quote from the itinerary, with taxes worked out." },
-  { title: "Booking", body: "They accept; the booking holds the travellers and their documents." },
-  { title: "Voucher", body: "Suppliers confirm, and the traveller gets their vouchers." },
+  {
+    title: "Lead",
+    body: "It lands in your inbox with where it came from, and someone follows up.",
+  },
+  {
+    title: "Quote",
+    body: "You send a quote from the itinerary, with taxes worked out.",
+  },
+  {
+    title: "Booking",
+    body: "They accept; the booking holds the travellers and their documents.",
+  },
+  {
+    title: "Voucher",
+    body: "Suppliers confirm, and the traveller gets their vouchers.",
+  },
 ];
 
 const principles = [
@@ -70,8 +85,8 @@ export default function WorkPage() {
                 website.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-                You talk; Vinya AI builds. Then the same workspace looks after your website and
-                runs the work it brings in. Here&apos;s the whole path, as the beta works today.
+                You talk; Vinya AI builds. Then the same workspace looks after your website and runs
+                the work it brings in. Here&apos;s the whole path, as the beta works today.
               </p>
             </div>
             <StudioMockup />
@@ -102,9 +117,9 @@ export default function WorkPage() {
 
       <Section className="border-t border-line bg-ink-2/40">
         <SectionHeading
-          eyebrow="Behind a travel website"
-          title="From the first enquiry to the voucher"
-          body="Travel is the first industry in the beta. This is what runs behind the website, in the same workspace."
+          eyebrow="Behind the website"
+          title="For a travel business: from the first enquiry to the voucher"
+          body="One example: what runs behind a travel business's website, in the same workspace. Health practices, educators, online stores and security firms get tools built for their own day."
           align="center"
         />
         <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">

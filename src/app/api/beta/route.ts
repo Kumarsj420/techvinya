@@ -1,12 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  emailPattern,
-  rateLimited,
-  readBody,
-  sendToTeam,
-  str,
-  tooMany,
-} from "@/lib/form-mail";
+import { emailPattern, rateLimited, readBody, sendToTeam, str, tooMany } from "@/lib/form-mail";
 import { businessTypes, interests } from "@/lib/beta";
 
 export const runtime = "nodejs";
@@ -37,7 +30,8 @@ export async function POST(request: Request) {
   if (name.length < 2) errors.push("your name");
   if (!emailPattern.test(email)) errors.push("a valid email address");
   if (business.length < 2) errors.push("your business's name");
-  if (!(businessTypes as readonly string[]).includes(type)) errors.push("what kind of business it is");
+  if (!(businessTypes as readonly string[]).includes(type))
+    errors.push("what kind of business it is");
   if (!consent) errors.push("your agreement to hear from us about the beta");
   if (errors.length)
     return NextResponse.json({ error: `Please add ${errors.join(", ")}.` }, { status: 400 });

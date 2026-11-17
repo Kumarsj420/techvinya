@@ -18,15 +18,15 @@ export type IconName =
   | "design"
   | "chart"
   | "plug"
-  | "inbox";
+  | "inbox"
+  | "book"
+  | "bag";
 
 export type Service = {
   slug: string;
   name: string;
   short: string;
   icon: IconName;
-  /** In the beta now, or the next industries after travel. */
-  status: "beta" | "next";
   tagline: string;
   intro: string;
   /** What businesses in this industry tell us they struggle with. */
@@ -38,10 +38,8 @@ export type Service = {
   faqs: { q: string; a: string }[];
 };
 
-export const statusLabel: Record<Service["status"], string> = {
-  beta: "In the beta",
-  next: "Coming after travel",
-};
+/** Every industry is being built at the same time, and all are part of the beta. */
+export const industryLabel = "In the beta";
 
 export const services: Service[] = [
   {
@@ -50,10 +48,9 @@ export const services: Service[] = [
     short:
       "A website that sells your trips, and the back office that runs them: enquiries, quotes, bookings and suppliers.",
     icon: "compass",
-    status: "beta",
     tagline: "Your travel website and back office, built by AI in one conversation",
     intro:
-      "Travel is the first industry TechVinya is trained for. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team works in every day, from the first enquiry to the voucher.",
+      "TechVinya is trained for travel businesses: agencies, tour operators and the people who sell trips. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team works in every day, from the first enquiry to the voucher.",
     problems: [
       "A website that looked good at launch and hasn't changed since",
       "Enquiries scattered across WhatsApp, email and phone, and some never answered",
@@ -118,12 +115,11 @@ export const services: Service[] = [
     slug: "medical",
     name: "Health practices",
     short:
-      "Websites and daily tools for clinics, therapists and wellness studios, after travel.",
+      "A website and daily tools for clinics, therapists, diagnostic centres and wellness studios.",
     icon: "pulse",
-    status: "next",
-    tagline: "Health practices are next: register now to help shape it",
+    tagline: "Your practice's website and front desk, built by AI that knows healthcare",
     intro:
-      "After travel, TechVinya is being trained for health practices: clinics, therapists, diagnostic centres and wellness studios. The same platform, with a website Vinya AI writes for your practice and the daily tools your front desk needs. Register for the beta and tell us how your practice works.",
+      "TechVinya is trained for health practices: clinics, therapists, diagnostic centres and wellness studios. Vinya AI writes a website for your practice, and the same workspace holds the daily tools your front desk needs. Register for the beta and tell us how your practice works.",
     problems: [
       "A website that doesn't say clearly what you treat, who you are and how to book",
       "Appointment requests arriving by phone, WhatsApp and walk-in, with no single list",
@@ -144,8 +140,8 @@ export const services: Service[] = [
         body: "Classes, sessions and services as lists your website shows and your team updates in one place.",
       },
       {
-        title: "Shaped by early practices",
-        body: "Practices that register now tell us what their day looks like, and the tools are built around it.",
+        title: "Shaped by the practices in the beta",
+        body: "Practices in the beta tell us what their day looks like, and the tools are built around it.",
       },
     ],
     included: [
@@ -157,8 +153,8 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        q: "When will it be ready for health practices?",
-        a: "After travel. Practices that register for the beta hear first, can join early, and get the early-registration discount.",
+        q: "When can my practice start?",
+        a: "Health practices are part of the beta, launching 1 January 2027. Practices that register now get early access and the early-registration discount.",
       },
       {
         q: "Will it handle patient records?",
@@ -167,15 +163,118 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "education",
+    name: "Schools and educators",
+    short:
+      "A website and admissions inbox for schools, coaching centres, tutors and training institutes.",
+    icon: "book",
+    tagline: "Your institute's website and admissions, built by AI that knows education",
+    intro:
+      "TechVinya is trained for education: schools, coaching centres, tutors, training institutes and online educators. Vinya AI writes a website that shows your courses, faculty and results clearly, and the same workspace gathers every admission enquiry so none are missed.",
+    problems: [
+      "A website that doesn't show courses, batches and fees clearly enough for parents and students",
+      "Admission enquiries arriving by phone, WhatsApp and walk-in, with no single list",
+      "Timetables, batches and results that are out of date the moment they're shared",
+      "No time to keep the website current during admission season",
+    ],
+    features: [
+      {
+        title: "A website written for your institute",
+        body: "Your courses, batches, faculty, facilities and how to apply, written by Vinya AI and kept current by asking in the chat.",
+      },
+      {
+        title: "Every admission enquiry in one inbox",
+        body: "Enquiries from your website and campaign pages land in one inbox, with where they came from and who's following up.",
+      },
+      {
+        title: "Courses and timetables you keep adding to",
+        body: "Courses, batches and timetables as lists your website shows and your team updates in one place.",
+      },
+      {
+        title: "Shaped by the educators in the beta",
+        body: "Institutes in the beta tell us how admissions and classes run, and the tools are built around it.",
+      },
+    ],
+    included: [
+      "Institute website",
+      "Courses and batches",
+      "Timetables and lists",
+      "Admission enquiry inbox",
+      "Campaign pages",
+      "Your own domain",
+    ],
+    faqs: [
+      {
+        q: "When can my institute start?",
+        a: "Education is part of the beta, launching 1 January 2027. Institutes that register now get early access and the early-registration discount.",
+      },
+      {
+        q: "Will it handle fees and student records?",
+        a: "Not at first. Tell us what you need when you register: what institutes in the beta ask for is what gets built next.",
+      },
+    ],
+  },
+  {
+    slug: "ecommerce",
+    name: "Online stores",
+    short:
+      "A store website that shows off your products, with every customer enquiry in one place.",
+    icon: "bag",
+    tagline: "Your online store's website, built by AI that knows how products sell",
+    intro:
+      "TechVinya is trained for e-commerce: brands, makers and shops selling online. Vinya AI writes a website that presents your products and your story, and the same workspace gathers every customer question so you can answer fast and sell more.",
+    problems: [
+      "A store that looks like every other template, with product pages nobody finishes reading",
+      "Customer questions scattered across Instagram, WhatsApp and email",
+      "No time to write product descriptions, collections and policies",
+      "Not knowing which campaign actually brought the customers in",
+    ],
+    features: [
+      {
+        title: "A store written for your brand",
+        body: "Your products, collections, story and policies, written by Vinya AI and changed whenever you ask in the chat.",
+      },
+      {
+        title: "Your catalogue, organised",
+        body: "Products and collections as lists your website shows and you keep adding to, with search across them.",
+      },
+      {
+        title: "Every customer question in one inbox",
+        body: "Enquiries from your website, WhatsApp button and campaign pages in one place, with who's replying.",
+      },
+      {
+        title: "Shaped by the stores in the beta",
+        body: "Stores in the beta tell us how they sell, and the tools are built around it.",
+      },
+    ],
+    included: [
+      "Store website",
+      "Products and collections",
+      "Search across your catalogue",
+      "Enquiry inbox with WhatsApp",
+      "Campaign pages",
+      "Your own domain",
+    ],
+    faqs: [
+      {
+        q: "When can my store start?",
+        a: "E-commerce is part of the beta, launching 1 January 2027. Stores that register now get early access and the early-registration discount.",
+      },
+      {
+        q: "Will it take payments and orders?",
+        a: "Tell us how you sell today when you register. Online checkout needs protections we'll build and explain before we offer it, and stores in the beta decide what comes first.",
+      },
+    ],
+  },
+  {
     slug: "cybersecurity",
     name: "Security firms",
     short:
-      "Websites and lead handling for cybersecurity consultancies and service providers, after travel.",
+      "A website buyers trust, and every enquiry tracked, for cybersecurity consultancies and service providers.",
     icon: "shield",
-    status: "next",
-    tagline: "Security firms are next: register now to help shape it",
+    tagline: "A website that wins security buyers, built by AI that speaks their language",
     intro:
-      "Cybersecurity consultancies and service providers are another industry TechVinya is being trained for. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
+      "TechVinya is trained for cybersecurity consultancies and service providers. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
     problems: [
       "Service pages that are either too technical or too vague for the people who buy",
       "Enquiries from forms, events and referrals that aren't tracked anywhere",
@@ -196,8 +295,8 @@ export const services: Service[] = [
         body: "Write-ups, talks and certifications as lists your website shows and you keep adding to.",
       },
       {
-        title: "Built with early firms",
-        body: "Firms that register now help decide what comes after the website.",
+        title: "Shaped by the firms in the beta",
+        body: "Firms in the beta tell us how they win and run engagements, and the tools are built around it.",
       },
     ],
     included: [
@@ -209,8 +308,8 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        q: "When will it be ready for security firms?",
-        a: "After travel. Firms that register for the beta hear first, can join early, and get the early-registration discount.",
+        q: "When can my firm start?",
+        a: "Security firms are part of the beta, launching 1 January 2027. Firms that register now get early access and the early-registration discount.",
       },
       {
         q: "How is my data kept apart from other businesses?",
@@ -224,10 +323,9 @@ export const services: Service[] = [
     short:
       "The AI behind TechVinya: it builds your website from a conversation and changes it whenever you ask.",
     icon: "spark",
-    status: "beta",
     tagline: "Meet Vinya AI: describe your business, and watch your website come together",
     intro:
-      "Vinya AI is the assistant at the heart of TechVinya. It's trained for specific industries, so it already knows what a travel agency's website needs. Tell it about your business in plain words, and it plans the pages, writes them, finds photos and fills in examples so you see the whole thing. Then keep talking to it to change anything.",
+      "Vinya AI is the assistant at the heart of TechVinya. It's trained for several industries at once, so it already knows what a travel agency, a clinic, a school, an online store or a security firm needs from its website. Tell it about your business in plain words, and it plans the pages, writes them, finds photos and fills in examples so you see the whole thing. Then keep talking to it to change anything.",
     problems: [
       "Website builders that hand you a blank template and leave the writing to you",
       "Agencies that take weeks for every small change",
@@ -245,7 +343,7 @@ export const services: Service[] = [
       },
       {
         title: "Knows your industry",
-        body: "Trained for specific industries, starting with travel, so it knows packages need itineraries and enquiries need follow-ups.",
+        body: "Trained for travel, health, education, e-commerce and security businesses side by side, so it knows a trip needs an itinerary, a course needs its batches and a product needs its story.",
       },
       {
         title: "Remembers your business",
@@ -334,7 +432,7 @@ export const pillars: {
     points: [
       "Every enquiry in one inbox",
       "Follow-ups for each person on your team",
-      "Quotes and bookings (travel)",
+      "Tools built for your industry",
       "Your team with their own access",
     ],
   },

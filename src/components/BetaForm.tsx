@@ -5,14 +5,7 @@ import { useState } from "react";
 import { businessTypes, interests } from "@/lib/beta";
 import { launch } from "@/lib/site";
 import { ArrowRight, Check } from "./Icons";
-import {
-  Field,
-  fieldClass,
-  Honeypot,
-  postForm,
-  selectChevron,
-  selectClass,
-} from "./form-fields";
+import { Field, fieldClass, Honeypot, postForm, selectChevron, selectClass } from "./form-fields";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -48,8 +41,8 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
         </span>
         <h3 className="display text-2xl text-white">You&apos;re on the list.</h3>
         <p className="text-muted">
-          Thank you for registering. We&apos;ll be in touch before {launch.label} with your
-          early access and your early-registration discount. Keep an eye on your inbox.
+          Thank you for registering. We&apos;ll be in touch before {launch.label} with your early
+          access and your early-registration discount. Keep an eye on your inbox.
         </p>
         <button
           type="button"
@@ -175,7 +168,12 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
           </div>
         </fieldset>
 
-        <Field label="Anything you'd like us to know?" htmlFor="beta-notes" optional className="sm:col-span-2">
+        <Field
+          label="Anything you'd like us to know?"
+          htmlFor="beta-notes"
+          optional
+          className="sm:col-span-2"
+        >
           <textarea
             id="beta-notes"
             name="notes"
@@ -199,8 +197,7 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
             className="mt-0.5 size-4 shrink-0 accent-[#01fff6]"
           />
           <span>
-            Email me about the TechVinya beta and launch. We use your details only for this; see
-            our{" "}
+            Email me about the TechVinya beta and launch. We use your details only for this; see our{" "}
             <Link href="/privacy" className="text-brand hover:text-brand-soft">
               privacy policy
             </Link>

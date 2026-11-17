@@ -9,7 +9,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { VinyaMark } from "@/components/VinyaMark";
 import { BetaSignup } from "@/components/sections/BetaSignup";
 import { businessTypes } from "@/lib/beta";
-import { services, getService, statusLabel } from "@/lib/services";
+import { industryLabel, services, getService } from "@/lib/services";
 import { launch, site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -20,13 +20,17 @@ export function generateStaticParams() {
 
 /** What a page's search title calls it: the industry's website builder, or Vinya AI itself. */
 const seoTitle = (slug: string, name: string) =>
-  slug === "ai-chatbots" ? "Vinya AI: the AI that builds your website" : `AI website builder for ${name.toLowerCase()}`;
+  slug === "ai-chatbots"
+    ? "Vinya AI: the AI that builds your website"
+    : `AI website builder for ${name.toLowerCase()}`;
 
 /** The beta form's kind of business for each industry, so the page starts the form on it. */
-const formType: Record<string, string> = {
-  travel: businessTypes[0],
-  medical: businessTypes[2],
-  cybersecurity: businessTypes[3],
+const formType: Record<string, (typeof businessTypes)[number]> = {
+  travel: "Travel agency or tour operator",
+  medical: "Health practice or wellness studio",
+  education: "School, coaching or training institute",
+  ecommerce: "Online store or brand (e-commerce)",
+  cybersecurity: "Cybersecurity firm",
 };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -85,9 +89,7 @@ export default async function ServicePage({ params }: Params) {
                 <Icon name={service.icon} className="size-7" />
               </span>
             )}
-            <Badge>
-              {isVinya ? `In the beta · launching ${launch.label}` : statusLabel[service.status]}
-            </Badge>
+            <Badge>{`${industryLabel} · launching ${launch.label}`}</Badge>
           </div>
 
           <h1 className="display mt-7 max-w-3xl text-4xl text-balance text-white sm:text-5xl lg:text-6xl">
@@ -142,12 +144,12 @@ export default async function ServicePage({ params }: Params) {
       <Section className="border-t border-line bg-surface/20">
         <SectionHeading
           eyebrow={isVinya ? "What Vinya AI does" : "What TechVinya does for you"}
-          title={isVinya ? "Your website, from a conversation" : `Built for ${service.name.toLowerCase()}`}
-          body={
-            service.status === "beta"
-              ? "In the beta now, and ready at launch."
-              : "What we're shaping now, with the businesses that register."
+          title={
+            isVinya
+              ? "Your website, from a conversation"
+              : `Built for ${service.name.toLowerCase()}`
           }
+          body={`In the beta now, launching ${launch.label}, and shaped by the businesses that register.`}
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -163,9 +165,7 @@ export default async function ServicePage({ params }: Params) {
         </div>
 
         <div className="card mt-10 p-8 sm:p-10">
-          <h2 className="display text-2xl text-white">
-            {service.status === "beta" ? "What's included" : "What it starts with"}
-          </h2>
+          <h2 className="display text-2xl text-white">What&apos;s included</h2>
           <ul className="mt-6 grid gap-x-8 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {service.included.map((item) => (
               <li key={item} className="flex items-center gap-3 text-body">
@@ -179,7 +179,10 @@ export default async function ServicePage({ params }: Params) {
 
       {/* FAQ */}
       <Section className="border-t border-line">
-        <SectionHeading eyebrow="FAQ" title={`Questions about ${isVinya ? "Vinya AI" : service.name.toLowerCase()}`} />
+        <SectionHeading
+          eyebrow="FAQ"
+          title={`Questions about ${isVinya ? "Vinya AI" : service.name.toLowerCase()}`}
+        />
 
         <div className="mt-10 max-w-3xl divide-y divide-line border-y border-line">
           {service.faqs.map((faq) => (
@@ -210,7 +213,9 @@ export default async function ServicePage({ params }: Params) {
 
       {/* Others */}
       <Section className="border-t border-line">
-        <h2 className="display text-2xl text-white">{isVinya ? "Industries" : "More from TechVinya"}</h2>
+        <h2 className="display text-2xl text-white">
+          {isVinya ? "Industries" : "More from TechVinya"}
+        </h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {others.map((other) => (
             <Link
@@ -223,7 +228,7 @@ export default async function ServicePage({ params }: Params) {
               </span>
               <h3 className="display mt-4 text-lg text-white">{other.name}</h3>
               <p className="mt-1 text-xs text-faint">
-                {other.slug === "ai-chatbots" ? "The AI behind it all" : statusLabel[other.status]}
+                {other.slug === "ai-chatbots" ? "The AI behind it all" : industryLabel}
               </p>
               <span className="mt-3 inline-flex items-center gap-1.5 text-sm text-brand">
                 Learn more
@@ -246,7 +251,11 @@ export default async function ServicePage({ params }: Params) {
             description: service.short,
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
-            publisher: { "@type": "Organization", name: site.name, url: site.url },
+            publisher: {
+              "@type": "Organization",
+              name: site.name,
+              url: site.url,
+            },
             releaseDate: launch.iso,
           }),
         }}

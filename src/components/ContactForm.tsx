@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check } from "./Icons";
-import {
-  Field,
-  fieldClass,
-  Honeypot,
-  postForm,
-  selectChevron,
-  selectClass,
-} from "./form-fields";
+import { Field, fieldClass, Honeypot, postForm, selectChevron, selectClass } from "./form-fields";
 
 export const topics = [
   "Joining the beta",
@@ -30,10 +23,7 @@ export function ContactForm({ defaultTopic = "" }: { defaultTopic?: string }) {
     const form = event.currentTarget;
     setStatus("sending");
     setError("");
-    const failed = await postForm(
-      "/api/contact",
-      Object.fromEntries(new FormData(form).entries()),
-    );
+    const failed = await postForm("/api/contact", Object.fromEntries(new FormData(form).entries()));
     if (failed) {
       setError(failed);
       setStatus("error");

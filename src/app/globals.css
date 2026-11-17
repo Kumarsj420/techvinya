@@ -256,6 +256,16 @@ body {
   pointer-events: none;
 }
 
+/* A slow neon breath behind the Vinya AI mark. */
+@keyframes neon-breathe {
+  0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.95); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+
+.neon-breathe {
+  animation: neon-breathe 4.5s ease-in-out infinite;
+}
+
 /* --------------------------------------------------------- accessibility */
 
 @media (prefers-reduced-motion: reduce) {
@@ -269,6 +279,7 @@ body {
   .animate-blink,
   .animate-slide-up-in,
   .pulse-ring::after,
+  .neon-breathe,
   .sweep::after {
     animation: none !important;
   }

@@ -1,12 +1,5 @@
 import { NextResponse } from "next/server";
-import {
-  emailPattern,
-  rateLimited,
-  readBody,
-  sendToTeam,
-  str,
-  tooMany,
-} from "@/lib/form-mail";
+import { emailPattern, rateLimited, readBody, sendToTeam, str, tooMany } from "@/lib/form-mail";
 import { site } from "@/lib/site";
 
 export const runtime = "nodejs";

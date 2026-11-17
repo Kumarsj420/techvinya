@@ -13,8 +13,8 @@ export default function TermsPage() {
   return (
     <LegalPage title="Terms of Use" updated="17 November 2026">
       <p>
-        These terms govern your use of this website. They do not govern your use of the{" "}
-        {site.name} platform, which has its own terms when you sign up.
+        These terms govern your use of this website. They do not govern your use of the {site.name}{" "}
+        platform, which has its own terms when you sign up.
       </p>
 
       <h2>Use of the site</h2>
@@ -54,9 +54,7 @@ export default function TermsPage() {
       </p>
 
       <h2>Third-party links</h2>
-      <p>
-        We are not responsible for the content or practices of external sites we link to.
-      </p>
+      <p>We are not responsible for the content or practices of external sites we link to.</p>
 
       <h2>Changes</h2>
       <p>
@@ -66,8 +64,8 @@ export default function TermsPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions about these terms can be sent to{" "}
-        <a href={`mailto:${site.email}`}>{site.email}</a>.
+        Questions about these terms can be sent to <a href={`mailto:${site.email}`}>{site.email}</a>
+        .
       </p>
     </LegalPage>
   );

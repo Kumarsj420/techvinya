@@ -6,13 +6,13 @@ import { Icon, ArrowRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/CtaBanner";
 import { BetaSignup } from "@/components/sections/BetaSignup";
-import { services, statusLabel } from "@/lib/services";
+import { industryLabel, services } from "@/lib/services";
 import { launch } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "TechVinya is an AI website builder trained one industry at a time: travel businesses first, then health practices and security firms. Register for the beta.",
+    "TechVinya is an AI website builder trained for travel businesses, health practices, schools and educators, online stores and security firms, all on one platform. Register for the beta.",
   alternates: { canonical: "/services" },
 };
 
@@ -29,12 +29,13 @@ export default function ServicesPage() {
             Industries
           </p>
           <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-            Trained for your <span className="accent-word">industry</span>, one at a time.
+            Trained for your <span className="accent-word">industry</span>.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
             A generic website builder hands you a template. TechVinya is trained for specific
             industries, so Vinya AI already knows what your website and your daily work need.
-            Travel comes first, at launch on {launch.label}.
+            Travel, health, education, e-commerce and security businesses are all in the beta,
+            launching on {launch.label}, with more industries on the way.
           </p>
         </Container>
       </section>
@@ -43,7 +44,7 @@ export default function ServicesPage() {
         <SectionHeading
           eyebrow="Where TechVinya works"
           title="Choose your industry"
-          body="Travel businesses can register for the beta now. Health practices and security firms are next: register to hear first and help shape them."
+          body="Every industry here is being built at the same time, on the same platform. Register for the beta in yours."
         />
 
         <div className="mt-14 space-y-6">
@@ -51,9 +52,7 @@ export default function ServicesPage() {
             <Reveal key={service.slug} delay={i * 60}>
               <Link
                 href={`/services/${service.slug}`}
-                className={`card group grid gap-8 p-8 hover:border-brand/45 hover:bg-surface sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:items-center ${
-                  service.status === "beta" ? "card-lit" : ""
-                }`}
+                className="card card-lit group grid gap-8 p-8 hover:border-brand/45 hover:bg-surface sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:items-center"
               >
                 <span className="inline-flex size-14 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
                   <Icon name={service.icon} className="size-7" />
@@ -62,12 +61,8 @@ export default function ServicesPage() {
                 <div>
                   <div className="flex flex-wrap items-center gap-3">
                     <h2 className="display text-2xl text-white">{service.name}</h2>
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-medium ${
-                        service.status === "beta" ? "bg-brand text-ink" : "border border-line text-muted"
-                      }`}
-                    >
-                      {service.slug === "ai-chatbots" ? "The AI behind it all" : statusLabel[service.status]}
+                    <span className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-ink">
+                      {service.slug === "ai-chatbots" ? "The AI behind it all" : industryLabel}
                     </span>
                   </div>
                   <p className="mt-4 max-w-2xl leading-relaxed text-muted">{service.short}</p>

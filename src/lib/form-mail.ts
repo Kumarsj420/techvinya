@@ -98,7 +98,10 @@ export async function sendToTeam({
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    console.info(`[${form}] ${subject}\n`, { ...Object.fromEntries(rows), message });
+    console.info(`[${form}] ${subject}\n`, {
+      ...Object.fromEntries(rows),
+      message,
+    });
     return NextResponse.json({ ok: true, delivered: false });
   }
 
