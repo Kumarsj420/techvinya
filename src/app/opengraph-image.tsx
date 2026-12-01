@@ -52,11 +52,10 @@ export default async function OpengraphImage() {
               maxWidth: 940,
             }}
           >
-            Your business website, built by AI that knows your industry.
+            {`${site.slogan}.`}
           </div>
           <div style={{ marginTop: 26, fontSize: 28, color: "#94a3b8", maxWidth: 900 }}>
-            Meet Vinya AI. Beta registrations open; launching 1 January 2027. Early
-            registrants get a big launch discount.
+            {`${site.name}, the AI business operating system. Build, run and grow with Vinya AI. Beta registrations open; launching 1 January 2027.`}
           </div>
         </div>
 

@@ -12,7 +12,7 @@ import { launch } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "TechVinya is an AI website builder trained for travel businesses, health practices, schools and educators, online stores and security firms, all on one platform. Register for the beta.",
+    "The AI business operating system trained for travel, health, education, e-commerce and security businesses. Build, run and grow on one platform.",
   alternates: { canonical: "/services" },
 };
 
@@ -32,8 +32,9 @@ export default function ServicesPage() {
             Trained for your <span className="accent-word">industry</span>.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            A generic website builder hands you a template. TechVinya is trained for specific
-            industries, so Vinya AI already knows what your website and your daily work need.
+            Generic tools hand you a template and a stack of apps to connect. TechVinya is trained
+            for specific industries, so Vinya AI already knows what your website, your daily
+            operations and your growth need.
             Travel, health, education, e-commerce and security businesses are all in the beta,
             launching on {launch.label}, with more industries on the way.
           </p>

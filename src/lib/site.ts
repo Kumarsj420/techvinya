@@ -28,9 +28,12 @@ const env = {
 export const site = {
   name: "TechVinya",
   legalName: "TechVinya Technologies",
-  tagline: "The AI website builder trained for your industry",
+  /** The category we name. Used in page titles. */
+  tagline: "The AI business operating system",
+  /** The line for buyers. */
+  slogan: "The AI partner that builds, runs and grows your business online",
   description:
-    "TechVinya is an AI platform that builds your business website from a conversation, then keeps it healthy, runs your daily work and helps you grow. Trained for travel, health, education, e-commerce and security businesses. Beta registrations are open; launching 1 January 2027.",
+    "TechVinya is the AI business operating system that builds, runs and grows your business online, from your website to daily operations. Beta opens 1 January 2027.",
   url: env.siteUrl ?? "https://techvinya.com",
 
   email: env.email ?? "hello@example.com",

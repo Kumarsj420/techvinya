@@ -54,9 +54,8 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-              The AI website builder trained for your industry. Vinya AI builds your website;
-              TechVinya looks after it, runs your daily work and helps you grow. Launching{" "}
-              {launch.label}.
+              The AI business operating system. {site.slogan}: your website, your daily
+              operations and your growth, in one place. Launching {launch.label}.
             </p>
             {socialLinks.length > 0 ? (
               <div className="mt-6 flex gap-3">

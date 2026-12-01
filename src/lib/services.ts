@@ -1,7 +1,7 @@
 /**
  * What TechVinya is, in data: the industries it's trained for (their pages keep the old
  * /services/{slug} addresses, which search engines already know), the five parts of the
- * platform, and how a business gets from a description to a running website.
+ * platform, and how a business gets from a description to a running business.
  *
  * Keep every claim true to what the platform does. No prices anywhere, no invented customers,
  * numbers or reviews.
@@ -46,15 +46,15 @@ export const services: Service[] = [
     slug: "travel",
     name: "Travel businesses",
     short:
-      "A website that sells your trips, and the back office that runs them: enquiries, quotes, bookings and suppliers.",
+      "Build, run and grow your travel business with AI: a website that sells your trips, and the back office that runs them, from enquiry to voucher.",
     icon: "compass",
-    tagline: "Your travel website and back office, built by AI in one conversation",
+    tagline: "Build, run and grow your travel business with AI",
     intro:
-      "TechVinya is trained for travel businesses: agencies, tour operators and the people who sell trips. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team works in every day, from the first enquiry to the voucher.",
+      "TechVinya is the AI business operating system for travel businesses: agencies, tour operators and the people who sell trips. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team runs every day, from the first enquiry to the voucher, and the campaigns that bring the next booking in.",
     problems: [
       "A website that looked good at launch and hasn't changed since",
-      "Enquiries scattered across WhatsApp, email and phone, and some never answered",
-      "Quotes rebuilt by hand in spreadsheets, with GST and margins worked out each time",
+      "Enquiries scattered across messaging apps, email and phone, and some never answered",
+      "Quotes rebuilt by hand in spreadsheets, with taxes and margins worked out each time",
       "Bookings, travellers' documents and supplier confirmations kept in too many places",
     ],
     features: [
@@ -68,7 +68,7 @@ export const services: Service[] = [
       },
       {
         title: "Quotes from your itineraries",
-        body: "Turn an itinerary into a quote with your costs, margin, GST and TCS worked out for you, and share it on a page in your website's style.",
+        body: "Turn an itinerary into a quote with your costs, margin and taxes worked out for you, and share it on a page in your website's style.",
       },
       {
         title: "Bookings, travellers and documents",
@@ -87,7 +87,7 @@ export const services: Service[] = [
       "Packages and itineraries",
       "Enquiry form with WhatsApp",
       "Leads and follow-ups",
-      "Quotes with GST and TCS",
+      "Quotes with taxes worked out",
       "Bookings and travellers",
       "Suppliers and vouchers",
       "Invoices",
@@ -115,14 +115,14 @@ export const services: Service[] = [
     slug: "medical",
     name: "Health practices",
     short:
-      "A website and daily tools for clinics, therapists, diagnostic centres and wellness studios.",
+      "Build, run and grow your practice with AI: a website and daily tools for clinics, therapists, diagnostic centres and wellness studios.",
     icon: "pulse",
-    tagline: "Your practice's website and front desk, built by AI that knows healthcare",
+    tagline: "Build, run and grow your practice with AI that knows healthcare",
     intro:
-      "TechVinya is trained for health practices: clinics, therapists, diagnostic centres and wellness studios. Vinya AI writes a website for your practice, and the same workspace holds the daily tools your front desk needs. Register for the beta and tell us how your practice works.",
+      "TechVinya is the AI business operating system for health practices: clinics, therapists, diagnostic centres and wellness studios. Vinya AI writes a website for your practice, and the same workspace holds the daily tools your front desk needs. Register for the beta and tell us how your practice works.",
     problems: [
       "A website that doesn't say clearly what you treat, who you are and how to book",
-      "Appointment requests arriving by phone, WhatsApp and walk-in, with no single list",
+      "Appointment requests arriving by phone, messaging apps and walk-in, with no single list",
       "Class and session timetables that are out of date the moment they're printed",
       "No time to keep the website, reviews and listings current",
     ],
@@ -166,14 +166,14 @@ export const services: Service[] = [
     slug: "education",
     name: "Schools and educators",
     short:
-      "A website and admissions inbox for schools, coaching centres, tutors and training institutes.",
+      "Build, run and grow your institute with AI: a website and admissions inbox for schools, coaching centres, tutors and training institutes.",
     icon: "book",
-    tagline: "Your institute's website and admissions, built by AI that knows education",
+    tagline: "Build, run and grow your institute with AI that knows education",
     intro:
-      "TechVinya is trained for education: schools, coaching centres, tutors, training institutes and online educators. Vinya AI writes a website that shows your courses, faculty and results clearly, and the same workspace gathers every admission enquiry so none are missed.",
+      "TechVinya is the AI business operating system for education: schools, coaching centres, tutors, training institutes and online educators. Vinya AI writes a website that shows your courses, faculty and results clearly, and the same workspace gathers every admission enquiry so none are missed.",
     problems: [
       "A website that doesn't show courses, batches and fees clearly enough for parents and students",
-      "Admission enquiries arriving by phone, WhatsApp and walk-in, with no single list",
+      "Admission enquiries arriving by phone, messaging apps and walk-in, with no single list",
       "Timetables, batches and results that are out of date the moment they're shared",
       "No time to keep the website current during admission season",
     ],
@@ -218,14 +218,14 @@ export const services: Service[] = [
     slug: "ecommerce",
     name: "Online stores",
     short:
-      "A store website that shows off your products, with every customer enquiry in one place.",
+      "Build, run and grow your online store with AI: a store website that shows off your products, with every customer enquiry in one place.",
     icon: "bag",
-    tagline: "Your online store's website, built by AI that knows how products sell",
+    tagline: "Build, run and grow your online store with AI that knows how products sell",
     intro:
-      "TechVinya is trained for e-commerce: brands, makers and shops selling online. Vinya AI writes a website that presents your products and your story, and the same workspace gathers every customer question so you can answer fast and sell more.",
+      "TechVinya is the AI business operating system for e-commerce: brands, makers and shops selling online. Vinya AI writes a website that presents your products and your story, and the same workspace gathers every customer question so you can answer fast and sell more.",
     problems: [
       "A store that looks like every other template, with product pages nobody finishes reading",
-      "Customer questions scattered across Instagram, WhatsApp and email",
+      "Customer questions scattered across social media, messaging apps and email",
       "No time to write product descriptions, collections and policies",
       "Not knowing which campaign actually brought the customers in",
     ],
@@ -270,11 +270,11 @@ export const services: Service[] = [
     slug: "cybersecurity",
     name: "Security firms",
     short:
-      "A website buyers trust, and every enquiry tracked, for cybersecurity consultancies and service providers.",
+      "Build, run and grow your security firm with AI: a website buyers trust, and every enquiry tracked from first message to signed engagement.",
     icon: "shield",
-    tagline: "A website that wins security buyers, built by AI that speaks their language",
+    tagline: "Build, run and grow your security firm with AI that speaks your buyers' language",
     intro:
-      "TechVinya is trained for cybersecurity consultancies and service providers. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
+      "TechVinya is the AI business operating system for cybersecurity consultancies and service providers. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
     problems: [
       "Service pages that are either too technical or too vague for the people who buy",
       "Enquiries from forms, events and referrals that aren't tracked anywhere",
@@ -321,16 +321,17 @@ export const services: Service[] = [
     slug: "ai-chatbots",
     name: "Vinya AI",
     short:
-      "The AI behind TechVinya: it builds your website from a conversation and changes it whenever you ask.",
+      "The AI partner behind TechVinya: it builds your website and workspace from a conversation, and changes them whenever you ask.",
     icon: "spark",
-    tagline: "Meet Vinya AI: describe your business, and watch your website come together",
+    tagline: "Meet Vinya AI: the AI partner that builds, runs and grows your business",
     intro:
-      "Vinya AI is the assistant at the heart of TechVinya. It's trained for several industries at once, so it already knows what a travel agency, a clinic, a school, an online store or a security firm needs from its website. Tell it about your business in plain words, and it plans the pages, writes them, finds photos and fills in examples so you see the whole thing. Then keep talking to it to change anything.",
+      "Vinya AI is the AI at the heart of TechVinya, the AI business operating system. It's trained for several industries at once, so it already knows what a travel agency, a clinic, a school, an online store or a security firm needs. Tell it about your business in plain words, and it plans your website, writes it, finds photos and fills in examples so you see the whole thing, with the workspace your team runs the day from behind it. Then keep talking to it to change anything.",
     problems: [
       "Website builders that hand you a blank template and leave the writing to you",
       "Agencies that take weeks for every small change",
       "Generic AI that doesn't know how your industry works",
       "Websites that stop at launch while the business keeps moving",
+      "A website builder, a CRM, spreadsheets and chat apps that never talk to each other",
     ],
     features: [
       {
@@ -401,7 +402,7 @@ export const pillars: {
     id: "studio",
     icon: "design",
     name: "Vinya AI Studio",
-    title: "Build your website by talking",
+    title: "Build your online presence by talking",
     body: "Describe your business and Vinya AI writes your website: pages, photos, packages and examples. Keep changing it by chat, or click anything to edit it yourself.",
     points: [
       "A full website from one description",
@@ -414,8 +415,8 @@ export const pillars: {
     id: "care",
     icon: "shield",
     name: "Care",
-    title: "Your website, looked after",
-    body: "Hosting, security and speed are taken care of, so your website keeps working while you run the business.",
+    title: "Everything kept healthy",
+    body: "Hosting, security and speed are taken care of, so your website and workspace keep working while you run the business.",
     points: [
       "Hosting and secure connections included",
       "Fast pages that search engines can read",
@@ -427,8 +428,8 @@ export const pillars: {
     id: "operate",
     icon: "inbox",
     name: "Operate",
-    title: "The daily work, in one place",
-    body: "Enquiries, follow-ups, quotes and bookings in the same workspace as your website, built for how your industry works.",
+    title: "Run the daily work in one place",
+    body: "Enquiries, follow-ups, quotes and bookings in the same workspace as your website: your business's operations, built for how your industry works.",
     points: [
       "Every enquiry in one inbox",
       "Follow-ups for each person on your team",
@@ -440,7 +441,7 @@ export const pillars: {
     id: "grow",
     icon: "chart",
     name: "Grow",
-    title: "See what brings business in",
+    title: "Grow with what works",
     body: "Campaign pages, a blog and reviews bring people to you, and you see which ones turn into enquiries and bookings.",
     points: [
       "Campaign pages for every offer",
@@ -464,7 +465,7 @@ export const pillars: {
   },
 ];
 
-/** From a description to a running website. */
+/** From a description to a running business. */
 export const steps = [
   {
     step: "01",

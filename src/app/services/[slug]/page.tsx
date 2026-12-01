@@ -18,11 +18,11 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-/** What a page's search title calls it: the industry's website builder, or Vinya AI itself. */
+/** What a page's search title calls it: the industry's AI business operating system, or Vinya AI. */
 const seoTitle = (slug: string, name: string) =>
   slug === "ai-chatbots"
-    ? "Vinya AI: the AI that builds your website"
-    : `AI website builder for ${name.toLowerCase()}`;
+    ? "Vinya AI: your AI partner to build, run and grow"
+    : `AI business operating system for ${name.toLowerCase()}`;
 
 /** The beta form's kind of business for each industry, so the page starts the form on it. */
 const formType: Record<string, (typeof businessTypes)[number]> = {
@@ -120,7 +120,7 @@ export default async function ServicePage({ params }: Params) {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <SectionHeading
             eyebrow={isVinya ? "Why it's different" : "Sound familiar?"}
-            title={isVinya ? "What other builders leave to you" : "What gets in the way today"}
+            title={isVinya ? "What other tools leave to you" : "What gets in the way today"}
             body={
               isVinya
                 ? "Vinya AI was built for the parts that usually take the longest."
@@ -146,7 +146,7 @@ export default async function ServicePage({ params }: Params) {
           eyebrow={isVinya ? "What Vinya AI does" : "What TechVinya does for you"}
           title={
             isVinya
-              ? "Your website, from a conversation"
+              ? "Your business, from a conversation"
               : `Built for ${service.name.toLowerCase()}`
           }
           body={`In the beta now, launching ${launch.label}, and shaped by the businesses that register.`}
@@ -248,6 +248,7 @@ export default async function ServicePage({ params }: Params) {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: isVinya ? "Vinya AI" : `${site.name} for ${service.name.toLowerCase()}`,
+            applicationSubCategory: "AI business operating system",
             description: service.short,
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",

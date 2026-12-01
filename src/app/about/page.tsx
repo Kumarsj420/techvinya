@@ -9,14 +9,14 @@ import { launch, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "TechVinya builds an AI website builder trained for travel, health, education, e-commerce and security businesses, all on one platform. Meet the idea behind it and Vinya AI.",
+    "TechVinya is building the AI business operating system: one AI partner that builds, runs and grows businesses online. Meet the idea behind it and Vinya AI.",
   alternates: { canonical: "/about" },
 };
 
 const beliefs = [
   {
     title: "The website is only the start",
-    body: "What small businesses struggle with is everything after launch: answering enquiries, keeping the site current, knowing what's working. So TechVinya is built for all of it.",
+    body: "What businesses struggle with is everything after launch: answering enquiries, keeping the site current, knowing what's working. So TechVinya is built for all of it.",
   },
   {
     title: "Trained, not generic",
@@ -51,13 +51,14 @@ export default function AboutPage() {
             About {site.name}
           </p>
           <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-            The platform we wished small businesses <span className="accent-word">had</span>.
+            The AI partner we wished every business <span className="accent-word">had</span>.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
             {site.name} started in {site.founded} building software. We kept seeing the same thing:
-            a business gets a website, and then it&apos;s on its own. So we&apos;re building an AI
-            platform that stays: it builds the website, looks after it, runs the daily work behind
-            it and helps the business grow.
+            a business gets a website, and then it&apos;s on its own, juggling separate tools for
+            everything else. So we&apos;re building an AI business operating system that stays: it
+            builds your online presence, runs the daily work behind it, looks after it all and
+            helps the business grow.
           </p>
         </Container>
       </section>
@@ -67,7 +68,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Vinya AI"
             title="Named for what it does"
-            body={`Vinya AI is the assistant at the heart of ${site.name}: you describe your business, and it builds your website with you. It's trained for travel, health, education, e-commerce and security businesses side by side, and it launches with ${site.name} on ${launch.label}.`}
+            body={`Vinya AI is the AI partner at the heart of ${site.name}: you describe your business, and it builds your website and workspace with you, then keeps changing them as you grow. It's trained for travel, health, education, e-commerce and security businesses side by side, and it launches with ${site.name} on ${launch.label}.`}
           />
           <Reveal className="mx-auto w-full max-w-xs">
             <div className="card card-lit flex aspect-square items-center justify-center p-12">

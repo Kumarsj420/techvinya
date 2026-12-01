@@ -12,7 +12,7 @@ import { launch } from "@/lib/site";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "How TechVinya works: describe your business, Vinya AI builds your website, you make it yours and publish, then run enquiries, quotes and bookings from the same workspace.",
+    "Describe your business, Vinya AI builds it, you publish, then run enquiries, quotes and bookings and grow, all from one AI business operating system.",
   alternates: { canonical: "/work" },
 };
 
@@ -81,8 +81,7 @@ export default function WorkPage() {
                 How it works
               </p>
               <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl">
-                From a description to a <span className="accent-word">running</span> business
-                website.
+                From a description to a <span className="accent-word">running</span> business.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
                 You talk; Vinya AI builds. Then the same workspace looks after your website and runs

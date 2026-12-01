@@ -14,19 +14,28 @@ import { industryLabel, pillars, services, steps } from "@/lib/services";
 import { launch, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${site.name}: ${site.tagline}`,
+  // The home page sits in the layout's own segment, so the "| TechVinya" template doesn't apply.
+  title: `${site.name}: AI business operating system to build, run and grow`,
   description: site.description,
   alternates: { canonical: "/" },
 };
 
 const vinyaPoints = [
-  "Writes your whole website from one description",
-  "Changes anything you ask, in your own words",
+  "Builds your website from one description",
+  "Sets up the workspace your team runs the day from",
   "Knows how your industry works, whichever it is",
-  "Marks every example, and never publishes without you",
+  "Drafts and suggests; nothing goes live without you",
 ];
 
 const faqs = [
+  {
+    q: "What is an AI business operating system?",
+    a: "One place where AI helps you build, run and grow your business online. Instead of a website builder, a CRM, spreadsheets and separate marketing tools, TechVinya gives you your website, your daily operations (enquiries, follow-ups, quotes and bookings) and your growth tools in one workspace, with Vinya AI trained for your industry. You approve everything before it goes live.",
+  },
+  {
+    q: "Is TechVinya a website builder?",
+    a: "It builds your website, but that's only the start. TechVinya also runs the work behind it, looks after it and helps you grow, so you don't have to stitch a stack of separate tools together.",
+  },
   {
     q: "When does TechVinya launch?",
     a: `On ${launch.label}. Businesses registered for the beta get early access before then, in the order they register.`,
@@ -41,7 +50,7 @@ const faqs = [
   },
   {
     q: "Do I need technical skills?",
-    a: "No. You describe your business in plain words and Vinya AI builds the website. You change it by asking, or by clicking on what you want to change.",
+    a: "No. You describe your business in plain words and Vinya AI builds your website and workspace. You change anything by asking, or by clicking on what you want to change.",
   },
   {
     q: "Is my business's information safe?",
@@ -82,16 +91,16 @@ function Hero() {
 
             <Reveal delay={80}>
               <h1 className="display mt-7 text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-                Something <span className="accent-word">big</span> is coming for your business
-                website.
+                The AI <span className="accent-word">operating system</span> for your business.
               </h1>
             </Reveal>
 
             <Reveal delay={160}>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-                We&apos;re putting the finishing touches on TechVinya: describe your business and
-                Vinya AI builds your website, then keeps it healthy, runs your daily work and helps
-                you grow. For travel, health, education, e-commerce, security and more, from{" "}
+                TechVinya is the AI partner that builds, runs and grows your business online.
+                Describe your business and Vinya AI builds your website, then you run your daily
+                operations and grow from the same place. For travel, health, education,
+                e-commerce, security and more, from{" "}
                 <span className="whitespace-nowrap">{launch.label}</span>.
               </p>
             </Reveal>
@@ -129,8 +138,8 @@ function Hero() {
 function LaunchStrip() {
   const facts = [
     ["Launch", launch.label],
-    ["Travel, health, education, e-commerce and more", "Multi-industry"],
-    ["Built by", "Vinya AI"],
+    ["Build, run and grow", "One AI platform"],
+    ["Your AI partner", "Vinya AI"],
     ["Beta", "Registrations open"],
   ];
   return (
@@ -182,12 +191,13 @@ function MeetVinya() {
         <div>
           <Eyebrow>Meet Vinya AI</Eyebrow>
           <h2 className="display text-4xl text-balance text-white sm:text-5xl">
-            The AI that builds your website <span className="accent-word">with</span> you
+            The AI partner that works <span className="accent-word">with</span> you
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">
-            Vinya AI is the assistant at the heart of TechVinya. It&apos;s trained for specific
-            industries, so it already knows what your website needs. Tell it about your business,
-            watch it plan, write and fill in your pages, and keep talking to change anything.
+            Vinya AI is the AI at the heart of TechVinya. It&apos;s trained for specific
+            industries, so it already knows how your business works. Tell it about your business,
+            watch it build your website and the workspace behind it, and keep talking to change
+            anything as you grow.
           </p>
           <ul className="mt-8 grid gap-3.5 sm:grid-cols-2">
             {vinyaPoints.map((point) => (
@@ -224,13 +234,13 @@ function Platform() {
   return (
     <Section id="platform" className="border-t border-line bg-ink-2/40">
       <SectionHeading
-        eyebrow="One platform"
+        eyebrow="One operating system"
         title={
           <>
-            Build it, look after it, run it, <span className="accent-word">grow</span> it
+            Build it, run it, look after it, <span className="accent-word">grow</span> it
           </>
         }
-        body="Most websites stop at launch. TechVinya is built for everything after: the website, the care it needs, the daily work behind it, and the growth it brings."
+        body="Most tools do one job and stop. TechVinya is an AI business operating system: your online presence, the daily operations behind it, the care it needs and the growth it brings, in one place, with one AI that knows your business."
         align="center"
       />
 
@@ -286,10 +296,10 @@ function HowItWorks() {
         eyebrow="How it works"
         title={
           <>
-            From a description to a <span className="accent-word">live</span> website
+            From a description to a <span className="accent-word">running</span> business
           </>
         }
-        body="No templates to fill in and no developer to brief. You talk, Vinya AI builds, and you decide what goes live."
+        body="No templates to fill in, no developer to brief and no stack of tools to connect. You talk, Vinya AI builds, you decide what goes live, then you run and grow from the same place."
         align="center"
       />
 
@@ -330,7 +340,7 @@ function Industries() {
             Many industries. <span className="accent-word">One</span> platform.
           </>
         }
-        body="A generic website builder doesn't know your business. TechVinya is trained for each industry it serves, all on one platform, so the website and the tools behind it fit how you actually work."
+        body="Generic tools don't know your business. TechVinya is trained for each industry it serves, all on one operating system, so your website, your operations and your growth fit how you actually work."
       />
 
       <div className="mt-14 grid gap-5 lg:grid-cols-3">
