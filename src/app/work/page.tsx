@@ -64,7 +64,7 @@ const principles = [
   },
   {
     title: "Plain words throughout",
-    body: "No jargon in the Studio or your workspace. If something can't be done, it tells you why.",
+    body: "No jargon in Vinya AI Studio or Vinya Dashboard. If something can't be done, it tells you why.",
   },
 ];
 
@@ -84,8 +84,8 @@ export default function WorkPage() {
                 From a description to a <span className="accent-word">running</span> business.
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-                You talk; Vinya AI builds. Then the same workspace looks after your website and runs
-                the work it brings in. Here&apos;s the whole path, as the beta works today.
+                You talk; Vinya AI builds your website in Vinya AI Studio. Then Vinya Dashboard
+                runs the work it brings in and helps you grow. Here&apos;s the whole path, as the beta works today.
               </p>
             </div>
             <StudioMockup />
@@ -118,7 +118,7 @@ export default function WorkPage() {
         <SectionHeading
           eyebrow="Behind the website"
           title="For a travel business: from the first enquiry to the voucher"
-          body="One example: what runs behind a travel business's website, in the same workspace. Health practices, educators, online stores and security firms get tools built for their own day."
+          body="One example: what runs behind a travel business's website, in Vinya Dashboard. Health practices, educators, online stores and security firms get tools built for their own day."
           align="center"
         />
         <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">

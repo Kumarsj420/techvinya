@@ -12,7 +12,7 @@ import { launch } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "The AI business operating system trained for travel, health, education, e-commerce and security businesses. Build, run and grow on one platform.",
+    "The AI business operating system with expertise in travel, health, education, e-commerce and security businesses. Build, run and grow on one platform.",
   alternates: { canonical: "/services" },
 };
 
@@ -29,11 +29,11 @@ export default function ServicesPage() {
             Industries
           </p>
           <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-            Trained for your <span className="accent-word">industry</span>.
+            Expertise in your <span className="accent-word">industry</span>.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            Generic tools hand you a template and a stack of apps to connect. TechVinya is trained
-            for specific industries, so Vinya AI already knows what your website, your daily
+            Generic tools hand you a template and a stack of apps to connect. TechVinya brings
+            expertise in your industry, so Vinya AI already knows what your website, your daily
             operations and your growth need.
             Travel, health, education, e-commerce and security businesses are all in the beta,
             launching on {launch.label}, with more industries on the way.
@@ -88,7 +88,7 @@ export default function ServicesPage() {
 
       <CtaBanner
         title="Don't see your industry?"
-        body="Register for the beta anyway and tell us what you do. The industries we train next are the ones businesses ask for."
+        body="Register for the beta anyway and tell us what you do. The industries we add next are the ones businesses ask for."
       />
     </>
   );

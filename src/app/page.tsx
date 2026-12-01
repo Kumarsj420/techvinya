@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Container, Section, SectionHeading, Button, Badge, Eyebrow } from "@/components/ui";
+import { Container, Section, SectionHeading, Button, Badge, Eyebrow, Pill } from "@/components/ui";
 import { Icon, Check, ArrowRight } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 const vinyaPoints = [
   "Builds your website from one description",
-  "Sets up the workspace your team runs the day from",
+  "Sets up Vinya Dashboard, where your team runs the day",
   "Knows how your industry works, whichever it is",
   "Drafts and suggests; nothing goes live without you",
 ];
@@ -30,11 +30,15 @@ const vinyaPoints = [
 const faqs = [
   {
     q: "What is an AI business operating system?",
-    a: "One place where AI helps you build, run and grow your business online. Instead of a website builder, a CRM, spreadsheets and separate marketing tools, TechVinya gives you your website, your daily operations (enquiries, follow-ups, quotes and bookings) and your growth tools in one workspace, with Vinya AI trained for your industry. You approve everything before it goes live.",
+    a: "One place where AI helps you build, run and grow your business online. Instead of a website builder, a CRM, spreadsheets and separate marketing tools, TechVinya gives you two apps on one platform: Vinya AI Studio builds your website, and Vinya Dashboard runs your daily operations (enquiries, follow-ups, quotes and bookings) and your growth, with the business apps you already use connected. Vinya AI brings expertise in your industry, and you approve everything before it goes live.",
   },
   {
     q: "Is TechVinya a website builder?",
     a: "It builds your website, but that's only the start. TechVinya also runs the work behind it, looks after it and helps you grow, so you don't have to stitch a stack of separate tools together.",
+  },
+  {
+    q: "Which apps can I connect to Vinya Dashboard?",
+    a: "The apps that help your business grow: Google Ads, Meta Ads, WhatsApp, Google Analytics, Google Search Console and more, so your enquiries, campaigns and results sit in one place. WhatsApp and email come first; the others roll out through the beta.",
   },
   {
     q: "When does TechVinya launch?",
@@ -50,7 +54,7 @@ const faqs = [
   },
   {
     q: "Do I need technical skills?",
-    a: "No. You describe your business in plain words and Vinya AI builds your website and workspace. You change anything by asking, or by clicking on what you want to change.",
+    a: "No. You describe your business in plain words and Vinya AI builds your website and sets up Vinya Dashboard. You change anything by asking, or by clicking on what you want to change.",
   },
   {
     q: "Is my business's information safe?",
@@ -63,6 +67,7 @@ export default function HomePage() {
     <>
       <Hero />
       <LaunchStrip />
+      <TwoApps />
       <MeetVinya />
       <Platform />
       <HowItWorks />
@@ -158,6 +163,108 @@ function LaunchStrip() {
   );
 }
 
+/* ---------------------------------------------------------------- two apps */
+
+/** The connections Vinya Dashboard is built to bring in. Names only: no third-party logos. */
+const connections = [
+  "Google Ads",
+  "Meta Ads",
+  "WhatsApp",
+  "Google Analytics",
+  "Google Search Console",
+  "Email",
+];
+
+function TwoApps() {
+  return (
+    <Section id="apps">
+      <SectionHeading
+        eyebrow="Two apps, one operating system"
+        title={
+          <>
+            Build in the Studio. Run and grow in the <span className="accent-word">Dashboard</span>.
+          </>
+        }
+        body="TechVinya comes as two apps that share your business: one builds your online presence, the other runs your daily operations and growth."
+        align="center"
+      />
+
+      <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        {apps.map((app, i) => (
+          <Reveal key={app.name} delay={i * 80}>
+            <SpotlightCard className="card card-lit flex h-full flex-col p-8 sm:p-10">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex size-12 items-center justify-center rounded-2xl border border-brand/20 bg-brand/10 text-brand">
+                  {app.icon === "studio" ? (
+                    <VinyaMark className="size-6" />
+                  ) : (
+                    <Icon name="chart" className="size-5" />
+                  )}
+                </span>
+                <p className="font-mono text-[11px] tracking-[0.18em] text-brand uppercase">
+                  {app.role}
+                </p>
+              </div>
+              <h3 className="display mt-6 text-2xl text-white sm:text-3xl">{app.name}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{app.body}</p>
+              <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                {app.points.map((point) => (
+                  <li key={point} className="flex gap-2.5 text-sm text-muted">
+                    <Check className="mt-0.5 size-4 shrink-0 text-brand" />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              {app.icon === "dashboard" ? (
+                <div className="mt-8 border-t border-line pt-6">
+                  <p className="text-sm font-medium text-white">Connect the apps that grow your business</p>
+                  <ul className="mt-4 flex flex-wrap gap-2" aria-label="Connections">
+                    {connections.map((c) => (
+                      <li key={c}>
+                        <Pill>{c}</Pill>
+                      </li>
+                    ))}
+                    <li>
+                      <Pill>and more</Pill>
+                    </li>
+                  </ul>
+                </div>
+              ) : null}
+            </SpotlightCard>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+const apps = [
+  {
+    icon: "studio",
+    role: "Build",
+    name: "Vinya AI Studio",
+    body: "Describe your business and Vinya AI builds your website: pages, photos, offers and examples. Change anything by chat, or click it and edit it yourself.",
+    points: [
+      "A full website from one description",
+      "Changes by chat, with one-click undo",
+      "Click any text, photo or section to edit",
+      "Publish on your own domain",
+    ],
+  },
+  {
+    icon: "dashboard",
+    role: "Run · Operate · Grow",
+    name: "Vinya Dashboard",
+    body: "Where your business runs every day: enquiries, follow-ups, quotes and bookings, your team, and the campaigns and results that bring the next customer in.",
+    points: [
+      "Every enquiry in one inbox",
+      "Follow-ups, quotes and bookings",
+      "Your team with their own access",
+      "See which campaigns bring business in",
+    ],
+  },
+] as const;
+
 /* ------------------------------------------------------------- vinya ai */
 
 function MeetVinya() {
@@ -194,10 +301,10 @@ function MeetVinya() {
             The AI partner that works <span className="accent-word">with</span> you
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">
-            Vinya AI is the AI at the heart of TechVinya. It&apos;s trained for specific
-            industries, so it already knows how your business works. Tell it about your business,
-            watch it build your website and the workspace behind it, and keep talking to change
-            anything as you grow.
+            Vinya AI is the AI at the heart of TechVinya, with expertise in your industry, so it
+            already knows how your business works. Tell it about your business, watch it build
+            your website and set up your dashboard, and keep talking to change anything as you
+            grow.
           </p>
           <ul className="mt-8 grid gap-3.5 sm:grid-cols-2">
             {vinyaPoints.map((point) => (
@@ -334,13 +441,13 @@ function Industries() {
   return (
     <Section id="industries" className="border-t border-line bg-ink-2/40">
       <SectionHeading
-        eyebrow="Trained for your industry"
+        eyebrow="Expertise in your industry"
         title={
           <>
             Many industries. <span className="accent-word">One</span> platform.
           </>
         }
-        body="Generic tools don't know your business. TechVinya is trained for each industry it serves, all on one operating system, so your website, your operations and your growth fit how you actually work."
+        body="Generic tools don't know your business. TechVinya brings expertise in each industry it serves, all on one operating system, so your website, your operations and your growth fit how you actually work."
       />
 
       <div className="mt-14 grid gap-5 lg:grid-cols-3">
@@ -379,7 +486,7 @@ function Industries() {
               <h3 className="display mt-6 text-2xl text-white">Your industry</h3>
               <p className="mt-3 leading-relaxed text-muted">
                 More industries are on the way. Register and tell us what you do: the ones
-                businesses ask for are trained next.
+                businesses ask for come next.
               </p>
             </div>
             <span className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-brand">

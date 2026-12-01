@@ -1,5 +1,5 @@
 /**
- * What TechVinya is, in data: the industries it's trained for (their pages keep the old
+ * What TechVinya is, in data: the industries it has expertise in (their pages keep the old
  * /services/{slug} addresses, which search engines already know), the five parts of the
  * platform, and how a business gets from a description to a running business.
  *
@@ -321,11 +321,11 @@ export const services: Service[] = [
     slug: "ai-chatbots",
     name: "Vinya AI",
     short:
-      "The AI partner behind TechVinya: it builds your website and workspace from a conversation, and changes them whenever you ask.",
+      "The AI partner behind TechVinya: it builds your website in Vinya AI Studio, sets up Vinya Dashboard, and changes both whenever you ask.",
     icon: "spark",
     tagline: "Meet Vinya AI: the AI partner that builds, runs and grows your business",
     intro:
-      "Vinya AI is the AI at the heart of TechVinya, the AI business operating system. It's trained for several industries at once, so it already knows what a travel agency, a clinic, a school, an online store or a security firm needs. Tell it about your business in plain words, and it plans your website, writes it, finds photos and fills in examples so you see the whole thing, with the workspace your team runs the day from behind it. Then keep talking to it to change anything.",
+      "Vinya AI is the AI at the heart of TechVinya, the AI business operating system. It brings expertise in several industries at once, so it already knows what a travel agency, a clinic, a school, an online store or a security firm needs. Tell it about your business in plain words, and it plans your website, writes it, finds photos and fills in examples so you see the whole thing, with Vinya Dashboard behind it, where your team runs and grows the business. Then keep talking to it to change anything.",
     problems: [
       "Website builders that hand you a blank template and leave the writing to you",
       "Agencies that take weeks for every small change",
@@ -344,7 +344,7 @@ export const services: Service[] = [
       },
       {
         title: "Knows your industry",
-        body: "Trained for travel, health, education, e-commerce and security businesses side by side, so it knows a trip needs an itinerary, a course needs its batches and a product needs its story.",
+        body: "Expertise in travel, health, education, e-commerce and security businesses side by side, so it knows a trip needs an itinerary, a course needs its batches and a product needs its story.",
       },
       {
         title: "Remembers your business",
@@ -429,7 +429,7 @@ export const pillars: {
     icon: "inbox",
     name: "Operate",
     title: "Run the daily work in one place",
-    body: "Enquiries, follow-ups, quotes and bookings in the same workspace as your website: your business's operations, built for how your industry works.",
+    body: "Enquiries, follow-ups, quotes and bookings in Vinya Dashboard, next to your website: your business's operations, built for how your industry works.",
     points: [
       "Every enquiry in one inbox",
       "Follow-ups for each person on your team",
@@ -454,12 +454,12 @@ export const pillars: {
     id: "connect",
     icon: "plug",
     name: "Connect",
-    title: "The apps you already use",
-    body: "Your website and workspace connect to the apps your business already relies on, starting with WhatsApp and email.",
+    title: "The apps that grow your business",
+    body: "Connect Vinya Dashboard to the apps your business relies on: Google Ads, Meta Ads, WhatsApp, Google Analytics, Google Search Console and more.",
     points: [
-      "WhatsApp on your website",
-      "Email for enquiries and updates",
-      "Your own domain",
+      "Ads: Google Ads and Meta Ads",
+      "Google Analytics and Search Console",
+      "WhatsApp and email",
       "More connections through the beta",
     ],
   },
@@ -490,6 +490,6 @@ export const steps = [
   {
     step: "05",
     title: "Run and grow",
-    body: "Answer enquiries, send quotes, manage bookings and see what's working, from the same workspace.",
+    body: "Answer enquiries, send quotes, manage bookings and see what's working, all in Vinya Dashboard.",
   },
 ];

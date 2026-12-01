@@ -19,8 +19,8 @@ const beliefs = [
     body: "What businesses struggle with is everything after launch: answering enquiries, keeping the site current, knowing what's working. So TechVinya is built for all of it.",
   },
   {
-    title: "Trained, not generic",
-    body: "A travel agency and a clinic need different websites and different tools. Vinya AI is trained for each industry it serves, so it already knows yours.",
+    title: "Expertise, not generic",
+    body: "A travel agency and a clinic need different websites and different tools. Vinya AI brings expertise in each industry it serves, so it already knows yours.",
   },
   {
     title: "You stay in charge",
@@ -68,7 +68,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Vinya AI"
             title="Named for what it does"
-            body={`Vinya AI is the AI partner at the heart of ${site.name}: you describe your business, and it builds your website and workspace with you, then keeps changing them as you grow. It's trained for travel, health, education, e-commerce and security businesses side by side, and it launches with ${site.name} on ${launch.label}.`}
+            body={`Vinya AI is the AI partner at the heart of ${site.name}: you describe your business, and it builds your website in Vinya AI Studio and sets up Vinya Dashboard to run and grow the business, then keeps changing both as you grow. It brings expertise in travel, health, education, e-commerce and security businesses side by side, and it launches with ${site.name} on ${launch.label}.`}
           />
           <Reveal className="mx-auto w-full max-w-xs">
             <div className="card card-lit flex aspect-square items-center justify-center p-12">
