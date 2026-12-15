@@ -7,7 +7,7 @@ import { Field, fieldClass, Honeypot, postForm, selectChevron, selectClass } fro
 
 export const topics = [
   "Joining the beta",
-  "Partnering with TechVinya",
+  "Partnering with Tech Vinya",
   "Press or speaking",
   "Something else",
 ] as const;

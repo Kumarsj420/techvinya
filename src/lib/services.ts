@@ -1,5 +1,5 @@
 /**
- * What TechVinya is, in data: the industries it has expertise in (their pages keep the old
+ * What Tech Vinya is, in data: the industries it has expertise in (their pages keep the old
  * /services/{slug} addresses, which search engines already know), the five parts of the
  * platform, and how a business gets from a description to a running business.
  *
@@ -31,7 +31,7 @@ export type Service = {
   intro: string;
   /** What businesses in this industry tell us they struggle with. */
   problems: string[];
-  /** What TechVinya does for them. */
+  /** What Tech Vinya does for them. */
   features: { title: string; body: string }[];
   /** Short labels for what's part of it. */
   included: string[];
@@ -50,7 +50,7 @@ export const services: Service[] = [
     icon: "compass",
     tagline: "Build, run and grow your travel business with AI",
     intro:
-      "TechVinya is the AI business operating system for travel businesses: agencies, tour operators and the people who sell trips. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team runs every day, from the first enquiry to the voucher, and the campaigns that bring the next booking in.",
+      "Tech Vinya is the AI business operating system for travel businesses: agencies, tour operators and the people who sell trips. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team runs every day, from the first enquiry to the voucher, and the campaigns that bring the next booking in.",
     problems: [
       "A website that looked good at launch and hasn't changed since",
       "Enquiries scattered across messaging apps, email and phone, and some never answered",
@@ -119,7 +119,7 @@ export const services: Service[] = [
     icon: "pulse",
     tagline: "Build, run and grow your practice with AI that knows healthcare",
     intro:
-      "TechVinya is the AI business operating system for health practices: clinics, therapists, diagnostic centres and wellness studios. Vinya AI writes a website for your practice, and the same workspace holds the daily tools your front desk needs. Register for the beta and tell us how your practice works.",
+      "Tech Vinya is the AI business operating system for health practices: clinics, therapists, diagnostic centres and wellness studios. Vinya AI writes a website for your practice, and the same workspace holds the daily tools your front desk needs. Register for the beta and tell us how your practice works.",
     problems: [
       "A website that doesn't say clearly what you treat, who you are and how to book",
       "Appointment requests arriving by phone, messaging apps and walk-in, with no single list",
@@ -170,7 +170,7 @@ export const services: Service[] = [
     icon: "book",
     tagline: "Build, run and grow your institute with AI that knows education",
     intro:
-      "TechVinya is the AI business operating system for education: schools, coaching centres, tutors, training institutes and online educators. Vinya AI writes a website that shows your courses, faculty and results clearly, and the same workspace gathers every admission enquiry so none are missed.",
+      "Tech Vinya is the AI business operating system for education: schools, coaching centres, tutors, training institutes and online educators. Vinya AI writes a website that shows your courses, faculty and results clearly, and the same workspace gathers every admission enquiry so none are missed.",
     problems: [
       "A website that doesn't show courses, batches and fees clearly enough for parents and students",
       "Admission enquiries arriving by phone, messaging apps and walk-in, with no single list",
@@ -222,7 +222,7 @@ export const services: Service[] = [
     icon: "bag",
     tagline: "Build, run and grow your online store with AI that knows how products sell",
     intro:
-      "TechVinya is the AI business operating system for e-commerce: brands, makers and shops selling online. Vinya AI writes a website that presents your products and your story, and the same workspace gathers every customer question so you can answer fast and sell more.",
+      "Tech Vinya is the AI business operating system for e-commerce: brands, makers and shops selling online. Vinya AI writes a website that presents your products and your story, and the same workspace gathers every customer question so you can answer fast and sell more.",
     problems: [
       "A store that looks like every other template, with product pages nobody finishes reading",
       "Customer questions scattered across social media, messaging apps and email",
@@ -274,7 +274,7 @@ export const services: Service[] = [
     icon: "shield",
     tagline: "Build, run and grow your security firm with AI that speaks your buyers' language",
     intro:
-      "TechVinya is the AI business operating system for cybersecurity consultancies and service providers. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
+      "Tech Vinya is the AI business operating system for cybersecurity consultancies and service providers. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
     problems: [
       "Service pages that are either too technical or too vague for the people who buy",
       "Enquiries from forms, events and referrals that aren't tracked anywhere",
@@ -321,11 +321,11 @@ export const services: Service[] = [
     slug: "ai-chatbots",
     name: "Vinya AI",
     short:
-      "The AI partner behind TechVinya: it builds your website in Vinya AI Studio, sets up Vinya Dashboard, and changes both whenever you ask.",
+      "The AI partner behind Tech Vinya: it builds your website in Vinya AI Studio, sets up Vinya Dashboard, and changes both whenever you ask.",
     icon: "spark",
     tagline: "Meet Vinya AI: the AI partner that builds, runs and grows your business",
     intro:
-      "Vinya AI is the AI at the heart of TechVinya, the AI business operating system. It brings expertise in several industries at once, so it already knows what a travel agency, a clinic, a school, an online store or a security firm needs. Tell it about your business in plain words, and it plans your website, writes it, finds photos and fills in examples so you see the whole thing, with Vinya Dashboard behind it, where your team runs and grows the business. Then keep talking to it to change anything.",
+      "Vinya AI is the AI at the heart of Tech Vinya, the AI business operating system. It brings expertise in several industries at once, so it already knows what a travel agency, a clinic, a school, an online store or a security firm needs. Tell it about your business in plain words, and it plans your website, writes it, finds photos and fills in examples so you see the whole thing, with Vinya Dashboard behind it, where your team runs and grows the business. Then keep talking to it to change anything.",
     problems: [
       "Website builders that hand you a blank template and leave the writing to you",
       "Agencies that take weeks for every small change",

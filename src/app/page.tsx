@@ -14,7 +14,7 @@ import { industryLabel, pillars, services, steps } from "@/lib/services";
 import { launch, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  // The home page sits in the layout's own segment, so the "| TechVinya" template doesn't apply.
+  // The home page sits in the layout's own segment, so the "| Tech Vinya" template doesn't apply.
   title: `${site.name}: AI business operating system to build, run and grow`,
   description: site.description,
   alternates: { canonical: "/" },
@@ -30,27 +30,27 @@ const vinyaPoints = [
 const faqs = [
   {
     q: "What is an AI business operating system?",
-    a: "One place where AI helps you build, run and grow your business online. Instead of a website builder, a CRM, spreadsheets and separate marketing tools, TechVinya gives you two apps on one platform: Vinya AI Studio builds your website, and Vinya Dashboard runs your daily operations (enquiries, follow-ups, quotes and bookings) and your growth, with the business apps you already use connected. Vinya AI brings expertise in your industry, and you approve everything before it goes live.",
+    a: "One place where AI helps you build, run and grow your business online. Instead of a website builder, a CRM, spreadsheets and separate marketing tools, Tech Vinya gives you two apps on one platform: Vinya AI Studio builds your website, and Vinya Dashboard runs your daily operations (enquiries, follow-ups, quotes and bookings) and your growth, with the business apps you already use connected. Vinya AI brings expertise in your industry, and you approve everything before it goes live.",
   },
   {
-    q: "Is TechVinya a website builder?",
-    a: "It builds your website, but that's only the start. TechVinya also runs the work behind it, looks after it and helps you grow, so you don't have to stitch a stack of separate tools together.",
+    q: "Is Tech Vinya a website builder?",
+    a: "It builds your website, but that's only the start. Tech Vinya also runs the work behind it, looks after it and helps you grow, so you don't have to stitch a stack of separate tools together.",
   },
   {
     q: "Which apps can I connect to Vinya Dashboard?",
     a: "The apps that help your business grow: Google Ads, Meta Ads, WhatsApp, Google Analytics, Google Search Console and more, so your enquiries, campaigns and results sit in one place. WhatsApp and email come first; the others roll out through the beta.",
   },
   {
-    q: "When does TechVinya launch?",
+    q: "When does Tech Vinya launch?",
     a: `On ${launch.label}. Businesses registered for the beta get early access before then, in the order they register.`,
   },
   {
     q: "What do early registrants get?",
-    a: "A big discount when TechVinya launches, early access to the beta, and a direct line to the team building it. Register now to keep your place.",
+    a: "A big discount when Tech Vinya launches, early access to the beta, and a direct line to the team building it. Register now to keep your place.",
   },
   {
     q: "Which businesses is it for?",
-    a: "TechVinya is being built for several industries at once: travel businesses, health practices, schools and educators, online stores and security firms, with more on the way. If you run another kind of business, register anyway and tell us about it.",
+    a: "Tech Vinya is being built for several industries at once: travel businesses, health practices, schools and educators, online stores and security firms, with more on the way. If you run another kind of business, register anyway and tell us about it.",
   },
   {
     q: "Do I need technical skills?",
@@ -102,7 +102,7 @@ function Hero() {
 
             <Reveal delay={160}>
               <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-                TechVinya is the AI partner that builds, runs and grows your business online.
+                Tech Vinya is the AI partner that builds, runs and grows your business online.
                 Describe your business and Vinya AI builds your website, then you run your daily
                 operations and grow from the same place. For travel, health, education,
                 e-commerce, security and more, from{" "}
@@ -185,7 +185,7 @@ function TwoApps() {
             Build in the Studio. Run and grow in the <span className="accent-word">Dashboard</span>.
           </>
         }
-        body="TechVinya comes as two apps that share your business: one builds your online presence, the other runs your daily operations and growth."
+        body="Tech Vinya comes as two apps that share your business: one builds your online presence, the other runs your daily operations and growth."
         align="center"
       />
 
@@ -301,7 +301,7 @@ function MeetVinya() {
             The AI partner that works <span className="accent-word">with</span> you
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">
-            Vinya AI is the AI at the heart of TechVinya, with expertise in your industry, so it
+            Vinya AI is the AI at the heart of Tech Vinya, with expertise in your industry, so it
             already knows how your business works. Tell it about your business, watch it build
             your website and set up your dashboard, and keep talking to change anything as you
             grow.
@@ -347,7 +347,7 @@ function Platform() {
             Build it, run it, look after it, <span className="accent-word">grow</span> it
           </>
         }
-        body="Most tools do one job and stop. TechVinya is an AI business operating system: your online presence, the daily operations behind it, the care it needs and the growth it brings, in one place, with one AI that knows your business."
+        body="Most tools do one job and stop. Tech Vinya is an AI business operating system: your online presence, the daily operations behind it, the care it needs and the growth it brings, in one place, with one AI that knows your business."
         align="center"
       />
 
@@ -447,7 +447,7 @@ function Industries() {
             Many industries. <span className="accent-word">One</span> platform.
           </>
         }
-        body="Generic tools don't know your business. TechVinya brings expertise in each industry it serves, all on one operating system, so your website, your operations and your growth fit how you actually work."
+        body="Generic tools don't know your business. Tech Vinya brings expertise in each industry it serves, all on one operating system, so your website, your operations and your growth fit how you actually work."
       />
 
       <div className="mt-14 grid gap-5 lg:grid-cols-3">

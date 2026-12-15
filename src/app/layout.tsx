@@ -64,6 +64,7 @@ export const metadata: Metadata = {
     "AI website builder",
     "AI for travel agencies",
     "Vinya AI",
+    "Tech Vinya",
     "TechVinya",
   ],
   authors: [{ name: site.name, url: site.url }],

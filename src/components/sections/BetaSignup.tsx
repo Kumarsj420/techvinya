@@ -27,7 +27,7 @@ export function BetaSignup({
             Register now. Launching <span className="accent-word">{launch.label}</span>.
           </Heading>
           <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">
-            TechVinya opens on {launch.label}. Register your business for the beta today: early
+            Tech Vinya opens on {launch.label}. Register your business for the beta today: early
             registrants get early access and a big discount at launch.
           </p>
           <ul className="mt-9 space-y-5">

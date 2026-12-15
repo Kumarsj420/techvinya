@@ -9,7 +9,7 @@ import { launch, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Questions about TechVinya, the beta or partnering with us. We reply within one business day.",
+    "Questions about Tech Vinya, the beta or partnering with us. We reply within one business day.",
   alternates: { canonical: "/contact" },
 };
 
@@ -41,7 +41,7 @@ export default async function ContactPage({
             Questions? <span className="accent-word">Ask</span> us.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            Ask about TechVinya, the beta or working with us. To join the beta,{" "}
+            Ask about Tech Vinya, the beta or working with us. To join the beta,{" "}
             <Link href="/beta" className="text-brand hover:text-brand-soft">
               register here
             </Link>

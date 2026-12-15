@@ -9,14 +9,14 @@ import { launch, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "TechVinya is building the AI business operating system: one AI partner that builds, runs and grows businesses online. Meet the idea behind it and Vinya AI.",
+    "Tech Vinya is building the AI business operating system: one AI partner that builds, runs and grows businesses online. Meet the idea behind it and Vinya AI.",
   alternates: { canonical: "/about" },
 };
 
 const beliefs = [
   {
     title: "The website is only the start",
-    body: "What businesses struggle with is everything after launch: answering enquiries, keeping the site current, knowing what's working. So TechVinya is built for all of it.",
+    body: "What businesses struggle with is everything after launch: answering enquiries, keeping the site current, knowing what's working. So Tech Vinya is built for all of it.",
   },
   {
     title: "Expertise, not generic",
@@ -79,7 +79,7 @@ export default function AboutPage() {
       </Section>
 
       <Section className="border-t border-line bg-ink-2/40">
-        <SectionHeading eyebrow="What we believe" title="How we build TechVinya" />
+        <SectionHeading eyebrow="What we believe" title="How we build Tech Vinya" />
         <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {beliefs.map((b, i) => (
             <Reveal key={b.title} as="li" delay={i * 50}>

@@ -32,7 +32,7 @@ export default function ServicesPage() {
             Expertise in your <span className="accent-word">industry</span>.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            Generic tools hand you a template and a stack of apps to connect. TechVinya brings
+            Generic tools hand you a template and a stack of apps to connect. Tech Vinya brings
             expertise in your industry, so Vinya AI already knows what your website, your daily
             operations and your growth need.
             Travel, health, education, e-commerce and security businesses are all in the beta,
@@ -43,7 +43,7 @@ export default function ServicesPage() {
 
       <Section id="industries">
         <SectionHeading
-          eyebrow="Where TechVinya works"
+          eyebrow="Where Tech Vinya works"
           title="Choose your industry"
           body="Every industry here is being built at the same time, on the same platform. Register for the beta in yours."
         />

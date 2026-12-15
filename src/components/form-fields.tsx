@@ -61,6 +61,6 @@ export async function postForm(url: string, payload: unknown): Promise<string | 
     const data = (await res.json().catch(() => ({}))) as { error?: string };
     return res.ok ? null : (data.error ?? "Something went wrong. Please try again.");
   } catch {
-    return "We couldn't reach TechVinya. Check your connection and try again.";
+    return "We couldn't reach Tech Vinya. Check your connection and try again.";
   }
 }

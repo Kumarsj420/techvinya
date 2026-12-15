@@ -22,7 +22,7 @@ export const interests = [
 export const perks = [
   {
     title: "A big early-registration discount",
-    body: "Businesses that register before launch get a large discount when TechVinya opens.",
+    body: "Businesses that register before launch get a large discount when Tech Vinya opens.",
   },
   {
     title: "Early access",
@@ -34,6 +34,6 @@ export const perks = [
   },
   {
     title: "A direct line to the team",
-    body: "Beta businesses talk to the people building TechVinya, not a ticket queue.",
+    body: "Beta businesses talk to the people building Tech Vinya, not a ticket queue.",
   },
 ] as const;

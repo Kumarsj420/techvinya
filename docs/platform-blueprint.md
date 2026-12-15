@@ -1,8 +1,8 @@
-# TechVinya Platform Blueprint
+# Tech Vinya Platform Blueprint
 
 > **Snapshot from 2026-10-21, no longer updated.** The live version is `docs/platform-blueprint.md` in `/Applications/XAMPP/Coding/techvinya-platform`.
 
-Working record of what TechVinya is, what has been decided, and the order we build in.
+Working record of what Tech Vinya is, what has been decided, and the order we build in.
 Update it whenever a decision is made. Move items from **Proposed** or **Open** to **Agreed**
 only when the decision is confirmed. Last updated: 2026-10-21.
 
@@ -14,7 +14,7 @@ market thesis, product hierarchy & workflow, validation & organic growth plan).
 
 ## 1. Vision
 
-TechVinya is an **AI website builder trained for specific niches**. It builds a business's
+Tech Vinya is an **AI website builder trained for specific niches**. It builds a business's
 website and then keeps it healthy, runs its daily workflows and helps it grow. Travel is the
 first niche; health tech, cybersecurity and others follow on the same platform.
 
@@ -106,14 +106,14 @@ Verify prices and regions on the providers' own pages before committing.
   DPDP.
 - **Billing:** Razorpay Subscriptions for Indian agencies (about 2% + GST; UPI Autopay is
   capped at ₹15,000 per debit without extra authentication, so larger or annual plans need a
-  card mandate or an invoice). TechVinya issues its own GST invoices. Dodo Payments (merchant
+  card mandate or an invoice). Tech Vinya issues its own GST invoices. Dodo Payments (merchant
   of record, about 4% + $0.40 plus international and subscription surcharges) for overseas
   customers later. Both sit behind one billing adapter. Pricing model: setup fee + monthly.
 
 ### Settled
-- itnerika is the user's travel side project and only a reference. TechVinya doesn't replace it
+- itnerika is the user's travel side project and only a reference. Tech Vinya doesn't replace it
   or migrate its users.
-- CrymeArt and SoundEffectPro stay as TechVinya products: proof of what we build and how we
+- CrymeArt and SoundEffectPro stay as Tech Vinya products: proof of what we build and how we
   started. Real past clients and their reviews will be listed later (never invented).
 
 ### Open
@@ -168,8 +168,8 @@ Never give Claude production credentials or let it run production migrations.
 
 | Date | Decision |
 |---|---|
-| 2026-10-21 | TechVinya *is* the niche AI website-builder platform; travel is the first niche. |
+| 2026-10-21 | Tech Vinya *is* the niche AI website-builder platform; travel is the first niche. |
 | 2026-10-21 | PostgreSQL + Prisma; modular monolith; one account with tenant memberships; enforced module boundaries. |
 | 2026-10-21 | Reference projects and starter kits are compared per feature; nothing is forked wholesale. |
 | 2026-10-21 | Lead marketplace is deferred until after the MVP. |
-| 2026-10-21 | itnerika is a reference only; CrymeArt and SoundEffectPro stay as TechVinya showcase products. |
+| 2026-10-21 | itnerika is a reference only; CrymeArt and SoundEffectPro stay as Tech Vinya showcase products. |

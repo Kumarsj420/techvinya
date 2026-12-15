@@ -124,7 +124,7 @@ export default async function ServicePage({ params }: Params) {
             body={
               isVinya
                 ? "Vinya AI was built for the parts that usually take the longest."
-                : "If two or three of these sound like your week, TechVinya is built for you."
+                : "If two or three of these sound like your week, Tech Vinya is built for you."
             }
           />
           <ul className="space-y-4">
@@ -140,10 +140,10 @@ export default async function ServicePage({ params }: Params) {
         </div>
       </Section>
 
-      {/* What TechVinya does */}
+      {/* What Tech Vinya does */}
       <Section className="border-t border-line bg-surface/20">
         <SectionHeading
-          eyebrow={isVinya ? "What Vinya AI does" : "What TechVinya does for you"}
+          eyebrow={isVinya ? "What Vinya AI does" : "What Tech Vinya does for you"}
           title={
             isVinya
               ? "Your business, from a conversation"
@@ -214,7 +214,7 @@ export default async function ServicePage({ params }: Params) {
       {/* Others */}
       <Section className="border-t border-line">
         <h2 className="display text-2xl text-white">
-          {isVinya ? "Industries" : "More from TechVinya"}
+          {isVinya ? "Industries" : "More from Tech Vinya"}
         </h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-3">
           {others.map((other) => (

@@ -103,8 +103,8 @@ export function Footer() {
 
         {/* Oversized wordmark — the closing full stop of the page */}
         <div className="mt-16" aria-hidden="true">
-          <span className="display block bg-linear-to-b from-white/8 to-transparent bg-clip-text pb-[0.12em] text-center text-[min(13vw,9rem)] leading-[1.05] text-transparent select-none">
-            TechVinya
+          <span className="display block bg-linear-to-b from-white/8 to-transparent bg-clip-text pb-[0.12em] text-center text-[min(12vw,9rem)] leading-[1.05] whitespace-nowrap text-transparent select-none">
+            Tech Vinya
           </span>
         </div>
 

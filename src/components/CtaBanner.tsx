@@ -4,7 +4,7 @@ import { launch, site } from "@/lib/site";
 
 export function CtaBanner({
   title,
-  body = `TechVinya launches on ${launch.label}. Register your business for the beta now: early registrants get early access and a big discount at launch.`,
+  body = `Tech Vinya launches on ${launch.label}. Register your business for the beta now: early registrants get early access and a big discount at launch.`,
 }: {
   title?: React.ReactNode;
   body?: string;
@@ -16,10 +16,10 @@ export function CtaBanner({
 
         {/* Oversized wordmark ghosted into the background */}
         <span
-          className="display pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 text-[min(15vw,7.5rem)] leading-[1.05] text-white/2.5 select-none"
+          className="display pointer-events-none absolute -bottom-6 left-1/2 -translate-x-1/2 text-[min(14vw,7.5rem)] leading-[1.05] whitespace-nowrap text-white/2.5 select-none"
           aria-hidden="true"
         >
-          TechVinya
+          Tech Vinya
         </span>
 
         <div className="relative mx-auto max-w-2xl">

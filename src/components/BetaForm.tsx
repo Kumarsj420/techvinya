@@ -9,7 +9,7 @@ import { Field, fieldClass, Honeypot, postForm, selectChevron, selectClass } fro
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-/** Registration for the TechVinya beta, sent to the team by email. */
+/** Registration for the Tech Vinya beta, sent to the team by email. */
 export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -197,7 +197,7 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
             className="mt-0.5 size-4 shrink-0 accent-[#01fff6]"
           />
           <span>
-            Email me about the TechVinya beta and launch. We use your details only for this; see our{" "}
+            Email me about the Tech Vinya beta and launch. We use your details only for this; see our{" "}
             <Link href="/privacy" className="text-brand hover:text-brand-soft">
               privacy policy
             </Link>

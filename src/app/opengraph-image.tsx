@@ -36,7 +36,7 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <svg width="56" height="56" viewBox="0 0 360 360"><path d="M58.6667 90.4L40 40H204.267L185.6 90.4H58.6667Z" fill="#FFFFFF" /><path d="M73.6 129.6L148.267 320H204.267L173.576 239.733L131.467 129.6H73.6Z" fill="#FFFFFF" /><path d="M262.133 40H320L299.467 90.4H239.733L262.133 40Z" fill="#01FFF6" /><path d="M282.667 129.6H224.8L173.576 239.733L204.267 320L282.667 129.6Z" fill="#ACB7C7" /></svg>
 
-          <div style={{ display: "flex", fontSize: 34, fontWeight: 700, color: "#ffffff" }}>
+          <div style={{ display: "flex", fontSize: 34, fontWeight: 700, color: "#ffffff", gap: 10 }}>
             Tech<span style={{ color: "#01fff6" }}>Vinya</span>
           </div>
         </div>

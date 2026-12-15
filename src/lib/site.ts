@@ -26,14 +26,14 @@ const env = {
 };
 
 export const site = {
-  name: "TechVinya",
+  name: "Tech Vinya",
   legalName: "TechVinya Technologies",
   /** The category we name. Used in page titles. */
   tagline: "The AI business operating system",
   /** The line for buyers. */
   slogan: "The AI partner that builds, runs and grows your business online",
   description:
-    "TechVinya is the AI business operating system that builds, runs and grows your business online, from your website to daily operations. Beta opens 1 January 2027.",
+    "Tech Vinya is the AI business operating system that builds, runs and grows your business online, from your website to daily operations. Beta opens 1 January 2027.",
   url: env.siteUrl ?? "https://techvinya.com",
 
   email: env.email ?? "hello@example.com",
@@ -55,7 +55,7 @@ export const site = {
    * variable and the link reappears with no code change.
    */
   socials: {
-    // The founder's own profile until TechVinya has a company page.
+    // The founder's own profile until Tech Vinya has a company page.
     linkedin: env.linkedin || "https://www.linkedin.com/in/suraj-kumar-a01507441/",
     x: env.x ?? "",
     github: env.github ?? "",
