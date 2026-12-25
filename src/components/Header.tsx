@@ -109,9 +109,9 @@ export function Header() {
             {/* Shown on hover and keyboard focus; the link's own label is what screen readers say. */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-full left-1/2 mt-2.5 -translate-x-1/2 translate-y-1 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-lg transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+              className="pointer-events-none absolute top-full left-1/2 mt-2.5 -translate-x-1/2 translate-y-1 rounded-lg border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-gray-700 opacity-0 shadow-lg shadow-gray-900/10 transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
             >
-              <span className="absolute -top-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px] bg-ink" />
+              <span className="absolute -top-[5.5px] left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-tl-[2px] border-t border-l border-gray-300 bg-white" />
               <span className="relative">Sign in</span>
             </span>
           </a>
