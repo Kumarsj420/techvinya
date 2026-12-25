@@ -95,18 +95,25 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-1.5 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <a
             href={app.signIn}
             aria-label="Sign in"
-            title="Sign in"
-            className="inline-flex size-9 items-center justify-center rounded-full text-fg transition-opacity hover:opacity-80"
+            className="group relative inline-flex size-9 items-center justify-center rounded-full text-gray-500 transition-colors hover:text-gray-700"
           >
             <UserCircle
-              className="size-12 shrink-0"
+              className="size-9 shrink-0"
               weight="fill"
               aria-hidden="true"
             />
+            {/* Shown on hover and keyboard focus; the link's own label is what screen readers say. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-full left-1/2 mt-2.5 -translate-x-1/2 translate-y-1 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-white opacity-0 shadow-lg transition duration-150 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 motion-reduce:transition-none"
+            >
+              <span className="absolute -top-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px] bg-ink" />
+              <span className="relative">Sign in</span>
+            </span>
           </a>
           <Link
             href="/beta"
@@ -120,10 +127,10 @@ export function Header() {
           <a
             href={app.signIn}
             aria-label="Sign in"
-            className="inline-flex size-11 items-center justify-center rounded-full text-fg"
+            className="inline-flex size-11 items-center justify-center rounded-full text-gray-500"
           >
             <UserCircle
-              className="size-12 shrink-0"
+              className="size-9 shrink-0"
               weight="fill"
               aria-hidden="true"
             />
