@@ -100,17 +100,17 @@ export function Header() {
             href={app.signIn}
             aria-label="Sign in"
             title="Sign in"
-            className="inline-flex size-11 items-center justify-center rounded-full text-fg-2 transition-colors hover:bg-white/70 hover:text-fg"
+            className="inline-flex size-9 items-center justify-center rounded-full text-fg transition-opacity hover:opacity-80"
           >
             <UserCircle
-              className="size-6"
-              weight="regular"
+              className="size-12 shrink-0"
+              weight="fill"
               aria-hidden="true"
             />
           </a>
           <Link
             href="/beta"
-            className="apply-ring inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold"
+            className="apply-ring inline-flex h-9 items-center rounded-full px-4 text-sm font-semibold"
           >
             Apply now
           </Link>
@@ -120,9 +120,13 @@ export function Header() {
           <a
             href={app.signIn}
             aria-label="Sign in"
-            className="inline-flex size-11 items-center justify-center rounded-full text-fg-2"
+            className="inline-flex size-11 items-center justify-center rounded-full text-fg"
           >
-            <UserCircle className="size-6" aria-hidden="true" />
+            <UserCircle
+              className="size-12 shrink-0"
+              weight="fill"
+              aria-hidden="true"
+            />
           </a>
           <button
             type="button"

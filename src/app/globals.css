@@ -300,32 +300,49 @@ body {
  * The Apply button (owner, 2026-12-25): white, with the brand gradient as its border. Two
  * backgrounds: white clipped to the padding, the gradient to the border box. It drifts on hover.
  */
+/* The angle of the Apply ring's gradient; registered so it can be animated. */
+@property --ring-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 270deg;
+}
+
+@keyframes ring-spin {
+  to {
+    --ring-angle: 630deg;
+  }
+}
+
 @utility apply-ring {
-  /* White with a full-spectrum border (owner, 2026-12-25). */
+  /* White with a full-spectrum border that turns while hovered (owner, 2026-12-25). */
   color: var(--color-ink);
   border: 2.5px solid transparent;
   background:
     linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(
-        90deg,
-        #6edb6e 0%,
-        #e8d44d 16%,
-        #f39a4c 30%,
-        #e8569e 46%,
-        #a35cf0 60%,
-        #3d6ff2 76%,
-        #3fb8a6 90%,
-        #6edb6e 100%
+    conic-gradient(
+        from var(--ring-angle),
+        #6edb6e,
+        #e8d44d,
+        #f39a4c,
+        #e8569e,
+        #a35cf0,
+        #3d6ff2,
+        #3fb8a6,
+        #6edb6e
       )
       border-box;
   box-shadow: 0 1px 2px rgb(3 6 12 / 0.06);
   transition: box-shadow 0.3s var(--ease-out-quint);
 
   &:hover {
+    animation: ring-spin 2.4s linear infinite;
     box-shadow: 0 6px 18px -8px rgb(163 92 240 / 0.45);
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;
+    &:hover {
+      animation: none;
+    }
   }
 }
 
