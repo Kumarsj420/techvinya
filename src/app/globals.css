@@ -40,7 +40,7 @@
 
 :root {
   color-scheme: light;
-  --page: var(--color-paper);
+  --page: #ffffff;
   --fg: var(--color-ink);
   --fg-2: var(--color-slate);
   --rule: #dbe1e9;
@@ -172,6 +172,20 @@ body {
   }
 }
 
+/* The header once the page scrolls: full width, frosted, a hairline below. */
+@utility bar-glass {
+  background-color: rgb(255 255 255 / 0.93);
+  border-bottom: 1px solid var(--rule);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Denser glass for what text must be read over: the scrolled header and its menus. */
 @utility glass-strong {
   background-color: rgb(255 255 255 / 0.86);
@@ -287,27 +301,28 @@ body {
  * backgrounds: white clipped to the padding, the gradient to the border box. It drifts on hover.
  */
 @utility apply-ring {
+  /* White with a full-spectrum border (owner, 2026-12-25). */
   color: var(--color-ink);
-  border: 1.5px solid transparent;
+  border: 2.5px solid transparent;
   background:
     linear-gradient(#ffffff, #ffffff) padding-box,
-    linear-gradient(110deg, #01fff6, #38bdf8, #818cf8, #01fff6) border-box;
-  background-size:
-    100% 100%,
-    220% 100%;
-  background-position:
-    0 0,
-    0% 0;
-  box-shadow: 0 6px 20px -8px rgb(56 189 248 / 0.55);
-  transition:
-    background-position 0.6s var(--ease-out-quint),
-    box-shadow 0.3s var(--ease-out-quint);
+    linear-gradient(
+        90deg,
+        #6edb6e 0%,
+        #e8d44d 16%,
+        #f39a4c 30%,
+        #e8569e 46%,
+        #a35cf0 60%,
+        #3d6ff2 76%,
+        #3fb8a6 90%,
+        #6edb6e 100%
+      )
+      border-box;
+  box-shadow: 0 1px 2px rgb(3 6 12 / 0.06);
+  transition: box-shadow 0.3s var(--ease-out-quint);
 
   &:hover {
-    background-position:
-      0 0,
-      100% 0;
-    box-shadow: 0 10px 28px -10px rgb(129 140 248 / 0.6);
+    box-shadow: 0 6px 18px -8px rgb(163 92 240 / 0.45);
   }
   @media (prefers-reduced-motion: reduce) {
     transition: none;

@@ -238,3 +238,10 @@ gradient border, and a user icon instead of the "Sign in" text.
 
 Checked: typecheck, lint, production build; every page on desktop and phone without errors; menus by
 mouse, click and keyboard; the header at the top and scrolled; the phone menu closes on navigation.
+
+**Round 2b (owner, 2026-12-25):** Apply's border is a full spectrum (green, yellow, orange, pink,
+violet, blue, teal) at 2.5 px on white. Light sections are plain white: the colour fields are gone,
+the page is `#ffffff`, and light bento tiles are soft grey cards (`bg-paper`, hairline border)
+instead of glass. The header is full width, not floating: content centred at the page width
+(`container-x`), plain white with no line at the top, frosted (`bar-glass`, 93% white) with a
+hairline below once the page scrolls. The colour fields stay inside the dark band.

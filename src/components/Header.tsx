@@ -18,9 +18,9 @@ import { app } from "@/lib/site";
 type Menu = "product" | "industries" | null;
 
 /**
- * Sticky header (owner, 2026-12-25): no border and no surface at the top of the page; once the
- * page scrolls it floats as a liquid-glass bar. Product and Industries open menus; Sign in is a
- * user icon.
+ * Sticky full-width header (owner, 2026-12-25), content centred at the page width: plain white
+ * with no line at the top of the page, frosted with a hairline once it scrolls. Product and
+ * Industries open menus; Sign in is a user icon.
  */
 export function Header() {
   const pathname = usePathname();
@@ -60,16 +60,14 @@ export function Header() {
   const floating = scrolled || phoneOpen;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
-      <div className="relative mx-auto flex h-14 max-w-[74rem] items-center justify-between gap-4 rounded-full pr-2 pl-5">
-        {/* The glass is its own layer behind the bar: a blur on the bar itself would stop the
-            menus inside it from blurring the page. */}
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 -z-10 rounded-full transition-opacity duration-300 ${
-            floating ? "glass-strong opacity-100" : "opacity-0"
-          }`}
-        />
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* The frosted bar is its own layer: a blur on the header itself would stop the menus
+          inside it from blurring the page. At the top of the page it's plain, with no line. */}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 h-16 ${floating ? "bar-glass" : "bg-page"}`}
+      />
+      <div className="container-x relative flex h-16 items-center justify-between gap-4">
         <Logo />
 
         <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main">
@@ -191,7 +189,7 @@ function PhoneMenu({ onClose }: { onClose: () => void }) {
   return (
     <div
       id="mobile-menu"
-      className="glass-strong menu-in mx-auto mt-2 max-h-[calc(100dvh-5.5rem)] max-w-[74rem] overflow-y-auto rounded-3xl p-3 md:hidden"
+      className="glass-strong menu-in relative mx-3 mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-3xl p-3 md:hidden"
     >
       <PhoneGroup title="Product" items={productItems} onClose={onClose} />
       <PhoneGroup title="Industries" items={industryItems} onClose={onClose} />

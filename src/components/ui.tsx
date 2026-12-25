@@ -124,7 +124,7 @@ export function StatusTag({ status }: { status: "open" | "next" | "later" }) {
 }
 
 /**
- * One bento tile: liquid glass on paper, its dark twin inside an ink band. Spans come from the
+ * One bento tile: a soft grey card on the white page, liquid glass inside an ink band. Spans come from the
  * grid's caller, so each layout chooses its own rhythm.
  */
 export function BentoTile({
@@ -140,7 +140,7 @@ export function BentoTile({
 }) {
   return (
     <Tag
-      className={`overflow-hidden rounded-3xl ${ink ? "glass-ink" : "glass"} ${className}`}
+      className={`overflow-hidden rounded-3xl ${ink ? "glass-ink" : "border border-rule/70 bg-paper"} ${className}`}
     >
       {children}
     </Tag>

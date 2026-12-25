@@ -326,10 +326,6 @@ function Pillars() {
       className="relative overflow-hidden py-20 sm:py-28"
       aria-labelledby="pillars-title"
     >
-      <div
-        aria-hidden="true"
-        className="mesh pointer-events-none absolute inset-0"
-      />
       <Container className="relative">
         <SectionHeading id="pillars-title" title="Build, run, care, grow" />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
@@ -404,10 +400,6 @@ function Offer() {
       className="relative overflow-hidden border-t border-rule py-20 sm:py-28"
       aria-labelledby="offer-title"
     >
-      <div
-        aria-hidden="true"
-        className="mesh pointer-events-none absolute inset-0 rotate-180"
-      />
       <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <SectionHeading
