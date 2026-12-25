@@ -150,7 +150,7 @@ export default function WorkPage() {
           ))}
         </dl>
         <Button href="/beta" look="apply" className="mt-14">
-          Apply for early access
+          Apply now
         </Button>
       </Section>
     </>

@@ -126,7 +126,7 @@ export default async function ServicePage({ params }: Params) {
           <p className="mt-5 font-medium">{whenWords(service)}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button href="#apply" look="apply">
-              Apply for early access
+              Apply now
             </Button>
             <Button href={isOpen ? "/work" : "/roadmap"} look="secondary">
               {isOpen ? "See how it works" : "See the roadmap"}

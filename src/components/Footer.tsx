@@ -48,7 +48,7 @@ const product = [
 ];
 
 const company = [
-  { label: "Apply for early access", href: "/beta" },
+  { label: "Apply now", href: "/beta" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Privacy", href: "/privacy" },

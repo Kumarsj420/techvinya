@@ -178,7 +178,7 @@ function Hero() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Button href="/beta" look="apply">
-              Apply for early access
+              Apply now
             </Button>
             <Button href="/work" look="secondary">
               See how it works
@@ -408,7 +408,7 @@ function Offer() {
             body="Places are limited so every early business gets real help. A person reads each application."
           />
           <Button href="/beta" look="apply" className="mt-8">
-            Apply for early access
+            Apply now
           </Button>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2">
@@ -437,7 +437,7 @@ function Closing() {
         Early access opens {launch.label}. {offer.short}.
       </p>
       <Button href="/beta" look="apply" className="mt-9">
-        Apply for early access
+        Apply now
       </Button>
     </Section>
   );

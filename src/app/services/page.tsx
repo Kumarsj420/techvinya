@@ -60,7 +60,7 @@ export default function ServicesPage() {
         </ul>
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">
           <Button href="/beta" look="apply">
-            Apply for early access
+            Apply now
           </Button>
           <Button href="/roadmap" look="secondary">
             See the roadmap

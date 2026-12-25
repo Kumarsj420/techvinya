@@ -297,7 +297,7 @@ body {
 /* ------------------------------------------------- the apply button's ring */
 
 /*
- * "Apply for early access" (owner, 2026-12-25): white, with the brand gradient as its border. Two
+ * The Apply button (owner, 2026-12-25): white, with the brand gradient as its border. Two
  * backgrounds: white clipped to the padding, the gradient to the border box. It drifts on hover.
  */
 @utility apply-ring {

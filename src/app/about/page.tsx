@@ -83,7 +83,7 @@ export default function AboutPage() {
           ))}
         </dl>
         <Button href="/beta" look="apply" className="mt-14">
-          Apply for early access
+          Apply now
         </Button>
       </Section>
     </>

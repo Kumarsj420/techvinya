@@ -112,7 +112,7 @@ export function Header() {
             href="/beta"
             className="apply-ring inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold"
           >
-            Apply for early access
+            Apply now
           </Link>
         </div>
 
@@ -216,7 +216,7 @@ function PhoneMenu({ onClose }: { onClose: () => void }) {
         onClick={onClose}
         className="apply-ring mt-3 flex min-h-12 w-full items-center justify-center rounded-full px-5 font-semibold"
       >
-        Apply for early access
+        Apply now
       </Link>
     </div>
   );

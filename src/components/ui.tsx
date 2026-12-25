@@ -70,7 +70,7 @@ const buttonBase =
 
 const buttonLooks = {
   primary: "bg-action text-on-action hover:opacity-90",
-  /** Every "Apply for early access": white with the gradient ring (owner, 2026-12-25). */
+  /** Every Apply button: white with the gradient ring (owner, 2026-12-25). */
   apply: "apply-ring",
   secondary: "border border-rule text-fg hover:border-fg",
 } as const;
