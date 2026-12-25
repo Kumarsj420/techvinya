@@ -1,338 +1,381 @@
 @import "tailwindcss";
 
+/*
+ * Tech Vinya marketing site: light page, ink type, cyan as the signal (docs/redesign-plan.md §3).
+ *
+ * Components use the role colours (fg, fg-2, rule, link, panel, signal). They are set for the
+ * paper page here and flipped inside `.band-ink`, where the product is shown on ink, so one
+ * component works on both without a dark variant.
+ */
+
 @theme {
-  /* ---------------------------------------------------------- foundation */
+  /* Fixed brand and palette values. */
+  --color-paper: #f6f8fa;
   --color-ink: #03060c;
-  --color-ink-2: #060b15;
-  --color-surface: #0d1524;
-  --color-surface-2: #131d31;
-  --color-line: #1b2740;
-  --color-line-soft: #141d2f;
+  --color-ink-2: #0b111c;
+  --color-slate: #4a5568;
+  --color-mist: #acb7c7;
+  --color-cyan: #01fff6;
+  --color-sea: #00788a;
+  --color-brand: #01fff6; /* the logo's cyan; kept under this name for the logo */
 
-  /* --------------------------------------------------------------- brand */
-  --color-brand: #01FFF6;
-  --color-brand-soft: #9ffffb;
-  --color-brand-deep: #018f89;
-
-  /* Per-industry accents — colour-codes the whole site */
-  --color-travel: #01fff6;
-  --color-medical: #34d399;
-  --color-cyber: #a78bfa;
-  --color-ai: #fbbf24;
-
-  --color-accent: #6366f1;
-  --color-pop: #fbbf24;
-
-  /* ---------------------------------------------------------------- text */
-  --color-body: #e8eefa;
-  --color-muted: #9aabc4;
-  --color-faint: #6b7c96;
-
-  /* --------------------------------------------------------------- fonts */
-  /* The --font-brand-* variables come from next/font and are applied to <html>
-     in layout.tsx. They must be set on the same element these tokens are
-     declared on (:root): a custom property whose value references an undefined
-     variable is "guaranteed-invalid" and computes to nothing, which would
-     silently drop the whole font stack. They also need distinct names — reusing
-     --font-display here would make this declaration reference itself. */
   --font-sans: var(--font-brand-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-brand-display), var(--font-brand-sans), sans-serif;
-  --font-serif: var(--font-brand-serif), Georgia, serif;
-  --font-mono: var(--font-brand-mono), ui-monospace, monospace;
 
-  /* -------------------------------------------------------------- radius */
-  --radius-card: 1.5rem;
-  --radius-xl2: 1.25rem;
-
-  /* ------------------------------------------------------------ easing */
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+@theme inline {
+  --color-page: var(--page);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-rule: var(--rule);
+  --color-link: var(--link);
+  --color-panel: var(--panel);
+  --color-signal: var(--signal);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-logo-word: var(--logo-word);
+}
+
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --page: #ffffff;
+  --fg: var(--color-ink);
+  --fg-2: var(--color-slate);
+  --rule: #dbe1e9;
+  --link: var(--color-sea);
+  --panel: #ffffff;
+  /* What marks the live or selected thing: sea on paper (cyan is 1.2:1 there), cyan on ink. */
+  --signal: var(--color-sea);
+  /* The one main button: ink on paper, cyan on ink. */
+  --action: var(--color-ink);
+  --on-action: #ffffff;
+  --logo-word: #0086ab;
+}
+
+/* In the base layer, so a utility on the same element (a glass surface) wins over its fill. */
+@layer base {
+  .band-ink {
+    color-scheme: dark;
+    --page: var(--color-ink);
+    --fg: #ffffff;
+    --fg-2: var(--color-mist);
+    --rule: #1d2636;
+    --link: var(--color-cyan);
+    --panel: var(--color-ink-2);
+    --signal: var(--color-cyan);
+    --action: var(--color-cyan);
+    --on-action: var(--color-ink);
+    --logo-word: var(--color-cyan);
+    background-color: var(--page);
+    color: var(--fg);
+  }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background-color: var(--color-ink);
-  color: var(--color-body);
+  background-color: var(--page);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
 ::selection {
-  background-color: var(--color-brand);
+  background-color: var(--color-cyan);
   color: var(--color-ink);
 }
 
 *:focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--signal);
   outline-offset: 3px;
   border-radius: 6px;
 }
 
-/* Display type: tight, confident, slightly playful */
+/*
+ * Type scale (major third from 1rem, docs/redesign-plan.md §3). Headlines use Bricolage set tight;
+ * the largest are narrowed where the font has a width axis.
+ */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
-/* The one elegant flourish — an italic serif word inside a display heading */
-@utility accent-word {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  background-image: linear-gradient(100deg, var(--color-brand-soft), var(--color-brand) 60%);
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.06em;
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
 @utility container-x {
   width: 100%;
-  max-width: 78rem;
+  max-width: 76rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
 }
 
-@utility text-gradient {
-  background-image: linear-gradient(100deg, var(--color-brand-soft), var(--color-brand) 45%, #a5b4fc);
-  background-clip: text;
-  color: transparent;
+/* Body copy measure: under 70 characters. */
+@utility measure {
+  max-width: 38rem;
 }
 
-/* ------------------------------------------------------------------ cards */
+/* A real product screenshot: a quiet frame so it reads as a screen, not decoration. */
+@utility screen-frame {
+  overflow: hidden;
+  border-radius: 0.875rem;
+  border: 1px solid var(--rule);
+  background-color: var(--panel);
+  box-shadow:
+    0 1px 2px rgb(3 6 12 / 0.06),
+    0 24px 48px -24px rgb(3 6 12 / 0.28);
+}
 
-@utility card {
-  position: relative;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--color-line);
+/* ---------------------------------------------------------- liquid glass */
+
+/*
+ * Liquid glass (owner, 2026-12-25): a translucent layer that blurs and saturates what's behind it,
+ * with a bright top edge and a soft inner glow so it reads as a surface, not a tint. Used on the
+ * header once scrolled, menus, the hero's cards and bento tiles. Where blur isn't supported, or a
+ * person asks for less transparency, it falls back to a solid panel so text keeps its contrast.
+ */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 1px rgb(255 255 255 / 0.25),
+    0 1px 2px rgb(3 6 12 / 0.04),
+    0 18px 40px -18px rgb(3 6 12 / 0.22);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--panel);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--panel);
+    backdrop-filter: none;
+  }
+}
+
+/* The header once the page scrolls: full width, frosted, a hairline below. */
+@utility bar-glass {
+  background-color: rgb(255 255 255 / 0.93);
+  border-bottom: 1px solid var(--rule);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: #ffffff;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Denser glass for what text must be read over: the scrolled header and its menus. */
+@utility glass-strong {
+  background-color: rgb(255 255 255 / 0.86);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 1px 2px rgb(3 6 12 / 0.05),
+    0 20px 44px -18px rgb(3 6 12 / 0.25);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--panel);
+    backdrop-filter: none;
+  }
+}
+
+/* The same on ink: a faint light layer, for tiles and cards in dark bands. */
+@utility glass-ink {
+  background-color: rgb(255 255 255 / 0.055);
+  border: 1px solid rgb(255 255 255 / 0.11);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 24px 48px -24px rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--color-ink-2);
+    backdrop-filter: none;
+  }
+}
+
+/* A dark glass card on paper (the hero's enquiry). */
+@utility glass-dark {
+  color: #ffffff;
+  background-color: rgb(3 6 12 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 24px 48px -20px rgb(3 6 12 / 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--color-ink);
+  }
+}
+
+/*
+ * The brand gradient behind glass: soft cyan, sky and violet light, so the blur has colour to
+ * work with. Decorative only; text never sits on it without a surface.
+ */
+@utility mesh {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.028), transparent 60%),
-    color-mix(in oklab, var(--color-surface) 82%, transparent);
-  transition:
-    border-color 0.4s var(--ease-out-quint),
-    transform 0.4s var(--ease-out-quint),
-    background-color 0.4s var(--ease-out-quint);
+    radial-gradient(
+      38rem 26rem at 12% 8%,
+      rgb(1 255 246 / 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      34rem 24rem at 88% 12%,
+      rgb(129 140 248 / 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      30rem 22rem at 60% 70%,
+      rgb(56 189 248 / 0.14),
+      transparent 70%
+    );
 }
 
-/* Hairline highlight along the top edge — the "glass" tell */
-@utility card-lit {
-  &::before {
-    content: "";
-    position: absolute;
-    inset-inline: 12%;
-    top: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(125, 235, 251, 0.5), transparent);
+/* On ink: the same light, deeper. */
+@utility mesh-ink {
+  background:
+    radial-gradient(
+      40rem 28rem at 15% 0%,
+      rgb(1 255 246 / 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 26rem at 90% 30%,
+      rgb(129 140 248 / 0.16),
+      transparent 70%
+    );
+}
+
+/* Menus open with a short settle, answering the person's action. */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-in {
+  animation: menu-in 0.18s var(--ease-out-quint) both;
+  transform-origin: top center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-in {
+    animation: none;
   }
 }
 
-@utility glow {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(100px);
-  opacity: 0.22;
-  pointer-events: none;
-}
+/* ------------------------------------------------- the apply button's ring */
 
-/* ------------------------------------------------------------- background */
+/*
+ * The Apply button (owner, 2026-12-25): white, with the brand gradient as its border. Two
+ * backgrounds: white clipped to the padding, the gradient to the border box. It drifts on hover.
+ */
+@utility apply-ring {
+  /* White with a full-spectrum border (owner, 2026-12-25). */
+  color: var(--color-ink);
+  border: 2.5px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(
+        90deg,
+        #6edb6e 0%,
+        #e8d44d 16%,
+        #f39a4c 30%,
+        #e8569e 46%,
+        #a35cf0 60%,
+        #3d6ff2 76%,
+        #3fb8a6 90%,
+        #6edb6e 100%
+      )
+      border-box;
+  box-shadow: 0 1px 2px rgb(3 6 12 / 0.06);
+  transition: box-shadow 0.3s var(--ease-out-quint);
 
-/* Film grain — the cheapest way to stop a dark page looking like flat plastic */
-.noise {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(139, 154, 177, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 154, 177, 0.06) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 78% 62% at 50% 0%, #000 35%, transparent 100%);
-}
-
-.dot-bg {
-  background-image: radial-gradient(rgba(139, 154, 177, 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 100%);
-}
-
-/* --------------------------------------------------------------- reveal */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.8s var(--ease-out-quint),
-    transform 0.8s var(--ease-out-quint);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* -------------------------------------------------------------- marquee */
-
-@keyframes marquee-l {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes marquee-r {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-
-.marquee-l { animation: marquee-l var(--marquee-duration, 42s) linear infinite; }
-.marquee-r { animation: marquee-r var(--marquee-duration, 52s) linear infinite; }
-
-.marquee-pause:hover .marquee-l,
-.marquee-pause:hover .marquee-r {
-  animation-play-state: paused;
-}
-
-/* ---------------------------------------------------------- micro-motion */
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-
-@keyframes pulse-ring {
-  0% { transform: scale(0.85); opacity: 0.7; }
-  70% { transform: scale(1.6); opacity: 0; }
-  100% { opacity: 0; }
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.15; }
-}
-
-@keyframes slide-up-in {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes sweep {
-  from { transform: translateX(-120%); }
-  to { transform: translateX(320%); }
-}
-
-.animate-float { animation: float 7s ease-in-out infinite; }
-.animate-blink { animation: blink 1.4s ease-in-out infinite; }
-.animate-slide-up-in { animation: slide-up-in 0.45s var(--ease-out-quint) both; }
-
-.pulse-ring::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  border: 1px solid currentColor;
-  animation: pulse-ring 2.4s ease-out infinite;
-}
-
-/* Light sweep across a surface — used on the hero mockup */
-.sweep::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent, rgba(125, 235, 251, 0.09), transparent);
-  animation: sweep 6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-/* A slow neon breath behind the Vinya AI mark. */
-@keyframes neon-breathe {
-  0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.95); }
-  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
-}
-
-.neon-breathe {
-  animation: neon-breathe 4.5s ease-in-out infinite;
-}
-
-/* --------------------------------------------------------- accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-
-  .reveal { opacity: 1; transform: none; transition: none; }
-
-  .marquee-l,
-  .marquee-r,
-  .animate-float,
-  .animate-blink,
-  .animate-slide-up-in,
-  .pulse-ring::after,
-  .neon-breathe,
-  .sweep::after {
-    animation: none !important;
+  &:hover {
+    box-shadow: 0 6px 18px -8px rgb(163 92 240 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
-/* ------------------------------------------------- animated SVG backdrops */
+/* ------------------------------------------------------- the hero sequence */
 
-@keyframes drift-a {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33%      { transform: translate(4%, -5%) scale(1.08); }
-  66%      { transform: translate(-3%, 4%) scale(0.95); }
+@keyframes type-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
-@keyframes drift-b {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50%      { transform: translate(-5%, 6%) scale(1.12); }
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
 }
 
-@keyframes spin-reverse {
-  to { transform: rotate(-360deg); }
+/* Each step waits for the one before (delays in the component). Without scripts, or with reduced
+   motion, everything shows at once in its finished state. */
+.hero-run .step-type {
+  animation: type-in 2.2s steps(48, end) both;
 }
-
-/* Marching-ants motion for dashed SVG paths */
-@keyframes dash-flow {
-  to { stroke-dashoffset: -1000; }
+.hero-run .step-rise {
+  animation: rise-in 0.7s var(--ease-out-quint) both;
 }
-
-/* A packet travelling along a connector path */
-@keyframes beam-travel {
-  0%   { offset-distance: 0%;   opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { offset-distance: 100%; opacity: 0; }
+.caret {
+  animation: caret 1s step-end infinite;
 }
-
-@keyframes twinkle {
-  0%, 100% { opacity: 0.15; }
-  50%      { opacity: 0.9; }
-}
-
-.drift-a { animation: drift-a 22s ease-in-out infinite; transform-origin: center; }
-.drift-b { animation: drift-b 28s ease-in-out infinite; transform-origin: center; }
-.spin-slow { animation: spin-slow 60s linear infinite; transform-origin: center; }
-.spin-reverse { animation: spin-reverse 85s linear infinite; transform-origin: center; }
-.dash-flow { animation: dash-flow 24s linear infinite; }
-.twinkle { animation: twinkle 4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .drift-a, .drift-b, .spin-slow, .spin-reverse, .dash-flow, .twinkle {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-run .step-type,
+  .hero-run .step-rise,
+  .caret {
     animation: none !important;
   }
 }

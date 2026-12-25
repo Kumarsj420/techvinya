@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { ScrollProgress } from "@/components/fx/ScrollProgress";
 import { site } from "@/lib/site";
 
 /*
@@ -22,27 +21,11 @@ const geistSans = localFont({
   display: "swap",
 });
 
-const geistMono = localFont({
-  src: "../fonts/GeistMono-Variable.woff2",
-  variable: "--font-brand-mono",
-  weight: "100 900",
-  display: "swap",
-});
-
-/* Display face — playful, tightly-set grotesque for headlines. */
+/* Headlines: Bricolage Grotesque, set large and tight (docs/redesign-plan.md §3). */
 const display = localFont({
   src: "../fonts/BricolageGrotesque-Variable.woff2",
   variable: "--font-brand-display",
   weight: "200 800",
-  display: "swap",
-});
-
-/* One elegant italic serif, used only for the accent word in headlines. */
-const serif = localFont({
-  src: "../fonts/InstrumentSerif-Italic.woff2",
-  variable: "--font-brand-serif",
-  weight: "400",
-  style: "italic",
   display: "swap",
 });
 
@@ -64,6 +47,7 @@ export const metadata: Metadata = {
     "AI website builder",
     "AI for travel agencies",
     "Vinya AI",
+    "Tech Vinya",
     "TechVinya",
   ],
   authors: [{ name: site.name, url: site.url }],
@@ -90,8 +74,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070b14",
-  colorScheme: "dark",
+  themeColor: "#f6f8fa",
+  colorScheme: "light",
 };
 
 const organizationSchema = {
@@ -113,30 +97,23 @@ const organizationSchema = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html
-      lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} ${display.variable} ${serif.variable}`}
-    >
-      <body className="font-sans antialiased">
-        <div className="noise" aria-hidden="true" />
-        <ScrollProgress />
-
-        {/* Without JS, scroll-reveal elements must not stay invisible. */}
-        <noscript>
-          <style>{`.reveal{opacity:1 !important;transform:none !important}`}</style>
-        </noscript>
-
+    <html lang="en" className={`${geistSans.variable} ${display.variable}`}>
+      <body className="relative font-sans antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-brand focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-action focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-on-action"
         >
           Skip to content
         </a>
 
         <Header />
-        <main id="main" className="pt-18">
+        <main id="main" className="pt-16">
           {children}
         </main>
         <Footer />

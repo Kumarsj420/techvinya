@@ -1,5 +1,12 @@
 import { NextResponse } from "next/server";
-import { emailPattern, rateLimited, readBody, sendToTeam, str, tooMany } from "@/lib/form-mail";
+import {
+  emailPattern,
+  rateLimited,
+  readBody,
+  sendToTeam,
+  str,
+  tooMany,
+} from "@/lib/form-mail";
 import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -9,7 +16,8 @@ export async function POST(request: Request) {
   if (rateLimited(request, "contact")) return tooMany();
 
   const body = await readBody(request);
-  if (!body) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  if (!body)
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
 
   // Honeypot: a real browser leaves this empty.
   if (str(body.company_website, 200)) return NextResponse.json({ ok: true });
@@ -25,7 +33,10 @@ export async function POST(request: Request) {
   if (!emailPattern.test(email)) errors.push("a valid email address");
   if (message.length < 10) errors.push("a short message");
   if (errors.length)
-    return NextResponse.json({ error: `Please provide ${errors.join(", ")}.` }, { status: 400 });
+    return NextResponse.json(
+      { error: `Please provide ${errors.join(", ")}.` },
+      { status: 400 },
+    );
 
   return sendToTeam({
     form: "contact",

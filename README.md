@@ -1,6 +1,6 @@
-# TechVinya — company website
+# Tech Vinya — company website
 
-Marketing and lead-generation site for TechVinya, a product engineering studio serving travel,
+Marketing and lead-generation site for Tech Vinya, a product engineering studio serving travel,
 healthcare, cybersecurity and AI chatbot companies.
 
 Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript** and **Tailwind CSS v4**.
