@@ -23,7 +23,7 @@ export function HeroStage() {
         className="hero-run relative"
         aria-label="Vinya AI building a trip page"
       >
-        <div className="step-rise rounded-2xl border border-rule bg-panel p-4 shadow-sm sm:max-w-md">
+        <div className="step-rise glass relative z-10 rounded-2xl p-4 sm:max-w-md">
           <p className="text-xs font-medium text-fg-2">
             Describe your business
           </p>
@@ -65,7 +65,7 @@ export function HeroStage() {
         </div>
 
         <div
-          className="step-rise band-ink absolute -bottom-6 left-3 w-64 rounded-xl p-4 shadow-xl sm:left-0"
+          className="step-rise band-ink glass-dark absolute -bottom-6 left-3 z-10 w-64 rounded-2xl p-4 sm:left-0"
           style={{ animationDelay: "4.4s" }}
           role="img"
           aria-label="A new enquiry from Ravi Menon arrives in Vinya Dashboard"

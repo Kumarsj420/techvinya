@@ -2,26 +2,177 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { UserCircle } from "@phosphor-icons/react";
+import { useCallback, useEffect, useState } from "react";
 import { Logo } from "./Logo";
-import { app, nav } from "@/lib/site";
+import { NavMenu } from "./NavMenu";
+import {
+  industryItems,
+  plainLinks,
+  productItems,
+  type NavItem,
+} from "./nav-data";
+import { StatusTag } from "./ui";
+import { app } from "@/lib/site";
 
-function NavLink({
+type Menu = "product" | "industries" | null;
+
+/**
+ * Sticky header (owner, 2026-12-25): no border and no surface at the top of the page; once the
+ * page scrolls it floats as a liquid-glass bar. Product and Industries open menus; Sign in is a
+ * user icon.
+ */
+export function Header() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [phoneOpen, setPhoneOpen] = useState(false);
+  const [menu, setMenu] = useState<Menu>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Lock the page behind the phone menu while it's open.
+  useEffect(() => {
+    document.body.style.overflow = phoneOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [phoneOpen]);
+
+  // A new page closes whatever was open (adjusted while rendering, not in an effect).
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setMenu(null);
+    setPhoneOpen(false);
+  }
+
+  const openMenu = useCallback(
+    (which: Exclude<Menu, null>) => (open: boolean) =>
+      setMenu((current) => (open ? which : current === which ? null : current)),
+    [],
+  );
+
+  const floating = scrolled || phoneOpen;
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4">
+      <div className="relative mx-auto flex h-14 max-w-[74rem] items-center justify-between gap-4 rounded-full pr-2 pl-5">
+        {/* The glass is its own layer behind the bar: a blur on the bar itself would stop the
+            menus inside it from blurring the page. */}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 -z-10 rounded-full transition-opacity duration-300 ${
+            floating ? "glass-strong opacity-100" : "opacity-0"
+          }`}
+        />
+        <Logo />
+
+        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main">
+          <NavMenu
+            label="Product"
+            items={productItems}
+            open={menu === "product"}
+            onOpenChange={openMenu("product")}
+            wide
+          />
+          <NavMenu
+            label="Industries"
+            items={industryItems}
+            footer={{ label: "All industries", href: "/services" }}
+            open={menu === "industries"}
+            onOpenChange={openMenu("industries")}
+          />
+          {plainLinks.map((link) => (
+            <PlainLink
+              key={link.href}
+              href={link.href}
+              label={link.label}
+              active={pathname === link.href}
+            />
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-1.5 md:flex">
+          <a
+            href={app.signIn}
+            aria-label="Sign in"
+            title="Sign in"
+            className="inline-flex size-11 items-center justify-center rounded-full text-fg-2 transition-colors hover:bg-white/70 hover:text-fg"
+          >
+            <UserCircle
+              className="size-6"
+              weight="regular"
+              aria-hidden="true"
+            />
+          </a>
+          <Link
+            href="/beta"
+            className="apply-ring inline-flex min-h-11 items-center rounded-full px-5 text-sm font-semibold"
+          >
+            Apply for early access
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-1 md:hidden">
+          <a
+            href={app.signIn}
+            aria-label="Sign in"
+            className="inline-flex size-11 items-center justify-center rounded-full text-fg-2"
+          >
+            <UserCircle className="size-6" aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setPhoneOpen((v) => !v)}
+            className="inline-flex size-11 items-center justify-center rounded-full text-fg"
+            aria-expanded={phoneOpen}
+            aria-controls="mobile-menu"
+            aria-label={phoneOpen ? "Close menu" : "Open menu"}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              className="size-6"
+              aria-hidden="true"
+            >
+              {phoneOpen ? (
+                <path d="m6 6 12 12M18 6 6 18" />
+              ) : (
+                <path d="M4 8h16M4 16h16" />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {phoneOpen ? <PhoneMenu onClose={() => setPhoneOpen(false)} /> : null}
+    </header>
+  );
+}
+
+function PlainLink({
   href,
   label,
   active,
-  className,
-  onClick,
 }: {
   href: string;
   label: string;
-  active?: boolean;
-  className: string;
-  onClick?: () => void;
+  active: boolean;
 }) {
+  const className = `inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium transition-colors ${
+    active ? "text-fg" : "text-fg-2 hover:text-fg"
+  }`;
   if (/^https?:/.test(href))
     return (
-      <a href={href} className={className} onClick={onClick}>
+      <a href={href} className={className}>
         {label}
       </a>
     );
@@ -29,7 +180,6 @@ function NavLink({
     <Link
       href={href}
       className={className}
-      onClick={onClick}
       aria-current={active ? "page" : undefined}
     >
       {label}
@@ -37,116 +187,78 @@ function NavLink({
   );
 }
 
-export function Header() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  // Lock the page behind the phone menu while it's open.
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  const close = () => setOpen(false);
-  const isActive = (href: string) =>
-    href.startsWith("/") &&
-    !href.includes("#") &&
-    (pathname === href || pathname.startsWith(`${href}/`));
-
+function PhoneMenu({ onClose }: { onClose: () => void }) {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-rule bg-page/90 backdrop-blur-md">
-      <div className="container-x flex h-16 items-center justify-between gap-6">
-        <Logo />
-
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          {nav.map((item) => (
-            <NavLink
-              key={item.href}
-              href={item.href}
-              label={item.label}
-              active={isActive(item.href)}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                isActive(item.href) ? "text-fg" : "text-fg-2 hover:text-fg"
-              }`}
-            />
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-2 md:flex">
-          <a
-            href={app.signIn}
-            className="inline-flex min-h-11 items-center px-3 text-sm font-medium text-fg-2 hover:text-fg"
-          >
-            Sign in
-          </a>
-          <Link
-            href="/beta"
-            className="inline-flex min-h-11 items-center rounded-full bg-action px-5 text-sm font-semibold text-on-action hover:opacity-90"
-          >
-            Apply for early access
-          </Link>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-fg md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? "Close menu" : "Open menu"}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            className="size-6"
-            aria-hidden="true"
-          >
-            {open ? (
-              <path d="m6 6 12 12M18 6 6 18" />
-            ) : (
-              <path d="M4 8h16M4 16h16" />
-            )}
-          </svg>
-        </button>
-      </div>
-
-      {open ? (
-        <div
-          id="mobile-menu"
-          className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-rule bg-page px-5 pt-2 pb-8 md:hidden"
-        >
-          <nav className="flex flex-col" aria-label="Mobile">
-            {nav.map((item) => (
-              <NavLink
-                key={item.href}
-                href={item.href}
-                label={item.label}
-                active={isActive(item.href)}
-                onClick={close}
-                className="border-b border-rule py-4 text-lg font-medium text-fg"
-              />
-            ))}
+    <div
+      id="mobile-menu"
+      className="glass-strong menu-in mx-auto mt-2 max-h-[calc(100dvh-5.5rem)] max-w-[74rem] overflow-y-auto rounded-3xl p-3 md:hidden"
+    >
+      <PhoneGroup title="Product" items={productItems} onClose={onClose} />
+      <PhoneGroup title="Industries" items={industryItems} onClose={onClose} />
+      <ul className="mt-2 border-t border-black/5 pt-2">
+        {plainLinks.map((link) => (
+          <li key={link.href}>
             <a
-              href={app.signIn}
-              className="border-b border-rule py-4 text-lg font-medium text-fg"
+              href={link.href}
+              onClick={onClose}
+              className="flex min-h-12 items-center gap-3 rounded-xl px-3 font-medium"
             >
-              Sign in
+              <link.icon
+                className="size-5 text-sea"
+                weight="duotone"
+                aria-hidden="true"
+              />
+              {link.label}
             </a>
-          </nav>
-          <Link
-            href="/beta"
-            onClick={close}
-            className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-action px-5 text-base font-semibold text-on-action"
-          >
-            Apply for early access
-          </Link>
-        </div>
-      ) : null}
-    </header>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href="/beta"
+        onClick={onClose}
+        className="apply-ring mt-3 flex min-h-12 w-full items-center justify-center rounded-full px-5 font-semibold"
+      >
+        Apply for early access
+      </Link>
+    </div>
+  );
+}
+
+function PhoneGroup({
+  title,
+  items,
+  onClose,
+}: {
+  title: string;
+  items: readonly NavItem[];
+  onClose: () => void;
+}) {
+  return (
+    <div className="pb-2">
+      <h2 className="px-3 pt-2 pb-1 text-sm font-medium text-fg-2">{title}</h2>
+      <ul>
+        {items.map((item) => (
+          <li key={item.label}>
+            <Link
+              href={item.href}
+              onClick={onClose}
+              className="flex min-h-12 items-center gap-3 rounded-xl px-3 py-2"
+            >
+              <item.icon
+                className="size-5 shrink-0 text-sea"
+                weight="duotone"
+                aria-hidden="true"
+              />
+              <span className="font-medium">{item.label}</span>
+              {item.status ? (
+                <span className="ml-auto">
+                  <StatusTag status={item.status} />
+                </span>
+              ) : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

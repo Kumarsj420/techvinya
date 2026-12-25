@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
+  BentoTile,
   Button,
   Container,
   Section,
@@ -47,6 +48,21 @@ const apps = [
       "Campaign pages, reviews and a blog to bring the next customer",
       "Vinya AI to answer questions and prepare the work",
     ],
+  },
+] as const;
+
+const facts = [
+  {
+    title: "Your own domain",
+    body: "Connect the address you already own, or start on ours.",
+  },
+  {
+    title: "Examples are marked",
+    body: "Sample trips and reviews show the finished site until you replace them.",
+  },
+  {
+    title: "Prices are always yours",
+    body: "Vinya AI never sets prices, taxes or availability.",
   },
 ] as const;
 
@@ -161,7 +177,9 @@ function Hero() {
             in one place.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button href="/beta">Apply for early access</Button>
+            <Button href="/beta" look="apply">
+              Apply for early access
+            </Button>
             <Button href="/work" look="secondary">
               See how it works
             </Button>
@@ -178,61 +196,158 @@ function Hero() {
 
 function TwoApps() {
   return (
-    <Section id="product" ink labelledBy="product-title">
-      <SectionHeading
-        id="product-title"
-        title="Two apps that share one business"
-        body="Use them together, or start with either. Everything you add in one is there in the other."
+    <section
+      id="product"
+      className="band-ink relative overflow-hidden py-20 sm:py-28"
+      aria-labelledby="product-title"
+    >
+      <div
+        aria-hidden="true"
+        className="mesh-ink pointer-events-none absolute inset-0"
       />
-      <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-10">
-        {apps.map((app) => (
-          <article key={app.id} aria-labelledby={`${app.id}-name`}>
-            <div className="screen-frame">
+      <Container className="relative">
+        <SectionHeading
+          id="product-title"
+          title="Two apps that share one business"
+          body="Use them together, or start with either. Everything you add in one is there in the other."
+        />
+        <div className="mt-14 grid gap-4 lg:grid-cols-6">
+          <BentoTile
+            ink
+            as="article"
+            className="flex flex-col lg:col-span-4 lg:row-span-2"
+          >
+            <div className="p-7 sm:p-8">
+              <h3 className="display text-2xl sm:text-3xl">{apps[0].name}</h3>
+              <p className="mt-1 text-fg-2">{apps[0].job}</p>
+              <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                {apps[0].points.map((point) => (
+                  <Point key={point}>{point}</Point>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-auto pl-7 sm:pl-8">
               <Image
-                src={app.image}
-                alt={app.alt}
-                sizes="(min-width: 1024px) 36rem, 100vw"
-                className="h-auto w-full"
+                src={apps[0].image}
+                alt={apps[0].alt}
+                sizes="(min-width: 1024px) 46rem, 100vw"
+                className="h-auto w-full rounded-tl-2xl border-t border-l border-white/10"
               />
             </div>
-            <h3
-              id={`${app.id}-name`}
-              className="display mt-8 text-2xl sm:text-3xl"
-            >
-              {app.name}
-            </h3>
-            <p className="mt-1 text-fg-2">{app.job}</p>
-            <ul className="mt-5 space-y-2.5">
-              {app.points.map((point) => (
-                <li key={point} className="flex gap-3 leading-relaxed">
-                  <span
-                    className="mt-2.5 size-1.5 shrink-0 rounded-full bg-signal"
-                    aria-hidden="true"
-                  />
-                  {point}
+          </BentoTile>
+
+          <BentoTile ink className="p-7 lg:col-span-2">
+            <h3 className="display text-xl">Ask in your own words</h3>
+            <p className="mt-1 text-sm text-fg-2">
+              Vinya AI changes the website and prepares work in the dashboard.
+            </p>
+            <div className="mt-5 space-y-2 text-sm" aria-label="For example">
+              <p className="ml-8 rounded-2xl rounded-br-md bg-white/10 px-3.5 py-2.5">
+                Add a page for our Kashmir trips
+              </p>
+              <p className="mr-8 rounded-2xl rounded-bl-md border border-white/10 px-3.5 py-2.5 text-fg-2">
+                Added &ldquo;Kashmir trips&rdquo; to the menu. Have a look in
+                the preview; nothing is live until you publish.
+              </p>
+            </div>
+          </BentoTile>
+
+          <BentoTile ink className="p-7 lg:col-span-2">
+            <h3 className="display text-xl">Every enquiry in one list</h3>
+            <p className="mt-1 text-sm text-fg-2">
+              With the trip it was about, from your website.
+            </p>
+            <ul className="mt-5 divide-y divide-white/10 text-sm">
+              {["Sameer Khan", "Anjali Rao", "Ravi Menon"].map((name) => (
+                <li
+                  key={name}
+                  className="flex items-center justify-between gap-3 py-2.5"
+                >
+                  <span className="font-medium">{name}</span>
+                  <span className="rounded-full bg-signal/15 px-2 py-0.5 text-xs text-signal">
+                    New
+                  </span>
                 </li>
               ))}
             </ul>
-          </article>
-        ))}
-      </div>
-    </Section>
+          </BentoTile>
+
+          <BentoTile ink as="article" className="flex flex-col lg:col-span-4">
+            <div className="p-7 sm:p-8">
+              <h3 className="display text-2xl sm:text-3xl">{apps[1].name}</h3>
+              <p className="mt-1 text-fg-2">{apps[1].job}</p>
+              <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                {apps[1].points.map((point) => (
+                  <Point key={point}>{point}</Point>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-auto pl-7 sm:pl-8">
+              <Image
+                src={apps[1].image}
+                alt={apps[1].alt}
+                sizes="(min-width: 1024px) 46rem, 100vw"
+                className="h-auto w-full rounded-tl-2xl border-t border-l border-white/10"
+              />
+            </div>
+          </BentoTile>
+
+          <div className="grid gap-4 lg:col-span-2">
+            {facts.map((fact) => (
+              <BentoTile key={fact.title} ink className="p-6">
+                <h3 className="font-semibold">{fact.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-fg-2">
+                  {fact.body}
+                </p>
+              </BentoTile>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+function Point({ children }: { children: React.ReactNode }) {
+  return (
+    <li className="flex gap-3 text-sm leading-relaxed">
+      <span
+        className="mt-2 size-1.5 shrink-0 rounded-full bg-signal"
+        aria-hidden="true"
+      />
+      {children}
+    </li>
   );
 }
 
 function Pillars() {
   return (
-    <Section labelledBy="pillars-title">
-      <SectionHeading id="pillars-title" title="Build, run, care, grow" />
-      <dl className="mt-12 grid gap-x-10 gap-y-8 border-t border-rule pt-10 sm:grid-cols-2 lg:grid-cols-4">
-        {pillars.map((p) => (
-          <div key={p.name}>
-            <dt className="display text-xl">{p.name}</dt>
-            <dd className="mt-2 leading-relaxed text-fg-2">{p.body}</dd>
-          </div>
-        ))}
-      </dl>
-    </Section>
+    <section
+      className="relative overflow-hidden py-20 sm:py-28"
+      aria-labelledby="pillars-title"
+    >
+      <div
+        aria-hidden="true"
+        className="mesh pointer-events-none absolute inset-0"
+      />
+      <Container className="relative">
+        <SectionHeading id="pillars-title" title="Build, run, care, grow" />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          {pillars.map((p, i) => (
+            <BentoTile
+              key={p.name}
+              as="li"
+              className={`p-7 ${i === 0 || i === 3 ? "lg:col-span-4" : "lg:col-span-2"}`}
+            >
+              <h3 className="display text-3xl">{p.name}</h3>
+              <p className="mt-3 max-w-md leading-relaxed text-fg-2">
+                {p.body}
+              </p>
+            </BentoTile>
+          ))}
+        </ul>
+      </Container>
+    </section>
   );
 }
 
@@ -285,28 +400,35 @@ function Industries() {
 
 function Offer() {
   return (
-    <Section className="border-t border-rule" labelledBy="offer-title">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+    <section
+      className="relative overflow-hidden border-t border-rule py-20 sm:py-28"
+      aria-labelledby="offer-title"
+    >
+      <div
+        aria-hidden="true"
+        className="mesh pointer-events-none absolute inset-0 rotate-180"
+      />
+      <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <SectionHeading
             id="offer-title"
             title="What early access gives you"
             body="Places are limited so every early business gets real help. A person reads each application."
           />
-          <Button href="/beta" className="mt-8">
+          <Button href="/beta" look="apply" className="mt-8">
             Apply for early access
           </Button>
         </div>
-        <dl className="grid gap-8 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {offer.points.map((p) => (
-            <div key={p.title} className="border-t border-fg pt-4">
-              <dt className="font-semibold">{p.title}</dt>
-              <dd className="mt-2 leading-relaxed text-fg-2">{p.body}</dd>
-            </div>
+            <BentoTile key={p.title} as="li" className="p-6">
+              <h3 className="font-semibold">{p.title}</h3>
+              <p className="mt-2 leading-relaxed text-fg-2">{p.body}</p>
+            </BentoTile>
           ))}
-        </dl>
-      </div>
-    </Section>
+        </ul>
+      </Container>
+    </section>
   );
 }
 
@@ -322,7 +444,7 @@ function Closing() {
       <p className="mx-auto mt-5 max-w-xl text-lg text-fg-2">
         Early access opens {launch.label}. {offer.short}.
       </p>
-      <Button href="/beta" className="mt-9">
+      <Button href="/beta" look="apply" className="mt-9">
         Apply for early access
       </Button>
     </Section>

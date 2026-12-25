@@ -104,7 +104,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${display.variable}`}>
-      <body className="font-sans antialiased">
+      <body className="relative font-sans antialiased">
+        {/* The brand light behind the top of every page, for the glass to refract. */}
+        <div
+          aria-hidden="true"
+          className="mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[56rem]"
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-action focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-on-action"
@@ -113,7 +118,7 @@ export default function RootLayout({
         </a>
 
         <Header />
-        <main id="main" className="pt-16">
+        <main id="main" className="pt-17">
           {children}
         </main>
         <Footer />

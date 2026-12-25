@@ -212,3 +212,29 @@ three enquiries sent from the trip page, the composer. The business email is on 
 Checked: typecheck, lint, production build; every page on desktop and phone; keyboard order and
 visible focus on the home page; reduced motion. Not done: Lighthouse, a VoiceOver pass, a lawyer's
 review of the terms, and a real send of the form (needs the Resend key on the server).
+
+## 11. Round 2 (owner, 2026-12-25)
+
+Owner asked for a more modern look: bento layouts, liquid glass where it fits, a sticky header with
+no bottom border at the top, an interactive nav with dropdowns, Apply as a white button with a
+gradient border, and a user icon instead of the "Sign in" text.
+
+- **Glass utilities** in `globals.css`: `glass` (cards over light), `glass-strong` (header and menus,
+  where text must be read), `glass-ink` and `glass-dark` (over ink), each with a solid fallback for
+  `prefers-reduced-transparency` and browsers without backdrop blur. Soft colour fields behind them
+  come from `mesh` / `mesh-ink`. Write `-webkit-backdrop-filter` **before** `backdrop-filter`:
+  Lightning CSS keeps only the last of the pair, so the other order drops the blur in Chrome.
+- **Header:** fixed, transparent with no border at the top; past 8 px it becomes a glass pill. The
+  glass is a separate layer behind the bar, because a blur on the bar would stop the menus inside it
+  from blurring the page. Product and Industries open menus (Phosphor icons, statuses) on hover or
+  click; Escape closes and returns focus, and so do clicks outside and leaving by keyboard. A
+  click right after hover-open keeps the menu open. Sign in is a user icon with the label "Sign in".
+  Phone: one glass panel with groups and the Apply button; the page behind is locked.
+- **Apply buttons** use `look="apply"` (`apply-ring`): white with a cyan-sky-violet gradient border.
+- **Bento:** `BentoTile` in `ui.tsx`. Home "Two apps" is a bento on ink (Studio and Dashboard tiles
+  with screens, chat example, enquiry list, three facts); Build/Run/Care/Grow and the offer are glass
+  tiles over the mesh. Hero brief and enquiry cards are glass.
+- Phosphor icons added (`@phosphor-icons/react` 2.1.10, MIT, same pinned version as the platform).
+
+Checked: typecheck, lint, production build; every page on desktop and phone without errors; menus by
+mouse, click and keyboard; the header at the top and scrolled; the phone menu closes on navigation.

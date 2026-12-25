@@ -66,7 +66,9 @@ export default function RoadmapPage() {
           ))}
         </ol>
         <div className="mt-16 flex flex-col gap-3 sm:flex-row">
-          <Button href="/beta">Apply for early access</Button>
+          <Button href="/beta" look="apply">
+            Apply for early access
+          </Button>
           <Button href="/contact" look="secondary">
             Request a feature
           </Button>

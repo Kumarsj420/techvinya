@@ -70,6 +70,8 @@ const buttonBase =
 
 const buttonLooks = {
   primary: "bg-action text-on-action hover:opacity-90",
+  /** Every "Apply for early access": white with the gradient ring (owner, 2026-12-25). */
+  apply: "apply-ring",
   secondary: "border border-rule text-fg hover:border-fg",
 } as const;
 
@@ -118,5 +120,29 @@ export function StatusTag({ status }: { status: "open" | "next" | "later" }) {
     >
       {words[status]}
     </span>
+  );
+}
+
+/**
+ * One bento tile: liquid glass on paper, its dark twin inside an ink band. Spans come from the
+ * grid's caller, so each layout chooses its own rhythm.
+ */
+export function BentoTile({
+  children,
+  className = "",
+  ink = false,
+  as: Tag = "div",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  ink?: boolean;
+  as?: "div" | "article" | "li";
+}) {
+  return (
+    <Tag
+      className={`overflow-hidden rounded-3xl ${ink ? "glass-ink" : "glass"} ${className}`}
+    >
+      {children}
+    </Tag>
   );
 }

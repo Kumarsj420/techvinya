@@ -54,20 +54,23 @@
   --logo-word: #0086ab;
 }
 
-.band-ink {
-  color-scheme: dark;
-  --page: var(--color-ink);
-  --fg: #ffffff;
-  --fg-2: var(--color-mist);
-  --rule: #1d2636;
-  --link: var(--color-cyan);
-  --panel: var(--color-ink-2);
-  --signal: var(--color-cyan);
-  --action: var(--color-cyan);
-  --on-action: var(--color-ink);
-  --logo-word: var(--color-cyan);
-  background-color: var(--page);
-  color: var(--fg);
+/* In the base layer, so a utility on the same element (a glass surface) wins over its fill. */
+@layer base {
+  .band-ink {
+    color-scheme: dark;
+    --page: var(--color-ink);
+    --fg: #ffffff;
+    --fg-2: var(--color-mist);
+    --rule: #1d2636;
+    --link: var(--color-cyan);
+    --panel: var(--color-ink-2);
+    --signal: var(--color-cyan);
+    --action: var(--color-cyan);
+    --on-action: var(--color-ink);
+    --logo-word: var(--color-cyan);
+    background-color: var(--page);
+    color: var(--fg);
+  }
 }
 
 html {
@@ -139,6 +142,176 @@ body {
   box-shadow:
     0 1px 2px rgb(3 6 12 / 0.06),
     0 24px 48px -24px rgb(3 6 12 / 0.28);
+}
+
+/* ---------------------------------------------------------- liquid glass */
+
+/*
+ * Liquid glass (owner, 2026-12-25): a translucent layer that blurs and saturates what's behind it,
+ * with a bright top edge and a soft inner glow so it reads as a surface, not a tint. Used on the
+ * header once scrolled, menus, the hero's cards and bento tiles. Where blur isn't supported, or a
+ * person asks for less transparency, it falls back to a solid panel so text keeps its contrast.
+ */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 1px rgb(255 255 255 / 0.25),
+    0 1px 2px rgb(3 6 12 / 0.04),
+    0 18px 40px -18px rgb(3 6 12 / 0.22);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--panel);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--panel);
+    backdrop-filter: none;
+  }
+}
+
+/* Denser glass for what text must be read over: the scrolled header and its menus. */
+@utility glass-strong {
+  background-color: rgb(255 255 255 / 0.86);
+  border: 1px solid rgb(255 255 255 / 0.8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    0 1px 2px rgb(3 6 12 / 0.05),
+    0 20px 44px -18px rgb(3 6 12 / 0.25);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--panel);
+    backdrop-filter: none;
+  }
+}
+
+/* The same on ink: a faint light layer, for tiles and cards in dark bands. */
+@utility glass-ink {
+  background-color: rgb(255 255 255 / 0.055);
+  border: 1px solid rgb(255 255 255 / 0.11);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 24px 48px -24px rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--color-ink-2);
+    backdrop-filter: none;
+  }
+}
+
+/* A dark glass card on paper (the hero's enquiry). */
+@utility glass-dark {
+  color: #ffffff;
+  background-color: rgb(3 6 12 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 24px 48px -20px rgb(3 6 12 / 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--color-ink);
+  }
+}
+
+/*
+ * The brand gradient behind glass: soft cyan, sky and violet light, so the blur has colour to
+ * work with. Decorative only; text never sits on it without a surface.
+ */
+@utility mesh {
+  background:
+    radial-gradient(
+      38rem 26rem at 12% 8%,
+      rgb(1 255 246 / 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      34rem 24rem at 88% 12%,
+      rgb(129 140 248 / 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      30rem 22rem at 60% 70%,
+      rgb(56 189 248 / 0.14),
+      transparent 70%
+    );
+}
+
+/* On ink: the same light, deeper. */
+@utility mesh-ink {
+  background:
+    radial-gradient(
+      40rem 28rem at 15% 0%,
+      rgb(1 255 246 / 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 26rem at 90% 30%,
+      rgb(129 140 248 / 0.16),
+      transparent 70%
+    );
+}
+
+/* Menus open with a short settle, answering the person's action. */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-in {
+  animation: menu-in 0.18s var(--ease-out-quint) both;
+  transform-origin: top center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-in {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------- the apply button's ring */
+
+/*
+ * "Apply for early access" (owner, 2026-12-25): white, with the brand gradient as its border. Two
+ * backgrounds: white clipped to the padding, the gradient to the border box. It drifts on hover.
+ */
+@utility apply-ring {
+  color: var(--color-ink);
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(110deg, #01fff6, #38bdf8, #818cf8, #01fff6) border-box;
+  background-size:
+    100% 100%,
+    220% 100%;
+  background-position:
+    0 0,
+    0% 0;
+  box-shadow: 0 6px 20px -8px rgb(56 189 248 / 0.55);
+  transition:
+    background-position 0.6s var(--ease-out-quint),
+    box-shadow 0.3s var(--ease-out-quint);
+
+  &:hover {
+    background-position:
+      0 0,
+      100% 0;
+    box-shadow: 0 10px 28px -10px rgb(129 140 248 / 0.6);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 /* ------------------------------------------------------- the hero sequence */
