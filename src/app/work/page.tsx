@@ -1,14 +1,9 @@
+import Image from "next/image";
 import type { Metadata } from "next";
-import { Container, Section, SectionHeading } from "@/components/ui";
-import { AuroraBackdrop } from "@/components/fx/Backdrop";
-import { Check } from "@/components/Icons";
-import { Reveal } from "@/components/Reveal";
-import { CtaBanner } from "@/components/CtaBanner";
-import { StudioMockup } from "@/components/mockups/StudioMockup";
-import { BetaSignup } from "@/components/sections/BetaSignup";
+import { Button, Container, Section, SectionHeading } from "@/components/ui";
 import { steps } from "@/lib/services";
-import { launch } from "@/lib/site";
-
+import start from "../../../public/screens/start.png";
+import studio from "../../../public/screens/studio.png";
 export const metadata: Metadata = {
   title: "How it works",
   description:
@@ -71,90 +66,93 @@ const principles = [
 export default function WorkPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line pt-16 pb-16 sm:pt-24 sm:pb-20">
-        <div className="grid-bg absolute inset-0" aria-hidden="true" />
-        <AuroraBackdrop variant="brand" />
-        <Container className="relative">
-          <div className="grid items-center gap-14 lg:grid-cols-[1fr_1fr]">
-            <div>
-              <p className="mb-4 font-mono text-[11px] font-medium tracking-[0.22em] text-brand uppercase">
-                How it works
-              </p>
-              <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl">
-                From a description to a <span className="accent-word">running</span> business.
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-                You talk; Vinya AI builds your website in Vinya AI Studio. Then Vinya Dashboard
-                runs the work it brings in and helps you grow. Here&apos;s the whole path, as the beta works today.
-              </p>
-            </div>
-            <StudioMockup />
+      <section className="pt-14 pb-16 sm:pt-20" aria-labelledby="page-title">
+        <Container className="grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <h1 id="page-title" className="display-xl text-5xl sm:text-6xl">
+              From a description to a running business
+            </h1>
+            <p className="measure mt-6 text-lg leading-relaxed text-pretty text-fg-2">
+              You describe your business and Vinya AI builds your website in
+              Vinya AI Studio. Vinya Dashboard then runs the work it brings in
+              and helps you grow. This is the whole path, as it works on 1
+              January.
+            </p>
+          </div>
+          <div className="screen-frame">
+            <Image
+              src={start}
+              alt="Vinya AI Studio's first screen: a box to describe your business, with a travel brief typed in"
+              sizes="(min-width: 1024px) 36rem, 100vw"
+              className="h-auto w-full"
+              priority
+            />
           </div>
         </Container>
       </section>
 
-      <Section>
+      <Section className="border-t border-rule" labelledBy="steps-title">
         <SectionHeading
-          eyebrow="In Vinya AI Studio"
-          title="Five steps, no templates"
+          id="steps-title"
+          title="In Vinya AI Studio"
           body="No forms to fill in, no developer to brief, and no blank page."
         />
-        <ol className="mt-12 space-y-4">
-          {steps.map((step, i) => (
-            <Reveal key={step.step} as="li" delay={i * 60}>
-              <div className="card grid gap-4 p-7 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-8 sm:p-8">
-                <span className="display text-4xl text-brand/40">{step.step}</span>
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+          <ol className="space-y-8">
+            {steps.map((step, i) => (
+              <li key={step.step} className="grid grid-cols-[2.5rem_1fr] gap-4">
+                <span className="display text-2xl text-fg-2" aria-hidden="true">
+                  {i + 1}
+                </span>
                 <div>
-                  <h2 className="display text-xl text-white">{step.title}</h2>
-                  <p className="mt-2 leading-relaxed text-muted">{step.body}</p>
+                  <h3 className="text-lg font-semibold">{step.title}</h3>
+                  <p className="mt-1 leading-relaxed text-fg-2">{step.body}</p>
                 </div>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+          <div className="screen-frame self-start">
+            <Image
+              src={studio}
+              alt="Vinya AI Studio: the chat beside the website it wrote"
+              sizes="(min-width: 1024px) 40rem, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+        </div>
       </Section>
 
-      <Section className="border-t border-line bg-ink-2/40">
+      <Section ink labelledBy="journey-title">
         <SectionHeading
-          eyebrow="Behind the website"
-          title="For a travel business: from the first enquiry to the voucher"
-          body="One example: what runs behind a travel business's website, in Vinya Dashboard. Health practices, educators, online stores and security firms get tools built for their own day."
-          align="center"
+          id="journey-title"
+          title="Behind a travel website: from the first enquiry to the voucher"
+          body="What runs in Vinya Dashboard for a travel business, the first industry to open. Each industry that follows gets the tools its own day needs."
         />
-        <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {journey.map((stage, i) => (
-            <Reveal key={stage.title} as="li" delay={i * 60}>
-              <div className="card h-full p-6">
-                <span className="font-mono text-xs text-brand">0{i + 1}</span>
-                <h3 className="display mt-3 text-lg text-white">{stage.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{stage.body}</p>
-              </div>
-            </Reveal>
+            <li key={stage.title} className="border-t border-rule pt-4">
+              <p className="text-sm text-fg-2">Step {i + 1}</p>
+              <h3 className="display mt-1 text-xl">{stage.title}</h3>
+              <p className="mt-2 leading-relaxed text-fg-2">{stage.body}</p>
+            </li>
           ))}
         </ol>
       </Section>
 
-      <Section className="border-t border-line">
-        <SectionHeading
-          eyebrow="How we build it"
-          title="The rules Vinya AI works by"
-          body={`These hold in the beta and at launch on ${launch.label}.`}
-        />
-        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {principles.map((p, i) => (
-            <Reveal key={p.title} as="li" delay={i * 50}>
-              <div className="card h-full p-7">
-                <Check className="size-5 text-brand" />
-                <h3 className="display mt-4 text-lg text-white">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
-              </div>
-            </Reveal>
+      <Section labelledBy="rules-title">
+        <SectionHeading id="rules-title" title="The rules Vinya AI works by" />
+        <dl className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {principles.map((p) => (
+            <div key={p.title} className="border-t border-fg pt-4">
+              <dt className="font-semibold">{p.title}</dt>
+              <dd className="mt-2 leading-relaxed text-fg-2">{p.body}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
+        <Button href="/beta" className="mt-14">
+          Apply for early access
+        </Button>
       </Section>
-
-      <BetaSignup />
-      <CtaBanner />
     </>
   );
 }

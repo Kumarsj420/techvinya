@@ -11,15 +11,20 @@ export function LegalPage({
 }) {
   return (
     <>
-      <section className="border-b border-line py-14 sm:py-20">
+      <section
+        className="border-b border-rule py-14 sm:py-20"
+        aria-labelledby="page-title"
+      >
         <Container>
-          <h1 className="display text-5xl text-white sm:text-6xl">{title}</h1>
-          <p className="mt-4 text-sm text-faint">Last updated {updated}</p>
+          <h1 id="page-title" className="display-xl text-5xl sm:text-6xl">
+            {title}
+          </h1>
+          <p className="mt-4 text-sm text-fg-2">Last updated {updated}</p>
         </Container>
       </section>
 
       <Container>
-        <div className="max-w-3xl space-y-8 py-14 sm:py-20 [&_a]:text-brand [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-white [&_li]:text-muted [&_p]:leading-relaxed [&_p]:text-muted [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
+        <div className="max-w-3xl space-y-8 py-14 sm:py-20 [&_a]:text-link [&_a]:underline [&_a]:underline-offset-2 [&_h2]:scroll-mt-24 [&_h2]:text-xl [&_h2]:font-semibold [&_li]:text-fg-2 [&_p]:leading-relaxed [&_p]:text-fg-2 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
           {children}
         </div>
       </Container>

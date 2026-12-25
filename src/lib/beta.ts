@@ -1,39 +1,19 @@
-/** The beta registration form's choices, shared by the form and the route that checks it. */
+/** The early-access form's choices, shared by the form and the route that checks it. */
 
-export const businessTypes = [
+/** Industries in roadmap order (owner, 2026-12-25). Travel is open in the beta; the rest later. */
+export const industries = [
   "Travel agency or tour operator",
-  "Hotel, homestay or resort",
-  "Health practice or wellness studio",
-  "School, coaching or training institute",
-  "Online store or brand (e-commerce)",
-  "Cybersecurity firm",
+  "School, coaching or training",
+  "Real estate",
+  "Health or wellness",
+  "Online store or brand",
   "Another kind of business",
 ] as const;
 
-export const interests = [
+/** What they'd use first, in the words of the product's pillars (Build, Run, Grow). */
+export const firstUses = [
   "A website built by Vinya AI",
-  "Looking after my website (Care)",
-  "Enquiries, quotes and bookings (Operate)",
-  "Growing with campaigns and reviews (Grow)",
-  "Connecting my apps (Connect)",
-] as const;
-
-/** What registering now gives a business. No prices, ever. */
-export const perks = [
-  {
-    title: "A big early-registration discount",
-    body: "Businesses that register before launch get a large discount when Tech Vinya opens.",
-  },
-  {
-    title: "Early access",
-    body: "Beta places open before launch day, in the order people register.",
-  },
-  {
-    title: "Shape what we build",
-    body: "Tell us how your business works, and the platform is built around it.",
-  },
-  {
-    title: "A direct line to the team",
-    body: "Beta businesses talk to the people building Tech Vinya, not a ticket queue.",
-  },
+  "Running enquiries, quotes and bookings",
+  "Bringing in customers with campaigns and reviews",
+  "Not sure yet",
 ] as const;

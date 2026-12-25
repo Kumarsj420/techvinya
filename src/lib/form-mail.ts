@@ -108,8 +108,12 @@ export async function sendToTeam({
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM_EMAIL ?? `${site.name} <onboarding@resend.dev>`,
-      to: (process.env.CONTACT_TO_EMAIL ?? site.email).split(",").map((s) => s.trim()),
+      from:
+        process.env.CONTACT_FROM_EMAIL ??
+        `${site.name} <onboarding@resend.dev>`,
+      to: (process.env.CONTACT_TO_EMAIL ?? site.email)
+        .split(",")
+        .map((s) => s.trim()),
       replyTo,
       subject,
       html,

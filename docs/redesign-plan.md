@@ -1,6 +1,6 @@
 # Marketing site redesign for the beta: plan
 
-Status: **waiting for the owner's approval** · Written 2026-12-25 · Launch 1 January 2027
+Status: **approved by the owner (2026-12-25: "go with your recommendations")**: light direction, apply with a cap, other industries public as "opens later", security firms hidden from menus, the 14-day schedule · Written 2026-12-25 · Launch 1 January 2027
 Branch: `feat/beta-redesign` (on `feat/brand-tech-vinya`) · Decisions: platform blueprint, 2026-12-25
 
 ## 1. The brief
@@ -193,3 +193,22 @@ Screenshots come from the platform's dev app with sample data, so no customer da
 4. Security firms: hide from menus (page stays), or remove with a redirect?
 5. The deletion schedule to state publicly (proposed: free month ends, 14 days to pay or export,
    reminders at 7 days and 1 day, then deletion).
+
+## 10. Built (2026-12-25)
+
+All of §4 on `feat/beta-redesign`: new tokens and type (`globals.css`, ink bands via `.band-ink`),
+header with Sign in and Apply, footer on ink, home page with the hero sequence (Replay button;
+reduced motion and no-script show the finished frame), Apply page and form (industry, country,
+website, what you'd use first), Roadmap (`src/lib/roadmap.ts`: dates are the owner's, contents a
+draft for the owner to confirm), Industries list and pages by status (travel with real screens;
+others "planned"; security hidden from menus, sitemap and search), How it works, About, Contact,
+Terms (`#beta`: offer and the 14-day data rule) and Privacy, 404, and the share image.
+
+Screens are real captures from the platform's test servers with saved AI replies (a temporary
+capture journey, not committed): Studio, trip page (desktop crop and phone), Today and Leads with
+three enquiries sent from the trip page, the composer. The business email is on a reserved
+`.example` domain. Old effects (fx, mockups, Reveal, icons, serif and mono fonts) are removed.
+
+Checked: typecheck, lint, production build; every page on desktop and phone; keyboard order and
+visible focus on the home page; reduced motion. Not done: Lighthouse, a VoiceOver pass, a lawyer's
+review of the terms, and a real send of the form (needs the Resend key on the server).

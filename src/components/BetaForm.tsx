@@ -1,28 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { businessTypes, interests } from "@/lib/beta";
-import { launch } from "@/lib/site";
-import { ArrowRight, Check } from "./Icons";
-import { Field, fieldClass, Honeypot, postForm, selectChevron, selectClass } from "./form-fields";
+import { useRef, useState } from "react";
+import { firstUses, industries } from "@/lib/beta";
+import {
+  Field,
+  fieldClass,
+  Honeypot,
+  postForm,
+  selectChevron,
+  selectClass,
+} from "./form-fields";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-/** Registration for the Tech Vinya beta, sent to the team by email. */
-export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
+/** The early-access application, sent to the team by email (docs/redesign-plan.md §6). */
+export function BetaForm({
+  defaultIndustry = "",
+}: {
+  defaultIndustry?: string;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const done = useRef<HTMLDivElement>(null);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "sending") return;
     const form = event.currentTarget;
     const data = new FormData(form);
     setStatus("sending");
     setError("");
     const failed = await postForm("/api/beta", {
       ...Object.fromEntries(data.entries()),
-      interests: data.getAll("interests"),
+      firstUses: data.getAll("firstUses"),
     });
     if (failed) {
       setError(failed);
@@ -31,32 +42,43 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
     }
     form.reset();
     setStatus("sent");
+    // Move focus to the confirmation, so keyboard and screen reader users hear it.
+    requestAnimationFrame(() => done.current?.focus());
   }
 
   if (status === "sent") {
     return (
-      <div className="card card-lit flex flex-col items-start gap-4 p-8 sm:p-10" role="status">
-        <span className="inline-flex size-12 items-center justify-center rounded-full bg-brand/15 text-brand">
-          <Check className="size-6" />
-        </span>
-        <h3 className="display text-2xl text-white">You&apos;re on the list.</h3>
-        <p className="text-muted">
-          Thank you for registering. We&apos;ll be in touch before {launch.label} with your early
-          access and your early-registration discount. Keep an eye on your inbox.
+      <div
+        ref={done}
+        tabIndex={-1}
+        role="status"
+        className="rounded-2xl border border-rule bg-panel p-8 outline-none sm:p-10"
+      >
+        <h2 className="display text-3xl">
+          Thanks, we&apos;ve got your application.
+        </h2>
+        <p className="mt-4 leading-relaxed text-fg-2">
+          A person at Tech Vinya reads every application and replies within two
+          working days, by email. If your industry isn&apos;t open yet,
+          we&apos;ll tell you when it is.
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="text-sm font-semibold text-brand hover:text-brand-soft"
+          className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4"
         >
-          Register another business
+          Apply for another business
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="card card-lit relative p-6 sm:p-8">
+    <form
+      onSubmit={onSubmit}
+      className="relative rounded-2xl border border-rule bg-panel p-6 sm:p-8"
+      aria-labelledby="apply-title"
+    >
       <Honeypot />
 
       <div className="grid gap-5 sm:grid-cols-2">
@@ -68,7 +90,6 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
             required
             maxLength={100}
             autoComplete="name"
-            placeholder="Priya Sharma"
             className={fieldClass}
           />
         </Field>
@@ -81,7 +102,7 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
             required
             maxLength={160}
             autoComplete="email"
-            placeholder="priya@yourbusiness.com"
+            spellCheck={false}
             className={fieldClass}
           />
         </Field>
@@ -94,82 +115,99 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
             required
             maxLength={120}
             autoComplete="organization"
-            placeholder="Blue Sky Holidays"
             className={fieldClass}
           />
         </Field>
 
-        <Field label="Kind of business" htmlFor="beta-type">
+        <Field label="Industry" htmlFor="beta-industry">
           <select
-            id="beta-type"
-            name="businessType"
+            id="beta-industry"
+            name="industry"
             required
-            defaultValue={defaultType}
+            defaultValue={defaultIndustry}
             className={selectClass}
             style={selectChevron}
           >
             <option value="" disabled>
               Choose one
             </option>
-            {businessTypes.map((type) => (
-              <option key={type} value={type}>
-                {type}
+            {industries.map((industry) => (
+              <option key={industry} value={industry}>
+                {industry}
               </option>
             ))}
           </select>
         </Field>
 
-        <Field label="City" htmlFor="beta-city" optional>
+        <Field label="Country" htmlFor="beta-country">
           <input
-            id="beta-city"
-            name="city"
+            id="beta-country"
+            name="country"
             type="text"
-            maxLength={120}
-            autoComplete="address-level2"
-            placeholder="Shimla"
+            required
+            maxLength={80}
+            autoComplete="country-name"
             className={fieldClass}
           />
         </Field>
 
-        <Field label="Phone or WhatsApp" htmlFor="beta-phone" optional>
+        <Field label="Website" htmlFor="beta-website" optional>
+          <input
+            id="beta-website"
+            name="website"
+            type="text"
+            inputMode="url"
+            maxLength={200}
+            autoComplete="url"
+            spellCheck={false}
+            placeholder="yourbusiness.com"
+            className={fieldClass}
+          />
+        </Field>
+
+        <Field
+          label="Phone"
+          htmlFor="beta-phone"
+          optional
+          className="sm:col-span-2 sm:max-w-[calc(50%-0.625rem)]"
+        >
           <input
             id="beta-phone"
             name="phone"
             type="tel"
             maxLength={40}
             autoComplete="tel"
-            placeholder="+91 98765 43210"
             className={fieldClass}
           />
         </Field>
 
         <fieldset className="sm:col-span-2">
-          <legend className="mb-3 text-sm font-medium text-body">
-            What would help your business most?{" "}
-            <span className="ml-1 text-xs text-faint">optional, pick any</span>
+          <legend className="mb-2 text-sm font-medium text-fg">
+            What would you use first?{" "}
+            <span className="font-normal text-fg-2">(optional, pick any)</span>
           </legend>
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            {interests.map((interest, i) => (
+          <div className="grid gap-2 sm:grid-cols-2">
+            {firstUses.map((use, i) => (
               <label
-                key={interest}
-                htmlFor={`beta-interest-${i}`}
-                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-line bg-ink/40 px-4 py-2.5 text-sm text-body transition hover:border-brand/40 has-[:checked]:border-brand/60 has-[:checked]:bg-brand/8"
+                key={use}
+                htmlFor={`beta-use-${i}`}
+                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-rule px-3.5 py-2 text-sm hover:border-fg-2 has-[:checked]:border-signal has-[:checked]:bg-signal/5"
               >
                 <input
-                  id={`beta-interest-${i}`}
+                  id={`beta-use-${i}`}
                   type="checkbox"
-                  name="interests"
-                  value={interest}
-                  className="size-4 shrink-0 accent-[#01fff6]"
+                  name="firstUses"
+                  value={use}
+                  className="size-4 shrink-0 accent-[#00788a]"
                 />
-                {interest}
+                {use}
               </label>
             ))}
           </div>
         </fieldset>
 
         <Field
-          label="Anything you'd like us to know?"
+          label="Anything else we should know?"
           htmlFor="beta-notes"
           optional
           className="sm:col-span-2"
@@ -179,14 +217,14 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
             name="notes"
             rows={3}
             maxLength={2000}
-            placeholder="How you get customers today, what takes the most time, what your website is missing."
+            placeholder="How you get customers today, and what takes the most time."
             className={`${fieldClass} resize-y`}
           />
         </Field>
 
         <label
           htmlFor="beta-consent"
-          className="flex cursor-pointer items-start gap-3 text-sm text-muted sm:col-span-2"
+          className="flex cursor-pointer items-start gap-3 text-sm text-fg-2 sm:col-span-2"
         >
           <input
             id="beta-consent"
@@ -194,11 +232,15 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
             name="consent"
             value="yes"
             required
-            className="mt-0.5 size-4 shrink-0 accent-[#01fff6]"
+            className="mt-0.5 size-4 shrink-0 accent-[#00788a]"
           />
           <span>
-            Email me about the Tech Vinya beta and launch. We use your details only for this; see our{" "}
-            <Link href="/privacy" className="text-brand hover:text-brand-soft">
+            Email me about my application and early access. We use your details
+            only for this; see our{" "}
+            <Link
+              href="/privacy"
+              className="text-link underline underline-offset-2"
+            >
               privacy policy
             </Link>
             .
@@ -209,24 +251,21 @@ export function BetaForm({ defaultType = "" }: { defaultType?: string }) {
       {status === "error" ? (
         <p
           role="alert"
-          className="mt-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+          className="mt-5 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
         >
           {error}
         </p>
       ) : null}
 
-      <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          aria-busy={status === "sending"}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-ink transition hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {status === "sending" ? "Registering…" : "Register for the beta"}
-          {status === "sending" ? null : <ArrowRight />}
-        </button>
-        <p className="text-xs text-faint">Early registrants get a big launch discount.</p>
-      </div>
+      <button
+        type="submit"
+        aria-disabled={status === "sending"}
+        className="mt-7 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-action px-7 text-sm font-semibold text-on-action hover:opacity-90 aria-disabled:opacity-70 sm:w-auto"
+      >
+        {status === "sending"
+          ? "Sending your application…"
+          : "Send application"}
+      </button>
     </form>
   );
 }

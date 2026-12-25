@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { ArrowRight } from "./Icons";
 
-/* ---------------------------------------------------------------- layout */
+/*
+ * The site's few building blocks (docs/redesign-plan.md §3). Colours are roles (fg, fg-2, rule,
+ * action), so each part works on the paper page and inside an ink band.
+ */
 
 export function Container({
   children,
@@ -17,140 +19,104 @@ export function Section({
   children,
   className = "",
   id,
+  ink = false,
+  labelledBy,
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
+  /** Shown on ink, where the product itself is on display. */
+  ink?: boolean;
+  labelledBy?: string;
 }) {
   return (
-    <section id={id} className={`relative py-20 sm:py-28 ${className}`}>
-      <Container className="relative">{children}</Container>
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={`py-20 sm:py-28 ${ink ? "band-ink" : ""} ${className}`}
+    >
+      <Container>{children}</Container>
     </section>
   );
 }
 
-/* ------------------------------------------------------------- typography */
-
-export function Eyebrow({
-  children,
-  className = "text-brand",
+export function SectionHeading({
+  id,
+  title,
+  body,
+  className = "",
 }: {
-  children: React.ReactNode;
+  id?: string;
+  title: React.ReactNode;
+  body?: React.ReactNode;
   className?: string;
 }) {
   return (
-    <p
-      className={`mb-4 flex items-center gap-2.5 font-mono text-[11px] font-medium tracking-[0.22em] uppercase ${className}`}
-    >
-      <span className="h-px w-7 bg-current opacity-50" aria-hidden="true" />
-      {children}
-    </p>
-  );
-}
-
-export function SectionHeading({
-  eyebrow,
-  title,
-  body,
-  align = "left",
-}: {
-  eyebrow?: string;
-  title: React.ReactNode;
-  body?: React.ReactNode;
-  align?: "left" | "center";
-}) {
-  const centered = align === "center";
-  return (
-    <div className={centered ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      {eyebrow ? (
-        centered ? (
-          <p className="mb-4 font-mono text-[11px] font-medium tracking-[0.22em] text-brand uppercase">
-            {eyebrow}
-          </p>
-        ) : (
-          <Eyebrow>{eyebrow}</Eyebrow>
-        )
-      ) : null}
-      <h2 className="display text-4xl text-balance text-white sm:text-5xl">{title}</h2>
+    <div className={`measure ${className}`}>
+      <h2 id={id} className="display text-4xl sm:text-5xl">
+        {title}
+      </h2>
       {body ? (
-        <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">{body}</p>
+        <p className="mt-5 text-lg leading-relaxed text-pretty text-fg-2">
+          {body}
+        </p>
       ) : null}
     </div>
   );
 }
 
-/* ---------------------------------------------------------------- buttons */
+const buttonBase =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors duration-200";
 
-type ButtonProps = {
-  href: string;
-  children: React.ReactNode;
-  variant?: "primary" | "secondary" | "ghost";
-  className?: string;
-  withArrow?: boolean;
-};
-
-const base =
-  "group/btn relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-7 py-3.5 text-sm font-semibold transition-all duration-300";
-
-const variants = {
-  primary:
-    "bg-brand text-ink shadow-[0_0_0_0_rgba(1,255,246,0.5)] hover:shadow-[0_10px_40px_-8px_rgba(1,255,246,0.7)] hover:-translate-y-0.5",
-  secondary:
-    "border border-line bg-surface/50 text-white backdrop-blur-sm hover:border-brand/50 hover:bg-surface hover:-translate-y-0.5",
-  ghost: "text-body hover:text-brand",
+const buttonLooks = {
+  primary: "bg-action text-on-action hover:opacity-90",
+  secondary: "border border-rule text-fg hover:border-fg",
 } as const;
 
 export function Button({
   href,
   children,
-  variant = "primary",
+  look = "primary",
   className = "",
-  withArrow = false,
-}: ButtonProps) {
+}: {
+  href: string;
+  children: React.ReactNode;
+  look?: keyof typeof buttonLooks;
+  className?: string;
+}) {
+  const classes = `${buttonBase} ${buttonLooks[look]} ${className}`;
+  // Links to the app are another site: a plain anchor, no client navigation.
+  if (/^https?:/.test(href))
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    );
   return (
-    <Link href={href} className={`${base} ${variants[variant]} ${className}`}>
-      {/* shine that sweeps across on hover */}
-      {variant === "primary" ? (
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 group-hover/btn:translate-x-full"
-        />
-      ) : null}
-      <span className="relative">{children}</span>
-      {withArrow ? (
-        <ArrowRight className="relative size-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
-      ) : null}
+    <Link href={href} className={classes}>
+      {children}
     </Link>
   );
 }
 
-/* ------------------------------------------------------------------ misc */
-
-export function Pill({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-line bg-surface/60 px-3 py-1 font-mono text-[11px] text-muted">
-      {children}
-    </span>
-  );
-}
-
-export function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2.5 rounded-full border border-brand/25 bg-brand/8 py-2 pr-4 pl-2.5 text-xs font-medium text-brand-soft backdrop-blur-sm">
-      <span className="relative inline-flex size-1.5 rounded-full bg-brand text-brand pulse-ring" />
-      {children}
-    </span>
-  );
-}
-
-/** Big translucent section number used to anchor major sections. */
-export function SectionIndex({ children }: { children: React.ReactNode }) {
+/** "Open from 1 Jan 2027", "Next", "Later": where something stands on the roadmap. */
+export function StatusTag({ status }: { status: "open" | "next" | "later" }) {
+  const words = {
+    open: "Open in the beta",
+    next: "Next",
+    later: "Later",
+  } as const;
+  const look =
+    status === "open"
+      ? "bg-action text-on-action"
+      : status === "next"
+        ? "border border-fg text-fg"
+        : "border border-rule text-fg-2";
   return (
     <span
-      className="display pointer-events-none absolute -top-6 right-0 text-8xl text-white/4 select-none sm:text-9xl"
-      aria-hidden="true"
+      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${look}`}
     >
-      {children}
+      {words[status]}
     </span>
   );
 }

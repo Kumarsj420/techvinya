@@ -1,13 +1,13 @@
 /** The pieces the site's forms share: field styling, a labelled field, the chevron select and the honeypot. */
 
 export const fieldClass =
-  "w-full rounded-xl border border-line bg-ink/60 px-4 py-3 text-sm text-white placeholder:text-faint transition outline-none focus:border-brand/70 focus:ring-2 focus:ring-brand/20";
+  "w-full min-h-11 rounded-lg border border-rule bg-panel px-3.5 py-2.5 text-base text-fg placeholder:text-fg-2/70 transition-colors outline-none hover:border-fg-2 focus:border-signal focus:ring-2 focus:ring-signal/25 sm:text-sm";
 
 export const selectClass = `${fieldClass} appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10`;
 
 export const selectChevron = {
   backgroundImage:
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5568' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
 };
 
 export function Field({
@@ -25,9 +25,14 @@ export function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="mb-2 block text-sm font-medium text-body">
+      <label
+        htmlFor={htmlFor}
+        className="mb-1.5 block text-sm font-medium text-fg"
+      >
         {label}
-        {optional ? <span className="ml-1.5 text-xs text-faint">optional</span> : null}
+        {optional ? (
+          <span className="ml-1.5 font-normal text-fg-2">(optional)</span>
+        ) : null}
       </label>
       {children}
     </div>
@@ -51,7 +56,10 @@ export function Honeypot() {
 }
 
 /** Posts a form's fields as JSON; resolves to an error message, or null when it was sent. */
-export async function postForm(url: string, payload: unknown): Promise<string | null> {
+export async function postForm(
+  url: string,
+  payload: unknown,
+): Promise<string | null> {
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -59,7 +67,9 @@ export async function postForm(url: string, payload: unknown): Promise<string | 
       body: JSON.stringify(payload),
     });
     const data = (await res.json().catch(() => ({}))) as { error?: string };
-    return res.ok ? null : (data.error ?? "Something went wrong. Please try again.");
+    return res.ok
+      ? null
+      : (data.error ?? "Something went wrong. Please try again.");
   } catch {
     return "We couldn't reach Tech Vinya. Check your connection and try again.";
   }

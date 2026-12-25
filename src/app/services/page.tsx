@@ -1,95 +1,70 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Container, Section, SectionHeading, Pill } from "@/components/ui";
-import { AuroraBackdrop } from "@/components/fx/Backdrop";
-import { Icon, ArrowRight } from "@/components/Icons";
-import { Reveal } from "@/components/Reveal";
-import { CtaBanner } from "@/components/CtaBanner";
-import { BetaSignup } from "@/components/sections/BetaSignup";
-import { industryLabel, services } from "@/lib/services";
+import { Button, Container, Section, StatusTag } from "@/components/ui";
+import { industries } from "@/lib/services";
 import { launch } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Industries",
   description:
-    "The AI business operating system with expertise in travel, health, education, e-commerce and security businesses. Build, run and grow on one platform.",
+    "Tech Vinya opens industry by industry, each with the expertise its businesses need. Travel opens first, then education, real estate, health and ecommerce.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
-  const industries = services.filter((s) => s.slug !== "ai-chatbots");
-  const vinya = services.find((s) => s.slug === "ai-chatbots");
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line pt-16 pb-16 sm:pt-24 sm:pb-20">
-        <div className="grid-bg absolute inset-0" aria-hidden="true" />
-        <AuroraBackdrop variant="brand" />
-        <Container className="relative">
-          <p className="mb-4 font-mono text-[11px] font-medium tracking-[0.22em] text-brand uppercase">
-            Industries
-          </p>
-          <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-            Expertise in your <span className="accent-word">industry</span>.
+      <section className="pt-14 pb-12 sm:pt-20" aria-labelledby="page-title">
+        <Container>
+          <h1
+            id="page-title"
+            className="display-xl max-w-4xl text-5xl sm:text-6xl"
+          >
+            Expertise in your industry, one industry at a time
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            Generic tools hand you a template and a stack of apps to connect. Tech Vinya brings
-            expertise in your industry, so Vinya AI already knows what your website, your daily
-            operations and your growth need.
-            Travel, health, education, e-commerce and security businesses are all in the beta,
-            launching on {launch.label}, with more industries on the way.
+          <p className="measure mt-6 text-lg leading-relaxed text-pretty text-fg-2">
+            Each industry gets what its businesses need: the right website
+            pages, the right records in the dashboard and the right ways of
+            selling. We open an industry when it&apos;s ready. Travel opens on{" "}
+            {launch.label}.
           </p>
         </Container>
       </section>
 
-      <Section id="industries">
-        <SectionHeading
-          eyebrow="Where Tech Vinya works"
-          title="Choose your industry"
-          body="Every industry here is being built at the same time, on the same platform. Register for the beta in yours."
-        />
-
-        <div className="mt-14 space-y-6">
-          {[...industries, ...(vinya ? [vinya] : [])].map((service, i) => (
-            <Reveal key={service.slug} delay={i * 60}>
+      <Section className="pt-0 sm:pt-0" labelledBy="list-title">
+        <h2 id="list-title" className="sr-only">
+          Industries
+        </h2>
+        <ul className="divide-y divide-rule border-y border-rule">
+          {industries.map((industry) => (
+            <li key={industry.slug}>
               <Link
-                href={`/services/${service.slug}`}
-                className="card card-lit group grid gap-8 p-8 hover:border-brand/45 hover:bg-surface sm:p-10 lg:grid-cols-[auto_1fr_auto] lg:items-center"
+                href={`/services/${industry.slug}`}
+                className="grid gap-3 py-8 hover:text-link sm:grid-cols-[1fr_2fr_auto] sm:items-center sm:gap-8"
               >
-                <span className="inline-flex size-14 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
-                  <Icon name={service.icon} className="size-7" />
+                <span className="display text-2xl">{industry.name}</span>
+                <span className="leading-relaxed text-fg-2">
+                  {industry.short}
                 </span>
-
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h2 className="display text-2xl text-white">{service.name}</h2>
-                    <span className="rounded-full bg-brand px-3 py-1 text-xs font-medium text-ink">
-                      {service.slug === "ai-chatbots" ? "The AI behind it all" : industryLabel}
-                    </span>
-                  </div>
-                  <p className="mt-4 max-w-2xl leading-relaxed text-muted">{service.short}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {service.included.slice(0, 5).map((s) => (
-                      <Pill key={s}>{s}</Pill>
-                    ))}
-                  </div>
-                </div>
-
-                <span className="inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap text-brand">
-                  Learn more
-                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </span>
+                <StatusTag status={industry.status} />
               </Link>
-            </Reveal>
+            </li>
           ))}
+          <li className="grid gap-3 py-8 sm:grid-cols-[1fr_2fr_auto] sm:items-center sm:gap-8">
+            <span className="display text-2xl">Real estate</span>
+            <span className="leading-relaxed text-fg-2">
+              Listings, viewings and the enquiries that come from them.
+            </span>
+            <StatusTag status="later" />
+          </li>
+        </ul>
+        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
+          <Button href="/beta">Apply for early access</Button>
+          <Button href="/roadmap" look="secondary">
+            See the roadmap
+          </Button>
         </div>
       </Section>
-
-      <BetaSignup />
-
-      <CtaBanner
-        title="Don't see your industry?"
-        body="Register for the beta anyway and tell us what you do. The industries we add next are the ones businesses ask for."
-      />
     </>
   );
 }

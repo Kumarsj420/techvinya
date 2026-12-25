@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Section, SectionHeading } from "@/components/ui";
-import { AuroraBackdrop } from "@/components/fx/Backdrop";
-import { Reveal } from "@/components/Reveal";
-import { CtaBanner } from "@/components/CtaBanner";
+import { Button, Container, Section, SectionHeading } from "@/components/ui";
 import { VinyaMark } from "@/components/VinyaMark";
 import { launch, site } from "@/lib/site";
 
@@ -20,7 +17,7 @@ const beliefs = [
   },
   {
     title: "Expertise, not generic",
-    body: "A travel agency and a clinic need different websites and different tools. Vinya AI brings expertise in each industry it serves, so it already knows yours.",
+    body: "A travel agency and a clinic need different websites and different tools. So we open one industry at a time, each with the expertise its businesses need.",
   },
   {
     title: "You stay in charge",
@@ -43,56 +40,52 @@ const beliefs = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line pt-16 pb-16 sm:pt-24 sm:pb-20">
-        <div className="grid-bg absolute inset-0" aria-hidden="true" />
-        <AuroraBackdrop variant="amber" />
-        <Container className="relative">
-          <p className="mb-4 font-mono text-[11px] font-medium tracking-[0.22em] text-brand uppercase">
-            About {site.name}
-          </p>
-          <h1 className="display max-w-3xl text-5xl text-balance text-white sm:text-6xl lg:text-7xl">
-            The AI partner we wished every business <span className="accent-word">had</span>.
+      <section className="pt-14 pb-16 sm:pt-20" aria-labelledby="page-title">
+        <Container>
+          <h1
+            id="page-title"
+            className="display-xl max-w-4xl text-5xl sm:text-6xl lg:text-7xl"
+          >
+            The AI partner we wished every business had
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
-            {site.name} started in {site.founded} building software. We kept seeing the same thing:
-            a business gets a website, and then it&apos;s on its own, juggling separate tools for
-            everything else. So we&apos;re building an AI business operating system that stays: it
-            builds your online presence, runs the daily work behind it, looks after it all and
-            helps the business grow.
+          <p className="measure mt-6 text-lg leading-relaxed text-pretty text-fg-2">
+            {site.name} started in {site.founded} building software. We kept
+            seeing the same thing: a business gets a website, and then it&apos;s
+            on its own, juggling separate tools for everything else. So
+            we&apos;re building an AI business operating system that stays: it
+            builds your online presence, runs the daily work behind it, looks
+            after it all and helps the business grow.
           </p>
         </Container>
       </section>
 
-      <Section>
-        <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <Section ink labelledBy="vinya-title">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
           <SectionHeading
-            eyebrow="Vinya AI"
-            title="Named for what it does"
-            body={`Vinya AI is the AI partner at the heart of ${site.name}: you describe your business, and it builds your website in Vinya AI Studio and sets up Vinya Dashboard to run and grow the business, then keeps changing both as you grow. It brings expertise in travel, health, education, e-commerce and security businesses side by side, and it launches with ${site.name} on ${launch.label}.`}
+            id="vinya-title"
+            title="Vinya AI"
+            body={`Vinya AI is the AI at the heart of ${site.name}. You describe your business, and it builds your website in Vinya AI Studio and sets up Vinya Dashboard to run and grow it, then keeps changing both as you ask. It learns one industry at a time, starting with travel on ${launch.label}.`}
           />
-          <Reveal className="mx-auto w-full max-w-xs">
-            <div className="card card-lit flex aspect-square items-center justify-center p-12">
-              <VinyaMark className="h-auto w-full max-w-52" label="Vinya AI" />
-            </div>
-          </Reveal>
+          <div className="mx-auto w-full max-w-60">
+            <VinyaMark className="h-auto w-full" label="Vinya AI" />
+          </div>
         </div>
       </Section>
 
-      <Section className="border-t border-line bg-ink-2/40">
-        <SectionHeading eyebrow="What we believe" title="How we build Tech Vinya" />
-        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {beliefs.map((b, i) => (
-            <Reveal key={b.title} as="li" delay={i * 50}>
-              <div className="card h-full p-7">
-                <h2 className="display text-lg text-white">{b.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{b.body}</p>
-              </div>
-            </Reveal>
+      <Section labelledBy="beliefs-title">
+        <SectionHeading id="beliefs-title" title="How we build Tech Vinya" />
+        <dl className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          {beliefs.map((b) => (
+            <div key={b.title} className="border-t border-fg pt-4">
+              <dt className="font-semibold">{b.title}</dt>
+              <dd className="mt-2 leading-relaxed text-fg-2">{b.body}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
+        <Button href="/beta" className="mt-14">
+          Apply for early access
+        </Button>
       </Section>
-
-      <CtaBanner />
     </>
   );
 }

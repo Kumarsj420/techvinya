@@ -33,13 +33,14 @@ export const site = {
   /** The line for buyers. */
   slogan: "The AI partner that builds, runs and grows your business online",
   description:
-    "Tech Vinya is the AI business operating system that builds, runs and grows your business online, from your website to daily operations. Beta opens 1 January 2027.",
+    "Tech Vinya is the AI business operating system that builds, runs and grows your business online, from your website to daily operations. Early access opens 1 January 2027.",
   url: env.siteUrl ?? "https://techvinya.com",
 
   email: env.email ?? "hello@example.com",
   salesEmail: env.salesEmail ?? "sales@example.com",
   /** The registered address. In code, not settings, so it's the same everywhere it's shown. */
-  address: "Kurla Kainthi, Gaighat, Block Dharampur, Solan (H.P.) 173229, India",
+  address:
+    "Kurla Kainthi, Gaighat, Block Dharampur, Solan (H.P.) 173229, India",
   postalAddress: {
     streetAddress: "Kurla Kainthi, Gaighat, Block Dharampur",
     addressLocality: "Solan",
@@ -56,7 +57,8 @@ export const site = {
    */
   socials: {
     // The founder's own profile until Tech Vinya has a company page.
-    linkedin: env.linkedin || "https://www.linkedin.com/in/suraj-kumar-a01507441/",
+    linkedin:
+      env.linkedin || "https://www.linkedin.com/in/suraj-kumar-a01507441/",
     x: env.x ?? "",
     github: env.github ?? "",
     instagram: env.instagram || "https://www.instagram.com/tech.vinya/",
@@ -64,16 +66,51 @@ export const site = {
   },
 } as const;
 
-/** The public launch. Beta registrants hear first and get the early-registration discount. */
+/** The beta opens on this day (V1). */
 export const launch = {
   iso: "2027-01-01",
   label: "1 January 2027",
+  short: "1 Jan 2027",
+} as const;
+
+/**
+ * The app: Vinya AI Studio, Vinya Dashboard and the docs live on one address, separate from this
+ * site. Set NEXT_PUBLIC_APP_URL when it moves.
+ */
+const appUrl = (
+  process.env.NEXT_PUBLIC_APP_URL ?? "https://app.techvinya.com"
+).replace(/\/$/, "");
+export const app = {
+  signIn: `${appUrl}/sign-in`,
+  docs: `${appUrl}/docs`,
+} as const;
+
+/** The early-access offer, word for word everywhere it appears. No prices, ever. */
+export const offer = {
+  short: "First month free, no card",
+  points: [
+    {
+      title: "Your first month free",
+      body: "Build your website and run your business for a month without paying or adding a card.",
+    },
+    {
+      title: "A discount for six months",
+      body: "Stay on after the free month and pay less for your first six months.",
+    },
+    {
+      title: "Help from the people building it",
+      body: "Talk to the Tech Vinya team directly, not a ticket queue.",
+    },
+    {
+      title: "Your requests heard",
+      body: "Tell us what your business needs. Requests shape what each monthly version brings.",
+    },
+  ],
 } as const;
 
 export const nav = [
-  { label: "Platform", href: "/#platform" },
-  { label: "Vinya AI", href: "/services/ai-chatbots" },
+  { label: "Product", href: "/#product" },
   { label: "Industries", href: "/services" },
-  { label: "How it works", href: "/work" },
-  { label: "About", href: "/about" },
+  { label: "Roadmap", href: "/roadmap" },
+  { label: "Docs", href: app.docs },
 ] as const;
