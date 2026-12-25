@@ -36,6 +36,8 @@
   --color-action: var(--action);
   --color-on-action: var(--on-action);
   --color-logo-word: var(--logo-word);
+  --color-logo-tile: var(--logo-tile);
+  --color-logo-on-tile: var(--logo-on-tile);
 }
 
 :root {
@@ -52,6 +54,9 @@
   --action: var(--color-ink);
   --on-action: #ffffff;
   --logo-word: #0086ab;
+  /* The logo's tile: the mark in white on ink on the white page; no tile inside ink bands. */
+  --logo-tile: var(--color-ink);
+  --logo-on-tile: #ffffff;
 }
 
 /* In the base layer, so a utility on the same element (a glass surface) wins over its fill. */
@@ -68,6 +73,8 @@
     --action: var(--color-cyan);
     --on-action: var(--color-ink);
     --logo-word: var(--color-cyan);
+    --logo-tile: transparent;
+    --logo-on-tile: currentColor;
     background-color: var(--page);
     color: var(--fg);
   }
