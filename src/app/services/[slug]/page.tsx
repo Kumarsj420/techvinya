@@ -1,16 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Container, Section, SectionHeading, Button, Badge } from "@/components/ui";
-import { AuroraBackdrop } from "@/components/fx/Backdrop";
-import { Icon, ArrowRight, Check } from "@/components/Icons";
-import { Reveal } from "@/components/Reveal";
-import { CtaBanner } from "@/components/CtaBanner";
-import { VinyaMark } from "@/components/VinyaMark";
-import { BetaSignup } from "@/components/sections/BetaSignup";
-import { businessTypes } from "@/lib/beta";
-import { industryLabel, services, getService } from "@/lib/services";
+import { BetaForm } from "@/components/BetaForm";
+import {
+  Button,
+  Container,
+  Section,
+  SectionHeading,
+  StatusTag,
+} from "@/components/ui";
+import { industries as formIndustries } from "@/lib/beta";
+import { getService, industries, services, type Service } from "@/lib/services";
 import { launch, site } from "@/lib/site";
+import tripFull from "../../../../public/screens/trip-phone.png";
+import leads from "../../../../public/screens/leads.png";
+import studio from "../../../../public/screens/studio.png";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -24,26 +29,43 @@ const seoTitle = (slug: string, name: string) =>
     ? "Vinya AI: your AI partner to build, run and grow"
     : `AI business operating system for ${name.toLowerCase()}`;
 
-/** The beta form's kind of business for each industry, so the page starts the form on it. */
-const formType: Record<string, (typeof businessTypes)[number]> = {
+/** The application form's industry for each page, so the form starts on it. */
+const formIndustry: Record<string, (typeof formIndustries)[number]> = {
   travel: "Travel agency or tour operator",
-  medical: "Health practice or wellness studio",
-  education: "School, coaching or training institute",
-  ecommerce: "Online store or brand (e-commerce)",
-  cybersecurity: "Cybersecurity firm",
+  medical: "Health or wellness",
+  education: "School, coaching or training",
+  ecommerce: "Online store or brand",
 };
+
+/** What the page says about when this industry can start. */
+function whenWords(service: Service) {
+  switch (service.status) {
+    case "open":
+      return `Open in the beta from ${launch.label}.`;
+    case "next":
+      return "The next industry to open, after travel. Apply now and we'll tell you when.";
+    case "later":
+      return "Opens later in 2027. Apply now and we'll tell you when; the roadmap shows the order.";
+    case "hidden":
+      return "Not on the roadmap for now. Tell us about your business: requests shape what comes next.";
+    default:
+      return `The AI in every industry, from ${launch.label}.`;
+  }
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const service = getService(slug);
-
   if (!service) return { title: "Not found" };
-
   const title = seoTitle(service.slug, service.name);
   return {
     title,
     description: service.short,
     alternates: { canonical: `/services/${service.slug}` },
+    // Hidden industries stay reachable for old links but aren't offered to search engines.
+    ...(service.status === "hidden"
+      ? { robots: { index: false, follow: true } }
+      : {}),
     openGraph: {
       title: `${title} | ${site.name}`,
       description: service.short,
@@ -55,191 +77,188 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function ServicePage({ params }: Params) {
   const { slug } = await params;
   const service = getService(slug);
-
   if (!service) notFound();
 
-  const others = services.filter((s) => s.slug !== service.slug);
-  const isVinya = service.slug === "ai-chatbots";
+  const isOpen = service.status === "open" || service.status === undefined;
+  const others = industries.filter((s) => s.slug !== service.slug);
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line pt-14 pb-16 sm:pt-20 sm:pb-20">
-        <div className="grid-bg absolute inset-0" aria-hidden="true" />
-        <AuroraBackdrop variant="brand" />
-
-        <Container className="relative">
-          <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-sm text-faint">
-            <Link href="/" className="transition hover:text-brand">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/services" className="transition hover:text-brand">
-              Industries
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-muted">{service.name}</span>
+      <section
+        className="pt-10 pb-16 sm:pt-14 sm:pb-20"
+        aria-labelledby="page-title"
+      >
+        <Container>
+          <nav aria-label="Breadcrumb" className="text-sm text-fg-2">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link href="/" className="hover:text-fg">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link href="/services" className="hover:text-fg">
+                  Industries
+                </Link>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page" className="text-fg">
+                {service.name}
+              </li>
+            </ol>
           </nav>
 
-          <div className="flex flex-wrap items-center gap-4">
-            {isVinya ? (
-              <VinyaMark className="size-14" priority />
-            ) : (
-              <span className="inline-flex size-14 items-center justify-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
-                <Icon name={service.icon} className="size-7" />
-              </span>
-            )}
-            <Badge>{`${industryLabel} · launching ${launch.label}`}</Badge>
-          </div>
-
-          <h1 className="display mt-7 max-w-3xl text-4xl text-balance text-white sm:text-5xl lg:text-6xl">
+          {service.status && service.status !== "hidden" ? (
+            <div className="mt-8">
+              <StatusTag status={service.status} />
+            </div>
+          ) : null}
+          <h1
+            id="page-title"
+            className="display-xl mt-4 max-w-4xl text-4xl sm:text-6xl"
+          >
             {service.tagline}
           </h1>
-
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
+          <p className="measure mt-6 text-lg leading-relaxed text-pretty text-fg-2">
             {service.intro}
           </p>
-
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Button href="#beta" withArrow>
-              Register for the beta
+          <p className="mt-5 font-medium">{whenWords(service)}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="#apply" look="apply">
+              Apply now
             </Button>
-            <Button href="/work" variant="secondary">
-              See how it works
+            <Button href={isOpen ? "/work" : "/roadmap"} look="secondary">
+              {isOpen ? "See how it works" : "See the roadmap"}
             </Button>
           </div>
-          <p className="mt-6 flex items-center gap-2.5 text-sm text-muted">
-            <Check className="size-4 shrink-0 text-brand" />
-            Launching {launch.label}. Early registrants get a big discount.
-          </p>
         </Container>
       </section>
 
-      {/* Problems */}
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      {service.slug === "travel" ? <TravelScreens /> : null}
+
+      <Section className="border-t border-rule" labelledBy="problems-title">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
           <SectionHeading
-            eyebrow={isVinya ? "Why it's different" : "Sound familiar?"}
-            title={isVinya ? "What other tools leave to you" : "What gets in the way today"}
-            body={
-              isVinya
-                ? "Vinya AI was built for the parts that usually take the longest."
-                : "If two or three of these sound like your week, TechVinya is built for you."
-            }
+            id="problems-title"
+            title="What gets in the way today"
           />
-          <ul className="space-y-4">
-            {service.problems.map((problem, i) => (
-              <Reveal key={problem} as="li" delay={i * 60}>
-                <div className="card flex gap-4 p-5">
-                  <span className="font-mono text-sm text-brand">0{i + 1}</span>
-                  <p className="text-body">{problem}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </Section>
-
-      {/* What TechVinya does */}
-      <Section className="border-t border-line bg-surface/20">
-        <SectionHeading
-          eyebrow={isVinya ? "What Vinya AI does" : "What TechVinya does for you"}
-          title={
-            isVinya
-              ? "Your business, from a conversation"
-              : `Built for ${service.name.toLowerCase()}`
-          }
-          body={`In the beta now, launching ${launch.label}, and shaped by the businesses that register.`}
-        />
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {service.features.map((feature, i) => (
-            <Reveal key={feature.title} delay={i * 50}>
-              <div className="card h-full p-7 hover:border-brand/35">
-                <span className="font-mono text-xs text-brand">0{i + 1}</span>
-                <h3 className="display mt-3 text-lg text-white">{feature.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{feature.body}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="card mt-10 p-8 sm:p-10">
-          <h2 className="display text-2xl text-white">What&apos;s included</h2>
-          <ul className="mt-6 grid gap-x-8 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {service.included.map((item) => (
-              <li key={item} className="flex items-center gap-3 text-body">
-                <Check className="size-4 shrink-0 text-brand" />
-                {item}
+          <ul className="divide-y divide-rule border-y border-rule">
+            {service.problems.map((problem) => (
+              <li key={problem} className="py-4 text-lg leading-relaxed">
+                {problem}
               </li>
             ))}
           </ul>
         </div>
       </Section>
 
-      {/* FAQ */}
-      <Section className="border-t border-line">
+      <Section
+        className="border-t border-rule bg-panel"
+        labelledBy="features-title"
+      >
         <SectionHeading
-          eyebrow="FAQ"
-          title={`Questions about ${isVinya ? "Vinya AI" : service.name.toLowerCase()}`}
+          id="features-title"
+          title={
+            isOpen
+              ? "What Tech Vinya does for you"
+              : `What we're planning for ${service.name.toLowerCase()}`
+          }
+          body={
+            isOpen
+              ? undefined
+              : "Planned, not built yet. What businesses tell us when they apply changes this list."
+          }
         />
+        <dl className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {service.features.map((feature) => (
+            <div key={feature.title} className="border-t border-fg pt-4">
+              <dt className="display text-lg">{feature.title}</dt>
+              <dd className="mt-2 leading-relaxed text-fg-2">{feature.body}</dd>
+            </div>
+          ))}
+        </dl>
+        {isOpen ? (
+          <div className="mt-14">
+            <h3 className="font-semibold">Included</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {service.included.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-rule px-3 py-1 text-sm"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </Section>
 
-        <div className="mt-10 max-w-3xl divide-y divide-line border-y border-line">
+      <Section className="border-t border-rule" labelledBy="questions-title">
+        <h2 id="questions-title" className="display text-3xl sm:text-4xl">
+          Questions
+        </h2>
+        <div className="mt-8 max-w-3xl divide-y divide-rule border-y border-rule">
           {service.faqs.map((faq) => (
-            <details key={faq.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium text-white">
+            <details key={faq.q} className="group">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-medium [&::-webkit-details-marker]:hidden">
                 {faq.q}
-                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-line text-muted transition group-open:rotate-45 group-open:border-brand/50 group-open:text-brand">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    className="size-3.5"
-                    aria-hidden="true"
-                  >
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </span>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  className="size-4 shrink-0 text-fg-2 transition-transform group-open:rotate-45"
+                  aria-hidden="true"
+                >
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
               </summary>
-              <p className="mt-4 leading-relaxed text-muted">{faq.a}</p>
+              <p className="measure pb-6 leading-relaxed text-fg-2">{faq.a}</p>
             </details>
           ))}
         </div>
       </Section>
 
-      <BetaSignup {...(formType[service.slug] ? { defaultType: formType[service.slug] } : {})} />
-
-      {/* Others */}
-      <Section className="border-t border-line">
-        <h2 className="display text-2xl text-white">
-          {isVinya ? "Industries" : "More from TechVinya"}
-        </h2>
-        <div className="mt-8 grid gap-5 sm:grid-cols-3">
-          {others.map((other) => (
-            <Link
-              key={other.slug}
-              href={`/services/${other.slug}`}
-              className="card group p-6 hover:border-brand/45 hover:bg-surface"
-            >
-              <span className="inline-flex size-10 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                <Icon name={other.icon} className="size-5" />
-              </span>
-              <h3 className="display mt-4 text-lg text-white">{other.name}</h3>
-              <p className="mt-1 text-xs text-faint">
-                {other.slug === "ai-chatbots" ? "The AI behind it all" : industryLabel}
-              </p>
-              <span className="mt-3 inline-flex items-center gap-1.5 text-sm text-brand">
-                Learn more
-                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
-          ))}
+      <Section
+        id="apply"
+        className="border-t border-rule bg-panel"
+        labelledBy="apply-title"
+      >
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <SectionHeading
+            id="apply-title"
+            title="Apply for early access"
+            body="A person reads every application and replies within two working days."
+          />
+          <BetaForm
+            {...(formIndustry[service.slug]
+              ? { defaultIndustry: formIndustry[service.slug] }
+              : {})}
+          />
         </div>
       </Section>
 
-      <CtaBanner />
+      <Section className="border-t border-rule" labelledBy="others-title">
+        <h2 id="others-title" className="display text-2xl">
+          Other industries
+        </h2>
+        <ul className="mt-6 divide-y divide-rule border-y border-rule">
+          {others.map((other) => (
+            <li key={other.slug}>
+              <Link
+                href={`/services/${other.slug}`}
+                className="flex min-h-14 items-center justify-between gap-4 py-3 hover:text-link"
+              >
+                <span className="text-lg font-medium">{other.name}</span>
+                <StatusTag status={other.status} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <script
         type="application/ld+json"
@@ -247,7 +266,10 @@ export default async function ServicePage({ params }: Params) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            name: isVinya ? "Vinya AI" : `${site.name} for ${service.name.toLowerCase()}`,
+            name:
+              service.slug === "ai-chatbots"
+                ? "Vinya AI"
+                : `${site.name} for ${service.name.toLowerCase()}`,
             applicationSubCategory: "AI business operating system",
             description: service.short,
             applicationCategory: "BusinessApplication",
@@ -262,5 +284,59 @@ export default async function ServicePage({ params }: Params) {
         }}
       />
     </>
+  );
+}
+
+/** Travel is open, so its page shows the real thing: the Studio, a trip page and the leads it brings. */
+function TravelScreens() {
+  return (
+    <Section ink labelledBy="screens-title">
+      <SectionHeading
+        id="screens-title"
+        title="From a description to bookings"
+        body="A real travel website built in Vinya AI Studio, one of its trip pages on a phone, and the enquiries it brought into Vinya Dashboard."
+      />
+      <div className="mt-12 grid items-start gap-8 lg:grid-cols-[1.6fr_1fr]">
+        <figure>
+          <div className="screen-frame">
+            <Image
+              src={studio}
+              alt="Vinya AI Studio with the travel website it wrote from a short description"
+              sizes="(min-width: 1024px) 44rem, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-fg-2">
+            The website, written from a description.
+          </figcaption>
+        </figure>
+        <figure className="row-span-2 mx-auto w-full max-w-xs">
+          <div className="screen-frame aspect-[9/16]">
+            <Image
+              src={tripFull}
+              alt="A trip page on a phone: Kashmir houseboats, its price, dates and seats left"
+              sizes="20rem"
+              className="h-auto w-full"
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-fg-2">
+            A trip with its dates, prices and seats left.
+          </figcaption>
+        </figure>
+        <figure>
+          <div className="screen-frame">
+            <Image
+              src={leads}
+              alt="Leads in Vinya Dashboard: three new enquiries about the Kashmir trip"
+              sizes="(min-width: 1024px) 44rem, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+          <figcaption className="mt-3 text-sm text-fg-2">
+            Every enquiry in one list, with the trip it was about.
+          </figcaption>
+        </figure>
+      </div>
+    </Section>
   );
 }

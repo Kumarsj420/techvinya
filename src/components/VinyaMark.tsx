@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-/** The Vinya AI mark: the TechVinya V with its spark. Decorative unless given a label. */
+/** The Vinya AI mark: the Tech Vinya V with its spark. Decorative unless given a label. */
 export function VinyaMark({
   className = "size-10",
   label,

@@ -1,5 +1,5 @@
 /**
- * What TechVinya is, in data: the industries it has expertise in (their pages keep the old
+ * What Tech Vinya is, in data: the industries it has expertise in (their pages keep the old
  * /services/{slug} addresses, which search engines already know), the five parts of the
  * platform, and how a business gets from a description to a running business.
  *
@@ -31,26 +31,30 @@ export type Service = {
   intro: string;
   /** What businesses in this industry tell us they struggle with. */
   problems: string[];
-  /** What TechVinya does for them. */
+  /** What Tech Vinya does for them. */
   features: { title: string; body: string }[];
   /** Short labels for what's part of it. */
   included: string[];
   faqs: { q: string; a: string }[];
+  /**
+   * Where the industry stands (owner, 2026-12-25): travel is open in the beta, education is next,
+   * the rest later. Hidden pages stay reachable at their address but leave menus and lists. Left
+   * out for Vinya AI, which is the AI in every industry, not an industry.
+   */
+  status?: "open" | "next" | "later" | "hidden";
 };
-
-/** Every industry is being built at the same time, and all are part of the beta. */
-export const industryLabel = "In the beta";
 
 export const services: Service[] = [
   {
     slug: "travel",
+    status: "open",
     name: "Travel businesses",
     short:
       "Build, run and grow your travel business with AI: a website that sells your trips, and the back office that runs them, from enquiry to voucher.",
     icon: "compass",
     tagline: "Build, run and grow your travel business with AI",
     intro:
-      "TechVinya is the AI business operating system for travel businesses: agencies, tour operators and the people who sell trips. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team runs every day, from the first enquiry to the voucher, and the campaigns that bring the next booking in.",
+      "Tech Vinya is the AI business operating system for travel businesses: agencies, tour operators and the people who sell trips. Describe your agency in plain words and Vinya AI writes your website with packages, day-by-day itineraries and photos. Behind it sits the back office your team runs every day, from the first enquiry to the voucher, and the campaigns that bring the next booking in.",
     problems: [
       "A website that looked good at launch and hasn't changed since",
       "Enquiries scattered across messaging apps, email and phone, and some never answered",
@@ -113,13 +117,14 @@ export const services: Service[] = [
   },
   {
     slug: "medical",
+    status: "later",
     name: "Health practices",
     short:
       "Build, run and grow your practice with AI: a website and daily tools for clinics, therapists, diagnostic centres and wellness studios.",
     icon: "pulse",
     tagline: "Build, run and grow your practice with AI that knows healthcare",
     intro:
-      "TechVinya is the AI business operating system for health practices: clinics, therapists, diagnostic centres and wellness studios. Vinya AI writes a website for your practice, and the same workspace holds the daily tools your front desk needs. Register for the beta and tell us how your practice works.",
+      "Tech Vinya is the AI business operating system for health practices: clinics, therapists, diagnostic centres and wellness studios. Vinya AI writes a website for your practice, and the same workspace holds the daily tools your front desk needs. Apply for early access and tell us how your practice works.",
     problems: [
       "A website that doesn't say clearly what you treat, who you are and how to book",
       "Appointment requests arriving by phone, messaging apps and walk-in, with no single list",
@@ -154,7 +159,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "When can my practice start?",
-        a: "Health practices are part of the beta, launching 1 January 2027. Practices that register now get early access and the early-registration discount.",
+        a: "Later in 2027: travel opens first on 1 January and education is next. Apply now and we'll tell you when health opens; your answers help us build it.",
       },
       {
         q: "Will it handle patient records?",
@@ -164,13 +169,14 @@ export const services: Service[] = [
   },
   {
     slug: "education",
+    status: "next",
     name: "Schools and educators",
     short:
       "Build, run and grow your institute with AI: a website and admissions inbox for schools, coaching centres, tutors and training institutes.",
     icon: "book",
     tagline: "Build, run and grow your institute with AI that knows education",
     intro:
-      "TechVinya is the AI business operating system for education: schools, coaching centres, tutors, training institutes and online educators. Vinya AI writes a website that shows your courses, faculty and results clearly, and the same workspace gathers every admission enquiry so none are missed.",
+      "Tech Vinya is the AI business operating system for education: schools, coaching centres, tutors, training institutes and online educators. Vinya AI writes a website that shows your courses, faculty and results clearly, and the same workspace gathers every admission enquiry so none are missed.",
     problems: [
       "A website that doesn't show courses, batches and fees clearly enough for parents and students",
       "Admission enquiries arriving by phone, messaging apps and walk-in, with no single list",
@@ -206,7 +212,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "When can my institute start?",
-        a: "Education is part of the beta, launching 1 January 2027. Institutes that register now get early access and the early-registration discount.",
+        a: "Education is the next industry after travel, which opens on 1 January 2027. Apply now and we'll tell you when it opens; the roadmap shows the month.",
       },
       {
         q: "Will it handle fees and student records?",
@@ -216,13 +222,15 @@ export const services: Service[] = [
   },
   {
     slug: "ecommerce",
+    status: "later",
     name: "Online stores",
     short:
       "Build, run and grow your online store with AI: a store website that shows off your products, with every customer enquiry in one place.",
     icon: "bag",
-    tagline: "Build, run and grow your online store with AI that knows how products sell",
+    tagline:
+      "Build, run and grow your online store with AI that knows how products sell",
     intro:
-      "TechVinya is the AI business operating system for e-commerce: brands, makers and shops selling online. Vinya AI writes a website that presents your products and your story, and the same workspace gathers every customer question so you can answer fast and sell more.",
+      "Tech Vinya is the AI business operating system for e-commerce: brands, makers and shops selling online. Vinya AI writes a website that presents your products and your story, and the same workspace gathers every customer question so you can answer fast and sell more.",
     problems: [
       "A store that looks like every other template, with product pages nobody finishes reading",
       "Customer questions scattered across social media, messaging apps and email",
@@ -258,7 +266,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "When can my store start?",
-        a: "E-commerce is part of the beta, launching 1 January 2027. Stores that register now get early access and the early-registration discount.",
+        a: "Later in 2027: travel opens first on 1 January and education is next. Apply now and we'll tell you when online stores open.",
       },
       {
         q: "Will it take payments and orders?",
@@ -268,13 +276,15 @@ export const services: Service[] = [
   },
   {
     slug: "cybersecurity",
+    status: "hidden",
     name: "Security firms",
     short:
       "Build, run and grow your security firm with AI: a website buyers trust, and every enquiry tracked from first message to signed engagement.",
     icon: "shield",
-    tagline: "Build, run and grow your security firm with AI that speaks your buyers' language",
+    tagline:
+      "Build, run and grow your security firm with AI that speaks your buyers' language",
     intro:
-      "TechVinya is the AI business operating system for cybersecurity consultancies and service providers. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
+      "Tech Vinya is the AI business operating system for cybersecurity consultancies and service providers. A website that explains what you do in words buyers trust, written by Vinya AI, with every enquiry tracked from first message to signed engagement.",
     problems: [
       "Service pages that are either too technical or too vague for the people who buy",
       "Enquiries from forms, events and referrals that aren't tracked anywhere",
@@ -309,7 +319,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "When can my firm start?",
-        a: "Security firms are part of the beta, launching 1 January 2027. Firms that register now get early access and the early-registration discount.",
+        a: "Not for now. Security firms aren't on the current roadmap. Apply anyway and tell us about your firm: requests help decide which industries come next.",
       },
       {
         q: "How is my data kept apart from other businesses?",
@@ -321,11 +331,12 @@ export const services: Service[] = [
     slug: "ai-chatbots",
     name: "Vinya AI",
     short:
-      "The AI partner behind TechVinya: it builds your website in Vinya AI Studio, sets up Vinya Dashboard, and changes both whenever you ask.",
+      "The AI partner behind Tech Vinya: it builds your website in Vinya AI Studio, sets up Vinya Dashboard, and changes both whenever you ask.",
     icon: "spark",
-    tagline: "Meet Vinya AI: the AI partner that builds, runs and grows your business",
+    tagline:
+      "Meet Vinya AI: the AI partner that builds, runs and grows your business",
     intro:
-      "Vinya AI is the AI at the heart of TechVinya, the AI business operating system. It brings expertise in several industries at once, so it already knows what a travel agency, a clinic, a school, an online store or a security firm needs. Tell it about your business in plain words, and it plans your website, writes it, finds photos and fills in examples so you see the whole thing, with Vinya Dashboard behind it, where your team runs and grows the business. Then keep talking to it to change anything.",
+      "Vinya AI is the AI at the heart of Tech Vinya, the AI business operating system. It learns each industry before that industry opens, starting with travel, so it knows what a business like yours needs. Tell it about your business in plain words, and it plans your website, writes it, finds photos and fills in examples so you see the whole thing, with Vinya Dashboard behind it, where your team runs and grows the business. Then keep talking to it to change anything.",
     problems: [
       "Website builders that hand you a blank template and leave the writing to you",
       "Agencies that take weeks for every small change",
@@ -344,7 +355,7 @@ export const services: Service[] = [
       },
       {
         title: "Knows your industry",
-        body: "Expertise in travel, health, education, e-commerce and security businesses side by side, so it knows a trip needs an itinerary, a course needs its batches and a product needs its story.",
+        body: "It learns each industry before it opens, starting with travel: it knows a trip needs its itinerary, dates and prices. Education comes next.",
       },
       {
         title: "Remembers your business",
@@ -371,7 +382,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Is Vinya AI a chatbot for my website's visitors?",
-        a: "Not at first. Vinya AI is the assistant that builds and changes your website with you. Tell us when you register if you'd like a visitor chat too.",
+        a: "Not at first. Vinya AI is the assistant that builds and changes your website with you, and answers your questions in Vinya Dashboard. Tell us when you apply if you'd like a visitor chat too.",
       },
       {
         q: "Will the AI publish things without me?",
@@ -384,6 +395,15 @@ export const services: Service[] = [
     ],
   },
 ];
+
+/** The industries shown in menus and lists, in roadmap order: open, next, later. */
+const order = { open: 0, next: 1, later: 2 } as const;
+export const industries = services
+  .filter(
+    (s): s is Service & { status: keyof typeof order } =>
+      s.status !== undefined && s.status !== "hidden",
+  )
+  .sort((a, b) => order[a.status] - order[b.status]);
 
 export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);

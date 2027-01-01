@@ -14,18 +14,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "monthly",
         priority: 0.9,
       },
+      {
+        url: `${site.url}/roadmap`,
+        changeFrequency: "monthly",
+        priority: 0.85,
+      },
       { url: `${site.url}/work`, changeFrequency: "monthly", priority: 0.8 },
       { url: `${site.url}/about`, changeFrequency: "yearly", priority: 0.7 },
       { url: `${site.url}/contact`, changeFrequency: "yearly", priority: 0.9 },
     ] satisfies MetadataRoute.Sitemap
   ).map((route) => ({ ...route, lastModified }));
 
-  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${site.url}/services/${service.slug}`,
-    lastModified,
-    changeFrequency: "monthly",
-    priority: 0.85,
-  }));
+  // Hidden industries keep their address for old links but aren't offered to search engines.
+  const serviceRoutes: MetadataRoute.Sitemap = services
+    .filter((service) => service.status !== "hidden")
+    .map((service) => ({
+      url: `${site.url}/services/${service.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    }));
 
   return [...staticRoutes, ...serviceRoutes];
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "./Logo";
-import { launch, site } from "@/lib/site";
-import { services } from "@/lib/services";
+import { app, site } from "@/lib/site";
+import { industries } from "@/lib/services";
 
 /** Only the networks with a URL configured are rendered. */
 const socials = [
@@ -38,40 +38,68 @@ const socials = [
 
 const socialLinks = socials.filter((s) => s.href);
 
-const company = [
-  { label: "Register for the beta", href: "/beta" },
-  { label: "Platform", href: "/#platform" },
+const product = [
+  { label: "Vinya AI Studio", href: "/#product" },
+  { label: "Vinya Dashboard", href: "/#product" },
+  { label: "Vinya AI", href: "/services/ai-chatbots" },
   { label: "How it works", href: "/work" },
+  { label: "Roadmap", href: "/roadmap" },
+  { label: "Docs", href: app.docs },
+];
+
+const company = [
+  { label: "Apply now", href: "/beta" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
 ];
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink-2/60">
+    <footer className="band-ink">
       <div className="container-x py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <Logo />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted">
-              The AI business operating system. {site.slogan}: your website, your daily
-              operations and your growth, in one place. Launching {launch.label}.
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-fg-2">
+              The AI business operating system. {site.slogan}.
             </p>
             {socialLinks.length > 0 ? (
-              <div className="mt-6 flex gap-3">
+              <div className="mt-6 flex gap-2">
                 {socialLinks.map((social) => (
-                  <SocialLink key={social.label} href={social.href} label={social.label}>
-                    <path d={social.path} fillRule={"evenOdd" in social ? "evenodd" : undefined} />
+                  <SocialLink
+                    key={social.label}
+                    href={social.href}
+                    label={social.label}
+                  >
+                    <path
+                      d={social.path}
+                      fillRule={"evenOdd" in social ? "evenodd" : undefined}
+                    />
                   </SocialLink>
                 ))}
               </div>
             ) : null}
           </div>
 
+          <FooterColumn title="Product">
+            {product.map((p) => (
+              <FooterLink key={p.label} href={p.href}>
+                {p.label}
+              </FooterLink>
+            ))}
+          </FooterColumn>
+
           <FooterColumn title="Industries">
-            {services.map((s) => (
+            {industries.map((s) => (
               <FooterLink key={s.slug} href={`/services/${s.slug}`}>
                 {s.name}
+                {s.status !== "open" ? (
+                  <span className="ml-1.5 text-xs text-fg-2/80">
+                    ({s.status === "next" ? "next" : "later"})
+                  </span>
+                ) : null}
               </FooterLink>
             ))}
           </FooterColumn>
@@ -82,65 +110,63 @@ export function Footer() {
                 {c.label}
               </FooterLink>
             ))}
-          </FooterColumn>
-
-          <FooterColumn title="Get in touch">
-            <li>
+            <li className="pt-2">
               <a
                 href={`mailto:${site.email}`}
-                className="text-sm text-muted transition hover:text-brand"
+                className="text-sm text-fg-2 hover:text-fg"
               >
                 {site.email}
               </a>
             </li>
-            <li>
-              <address className="text-sm leading-relaxed text-muted not-italic">
-                {site.address}
-              </address>
-            </li>
           </FooterColumn>
         </div>
 
-        {/* Oversized wordmark — the closing full stop of the page */}
-        <div className="mt-16" aria-hidden="true">
-          <span className="display block bg-linear-to-b from-white/8 to-transparent bg-clip-text pb-[0.12em] text-center text-[min(13vw,9rem)] leading-[1.05] text-transparent select-none">
-            TechVinya
-          </span>
-        </div>
-
-        <div className="mt-10 flex flex-col gap-4 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-faint">
-            © {new Date().getFullYear()} {site.legalName}. All rights reserved.
+        <div className="mt-16 flex flex-col gap-3 border-t border-rule pt-7 text-sm text-fg-2 sm:flex-row sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {site.legalName}
           </p>
-          <div className="flex gap-6">
-            <Link href="/privacy" className="text-sm text-faint transition hover:text-brand">
-              Privacy
-            </Link>
-            <Link href="/terms" className="text-sm text-faint transition hover:text-brand">
-              Terms
-            </Link>
-          </div>
+          <address className="not-italic">{site.address}</address>
         </div>
       </div>
     </footer>
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterColumn({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <div>
-      <h3 className="text-xs font-semibold tracking-[0.16em] text-white uppercase">{title}</h3>
-      <ul className="mt-5 space-y-3">{children}</ul>
+      <h2 className="text-sm font-semibold text-fg">{title}</h2>
+      <ul className="mt-4 space-y-1">{children}</ul>
     </div>
   );
 }
 
-function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+function FooterLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  const className =
+    "inline-flex min-h-9 items-center text-sm text-fg-2 hover:text-fg";
   return (
     <li>
-      <Link href={href} className="text-sm text-muted transition hover:text-brand">
-        {children}
-      </Link>
+      {/^https?:/.test(href) ? (
+        <a href={href} className={className}>
+          {children}
+        </a>
+      ) : (
+        <Link href={href} className={className}>
+          {children}
+        </Link>
+      )}
     </li>
   );
 }
@@ -160,9 +186,14 @@ function SocialLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="inline-flex size-10 items-center justify-center rounded-full border border-line text-muted transition hover:border-brand/50 hover:text-brand"
+      className="inline-flex size-11 items-center justify-center rounded-full border border-rule text-fg-2 hover:border-fg-2 hover:text-fg"
     >
-      <svg viewBox="0 0 24 24" fill="currentColor" className="size-4.5" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className="size-4.5"
+        aria-hidden="true"
+      >
         {children}
       </svg>
     </a>
