@@ -12,8 +12,10 @@ import {
 import { HeroStage } from "@/components/home/HeroStage";
 import { Faq, type Question } from "@/components/home/Faq";
 import { launch, offer, site } from "@/lib/site";
-import studio from "../../public/screens/studio-dark.png";
-import today from "../../public/screens/today-dark.png";
+import studio from "../../public/screens/studio-keepwanders.png";
+import leads from "../../public/screens/leads-keepwanders.png";
+import studioMark from "../../public/brand/vinya-studio-mark.svg";
+import dashboardMark from "../../public/brand/vinya-dashboard-mark.svg";
 
 export const metadata: Metadata = {
   // The home page sits in the layout's own segment, so the "| Tech Vinya" template doesn't apply.
@@ -27,8 +29,9 @@ const apps = [
     id: "studio",
     name: "Vinya AI Studio",
     job: "Builds your website",
+    mark: studioMark,
     image: studio,
-    alt: "Vinya AI Studio: the chat on the left, the website it wrote on the right",
+    alt: "Vinya AI Studio: the chat on the left, the travel website it wrote on the right",
     points: [
       "A whole website from a description, while you watch",
       "Change it by asking in the chat, or click anything to edit",
@@ -40,8 +43,9 @@ const apps = [
     id: "dashboard",
     name: "Vinya Dashboard",
     job: "Runs and grows your business",
-    image: today,
-    alt: "Vinya Dashboard's Today page: three new leads this week and what to do next",
+    mark: dashboardMark,
+    image: leads,
+    alt: "Vinya Dashboard's Leads list: four enquiries by stage, with Vinya AI open beside it",
     points: [
       "Every enquiry from your website in one list",
       "Quotes, bookings and invoices, with totals worked out for you",
@@ -218,7 +222,7 @@ function TwoApps() {
             className="flex flex-col lg:col-span-4 lg:row-span-2"
           >
             <div className="p-7 sm:p-8">
-              <h3 className="display text-2xl sm:text-3xl">{apps[0].name}</h3>
+              <AppTitle app={apps[0]} />
               <p className="mt-1 text-fg-2">{apps[0].job}</p>
               <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
                 {apps[0].points.map((point) => (
@@ -272,9 +276,13 @@ function TwoApps() {
             </ul>
           </BentoTile>
 
-          <BentoTile ink as="article" className="flex flex-col lg:col-span-4">
+          <BentoTile
+            ink
+            as="article"
+            className="flex flex-col lg:col-span-4 lg:col-start-3 lg:row-start-3"
+          >
             <div className="p-7 sm:p-8">
-              <h3 className="display text-2xl sm:text-3xl">{apps[1].name}</h3>
+              <AppTitle app={apps[1]} />
               <p className="mt-1 text-fg-2">{apps[1].job}</p>
               <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
                 {apps[1].points.map((point) => (
@@ -282,17 +290,17 @@ function TwoApps() {
                 ))}
               </ul>
             </div>
-            <div className="mt-auto pl-7 sm:pl-8">
+            <div className="mt-auto pr-7 sm:pr-8">
               <Image
                 src={apps[1].image}
                 alt={apps[1].alt}
                 sizes="(min-width: 1024px) 46rem, 100vw"
-                className="h-auto w-full rounded-tl-2xl border-t border-l border-white/10"
+                className="h-auto w-full rounded-tr-2xl border-t border-r border-white/10"
               />
             </div>
           </BentoTile>
 
-          <div className="grid gap-4 lg:col-span-2">
+          <div className="grid gap-4 lg:col-span-2 lg:col-start-1 lg:row-start-3">
             {facts.map((fact) => (
               <BentoTile key={fact.title} ink className="p-6">
                 <h3 className="font-semibold">{fact.title}</h3>
@@ -305,6 +313,20 @@ function TwoApps() {
         </div>
       </Container>
     </section>
+  );
+}
+
+function AppTitle({ app }: { app: (typeof apps)[number] }) {
+  return (
+    <h3 className="display flex items-center gap-3 text-2xl sm:text-3xl">
+      <span
+        aria-hidden="true"
+        className="grid size-11 shrink-0 place-items-center rounded-lg border border-white/15 bg-white/5"
+      >
+        <Image src={app.mark} alt="" className="h-6 w-auto" />
+      </span>
+      {app.name}
+    </h3>
   );
 }
 
